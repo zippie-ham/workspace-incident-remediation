@@ -35,15 +35,16 @@ var REPORT_APPS = ['login', 'user_accounts', 'token', 'drive', 'gmail', 'calenda
 var MAX_PAGES = 5; // up to 5,000 events per log pull
 var CASE_KEY = 'currentCase';
 var CASE_KEYS = { compromise: CASE_KEY, phish: 'currentPhishCase' };
-var PHISH_MAX_PAGES = 20; // domain-wide searches: up to 20,000 events
+var PHISH_MAX_PAGES = 20; // one-page-at-a-time domain search (fallback): up to 20,000 events
+var PHISH_MAX_EVENTS = 100000; // parallel domain search: up to 100,000 events (the 4-minute stop still applies)
 
 /* ---------------- Web app entry ---------------- */
 
-var BUILD = '2026-12-12i';
-var INDEX_SHA256 = '9a2c6c22a7db49ade5edcb22011837515d40f62fb67faddb097c4a4df7e45a4d'; // fingerprint of the delivered Index.html (CR removed, trailing whitespace trimmed)
-var INDEX_LENGTH = 204275;
+var BUILD = '2026-12-12p';
+var INDEX_SHA256 = '7cd71d964a87166c093e6c99c730b4773a0927388547eb342f3cb26bb60abaf2'; // fingerprint of the delivered Index.html (CR removed, trailing whitespace trimmed)
+var INDEX_LENGTH = 206996;
 // Short fingerprint of every line of the delivered Index.html (6 hex characters per line), so ?diag=1 can name damaged lines.
-var INDEX_LINE_HASHES = 'c77e51876b0ace519cdd00780dadde3ddf337681f5bdde13c559fe10b399ba90f0ed959b737db1607b30fdf2d5b13660f53cbed27b620807b7153970ab6a5d17af7b8acff814796fa4526bfaf8b543a45744781aa9580a7aea7a7ebd00949626012569df6d11a93f45d1d81cc667584266af583181acc11fe28a72f789622c7fd6a22f6036a92d41797d6d742c87c2df94f4b0a9f69354f7bd05a47f32cfdc6962cb8d83e98880559e9317dc0b90feaef49c4d6ca27b35d96f7905af160f8e7f79a5b63a30f76eb9ad1a9a17492e6e7715fb221be24ee531dceedfb41d300b462eda7f0bfc63151b74c73401ed4f454fc95f5fedda9c14210ac5a704856df21481bb06d09648d803f5be765a59c338acd8d2b4a1cc346e2f067c15743dcecc3d835a46950f798455ef35a4cd3e16663b2deb6637c40eb6f11f61594373d2293ef67d08ca3820058239f042a7f985420af66e5a9640e24907510f9dd896482dea46c2481eb3e93e1f71eb4771f24fe3e73aae0a63c70c4083b6a9f9f9c20a0b846b937f5640941beda9dfd92b35f114cd0a4171b3d7a01f8be4fb61670f12463b46b1f22817332c0b510b09d339d6e3b9490d4f27078b0736c2666d487daa231c21d271eb178e04b0c84e22dec27253c91a5e411769eb319aabfdd837ae6dfc7f90b94e3e0a4c5034f296c83f38499f117f7683e24c46305eaac32641d2b0e3b0c45b63e5807837dded8b46c2f40955a2df398261229b63b9fd29576b3f963b5dfe422008dd6c96565b63e5f155ed4b56c7e3b0c4ebfe7ba2f3ace092abad36fca4469612f10cd80d5e9003906fc9bf10bd046a051b08bc604eaaf963563633ff76f4acc1b46246a914afeb974a8ef28b01f2f6dc9c3417bff8e1999726f5411ca73ce00d55ec47a84b22d4728f5022a21181a79d778361359281f78f3ded719868be872a18635e9649e04dc9a851b61b61b16b7ead7eeeec432a897f104edf5ad701ffab00023aada2196e475619e9a65de06127ec9b91d6354f8d17d36b853dd334524e5ea8ff316ba510f5dfa17dcb367c5ff5a7043f15fbc88143c23c150bb830381ab445cc83b69b3dd13af98bfa4c6c08054a24714106e835ada2190c77ed533f7591b67edd38d0845edf3141165479e9553691ac6e53c1054b59cc5567658115e788f97cdd16271f8da685cb8737bc3539ff7fa2532e4c1e7839e94b0da7270470c406e9a779c01965b3ae09ef542aedb2e5358ba3e3b0c41b3b2ce3b0c4daef1ca2f3ace092ab240863fee7c305fe99e655553f064aa9b0e78f44f987e0024b33c8be65a7ba1e96d60363c601abf83bb884ff097fe276a45abc8920702dc7050be07a10d7db8d20a8de2d2e710482941a49e262089d803503612e8f256520c41dcee5dcb2e397e4a27a107fb68829bd35761793ad3b1344dc5b861b561337259dab5cae69d2d4ca35200f040febc21ad4df676458b7c8beba7e2619ea3a6eadecb2c4bbe5e418aeb46690ceb671dfaeffc13500db269a8d0b4833d8ed57de9dc8102b8f052d04d06b3bca7ddc13a78d11392b92b22bb3ae09ef542aedb2e5358ba3ffd34fe3b0c4cf944d18172ce3b0c4e7990bdfeae772689f2d846b0192196b1971a6cd3b589d97e2d4e4b8bf421a3c7ec2b7d3a5d38ae44bcbe3b0c4027180dab4f9a8ab2d2d695c80f9a492b3743af982f673185a98707f0bb87afded3cbe86663652d16e21921f94e1c4160f74f96434cfe3b0c43428f335c75f046ed00703c530ba6e3895ec64a35ee3b0c4ee3e59a77bad3f795f43132de5f4ecd2c03ddb837f0d43868e7789201130e3b0c42f11da5b6a2d90039e48318eab2080dce3d621ac6af765e0d0f502d161c5e3b0c421e54c8ea6cf2bc0c16b1080592d68f0f8bd31da5d69e1a68961ede3b0c453e66a398841f17384c6140720b5fd1e13337b3595348845e3b0c4ec3709398841135ea67ed65e6ee62298d6ad348845e3b0c4ffe0723988418aed11b65e1e49f537f65603eae5d4f1b174aafe22348845e3b0c409e65c47e36bfa311b22f436c56c8894d15f82393d737d1c0e3835271e2250380fc100ab81baea941a67a940701fe76dfa4d62e3b0c4d9a5ead48121e9f568e3b0c4680ba2dab4f98650dc29f4be2a8260b351475a9870e3b0c434e7103b7987589d971f99eedb86ef5e3f10f70bc45cb56be3b0c4e79e335b6a2d44ce8ec203dabb31d47fbcc5c56bace943bce3b0c4e72321fa311b12c2e0bb3a9cd07f6a5ca857437a47bdb6cb9b79aabf300156c1281fe76d39884199cb6de0e770b5856c8ac0c5348845e3b0c4fd391ee705ef3f5d7303b65ba2b27a3ae850b1461aa6bf376c48c729a02fe3b0c4c705b2dab4f92f6214bbdb7f6095969e02b45a9870e3b0c4621b7e3988419067bb66d5d7714d205ad1810903a7abadb8de02c2348845114a01e3b0c4c1100adab4f963d22bfb865584b57470fbbdce087dee41c15a9870ac8649dab4f920a34993fe3b5a09cc6c4e3f72a39aaa63c2e3b0c44b94b4e3b0c41c6547e3b0c48f11e6843f84295159e28fbca51bdd79cc848be288f812a3eb505285c313d781fa8d6f54f7afdbc1b7f7df3982e3b0c4b0b134016f1729cca4f5823ffba1b1dc42ba90c38101f423f24892ef545bf140499e43cdc737a5f9ac0fef545b851018275509367fbeef545bdd65804f3b6171ab502a1a7eef545b51b57ef3435bcaa8dd89cd84ef545b72b7364e651d88d8333e08f6ef545b001c8f433be079c89c317a88337802ef545bb05109d2de847dd778922845ef545b0c2aef0eaf4ef5f30eef545b94ba4f94e0e9cc165667e900df3982e3b0c4a113aef862ce64dbdf67be07358ba3e3b0c416958ce3b0c423abe2294298e3b0c40bd637457b4ddcdb273bb56fc9b44ebad3ef14d7671e2b2e4885e55a15afd7689dcda28cd10b36615cd44848616dd88ed10b36e3b0c4373d0e083363e3b0c4a63d9d342fb268818368fb4320364c737db16192de56ee74f2c2ec891820d10b36e3b0c4aabafbf8ab6b45710c265247e3b0c4945cc88da0b92b68e59bdea553067e8b5e75d10b366d8239e3b0c4f57c794a657931860167e979239b691b2aeff0fe721ce5c9d10b36e3b0c4cf1eadbc143816840690aee4d31aa088d8abf7b166d10b36e3b0c4069c0d24d52426120f8f98409e778261695d87ff1ae06ecf737db1dd5b748f9264981585a7f0b1737db103a259b52ab7d10b36d8bb06e3b0c435940d11e29532b343e391c451be886a7ae5891820256bffba0bc0e5089842f6fff8e84c8c26abd10b36e3b0c4fcbe81e3b0c4dda4999c5470dd8be2b132745225226a52d7c0510b45a8d97426b9d340864ba2f3ac25783f584970cd869cf01a104e727e590d8370bdb03a77c8836469e9a491b1c68c4a87fe2152d52fb365fe4ef67a8ef559fadbb7011502e3349c8e1009e444b1642c4e83f0c1e49e968ec85817d10b36e3b0c41e9262fb8028b9efa72a4e0322361e7eecaed10b36e3b0c4b710ef5b94d62046f8e14dd5dd68a1f6e064030670169e0faafebc88d4df0cba01b6494761dee6ab0794d0e339f47cd2b64947b4527a66ecd5d0e339a04778d611b6ec142c737db1953397fd32a5623b9d0db2c4cfe848b9c083a4b77bfd39e1ec2ef04c57a81f136a19fbc45036ced4a0d23e90acddf2797dc8d3d4a0d27a807bc62eb67dc8d3014252d284944c57a88e578ad1c3417660275182c24c57a8fdc1eed10b36e3b0c4370a5ae3b0c41e83fb665fcf13932d4612310315edff0e4e5d642fc327a14efac44d1d86b33505b6b85f606f512009a85c0254e5b29db16016b9b184196c315c0254f8aa37cfdfffa792b00830c8aaffbad10b36e3b0c4632724feabd0115ff7d10b363f1ee754430bfeabd0daddeafec2ef8f4484d10b36b84b6bd05e551743ecb4c78e444dae363f9ee0b122bc61399f884b89182041677d04f0e84f3b4d44152ed10b36e3b0c4b666fb26120f72cf1ddd5b74dc44f51eaf9727b793a3a1ea4a0af3a9d88527c3fd737db13fcc783d88350477969d8c39d7daef8b77f7e382c912f975b06968737db1f10cafd10b36e3b0c40eb1ca6884925f79bed10b36e3b0c40985427761e6af0fafd10b36e3b0c457e1bf0aeb3a7b4522abfc7f89fc3122b4b84a15bdf277c2d76640b9cb50bac46c7dc8d3767ddda1a86e7c8580b90b93737db119cec9da9d3802781e18b0aabdbd9a1e7bcd32983efbdbe4d10b36e3b0c4213f55266cc2926de5ce4ae1190c19bc23e7dffac2a4fc65d38ac1fbdbe4d10b36e3b0c4a6c58df6f39108b02754bae489fc311a1e204b1deedaefa211b7c8e6abf3737db1f10cafd10b36e3b0c4a47edfaa1ec3ecee6f3df42ee27a79d10b3612a00c75937a2febb365cbbfd10b36e3b0c4d61568e023683cef553c0d0544b026737db1cce2cf231832601b35c55982c487818a223065c81cd10b36d11d8aa6b4247815f4fa616f776252afc631737db1b52ab7d10b36e9763bbaeba4aa44950019fa1a0b49d713ac11a5187d89c89e1a8b26b0d85c9809d10b363c5694a0241f98427ad5097a0dc4dba7780f326f08deb7afd10b36d0bbce797f592257c89ca629fe969bbe66428dad539b855829576be3b0c4160c6e386db1451b51d10b36c4dda7e3b0c49bb6ef13bf52e49a031adf1fd20af823545040340823bacd2bad8b737db130dcdba6514e67503e09f996167c33bbd131b088eb56334a63ef2266b0aea96b224102e3d188e553dd3547757a4afa22ecb98f113cbd08cf5f6cbc2d1a644909c377ce775a1c4f0c290ef7e683b944d442d6dbccd4d9ed5c4cdecbcec9c27a979a7876e8fe5c8918205109e7d10b36e3b0c4084cc09b881bbd72447ac229876b71737db116fde7d10b36876f87d8bfd36620c334127990fb8dd143ceda137b54d4ae2c50cc8918202889aad10b36e3b0c40d82ce8b48f890f9cad4d215c35b70777c7038fb73ef9b0e774588aae14c9e2d229f2392f6056a891820f10cafd10b36e3b0c41278bf5bc6ddc408da98fb30d10b363b27f51cfa58619692a6a1f13ace424347f9358ba30efb6b420b089f87c16ed549fc42b8c5ef968a4f0489182097f54e0135668e97dddde290f529937c70a2a2e970a420f1b9b6ab987f916214d3724cc00ab0dcd10b36e3b0c44c5a04869f3556366d71cc5f0d72aa7cd57be3b0c405df345b94d6cafad22850e3a62b78caa6b85d0e895f9fd33a749df8a3a9a86341757b2d3a495f5177b73a89e7694ff6737db195339704a00babf4478a429d7ec536c5e6f99dc2e21b97d1493006b25773101ddc74ef8399f5e28afcb87d71196167c4e827bd68228ec5801e8b1a38c6cf6cd48b5b39bef0a3e2f18da7d3a98b4535e967d10b36e3b0c42465eb665fcf0fd0b0461231bb8dc9ff0e4e5d642f7224332c3892e1722a1d964763b6265c02549cf3306d6bb35ed1c9773ddb5c0254e5b29db16016b9b184ca50d55c0254f8aa3720a788e46950d10b36e3b0c40a062b9533970f92b5fb621638c3eed10b36e3b0c4dfc68f1f8582304f315e878ac54fde9881144e48449fd38375621dd10b364e0093d6d33b1c4f0ce476c07f3ca6736ade891820f381600e24b1d10b362141b8e3b0c417cd700ab08a5bfaa635e939c71f152edce6e2f0e03ea680695abb4d145f96f05dbec487f631cba9721ed51fa1e6a16a151a0526351856af008d930e88a2f328d8670d7d7a737db1fbdbe4d10b36e3b0c42a8aecc87365c10559886c043532abd10b36e3b0c45bd262ffe7e16abf671a87168b1976a80b843092b2d1f73ed10b36e3b0c40cbaa0c5cab017c26a872f703b8d6c32399f56e427392b1de90198d9f583c90dbb4a3332138ead0a6232eacd7d31ea2d406fe6a64ca3a8a05f4bfb8c659fbbb747d9f9900ffe313cf4fe18fbdbe4d10b36e3b0c40258b4dbb8d16d5a13396805bea5bdbd9490d10b363425f1a27e0a5cc006244ac7d10b361702fa1e75f756d0d884a37d617e048f8daacd953923ca4c95d540b2f992caafec68306f48c208db5f307f3b87b92ade3ab6a1e1514e2f612c541cc9f838108c0c12d77a56839b3bb1a7c9d4bc5ad541b9d10b36e3b0c4d4478f5bece00281899e38655c18f5630761f3abc3d10b36d2313cee10e458a2c33b64fbdb2b4aa114136331fa8660d837132c980960a3e7b4d0ed00dbbe02fb3dee74ef83ce07985de6ac508ee5b08301e910f5d10b36e3b0c445b286953397e5a85c02ee47fb44e1e1f95d7074ae4e9bb793af08d10b36e3b0c40403d671050cf883a0f35c7f0b948a2be70ad10b36e3b0c4825617f8db3d015978e72f18c0e29a545100e3546da112edccf0ce75a7c3ce17f5d10b36e3b0c4ce958c7b54a8cd074ce8b4cbdb6560eba0e98fd266347929f5cba06f7cb44923d4f10cafd10b36e3b0c4bfe1ba384db7f8db3d2f47655fae18ef3b20c33715ce17f5d10b36e3b0c4fa03c22ddac975bccc3053413fd9eeb809b505459a778ee7fa9300d10b36b20ccdbb0ff4842a379409a8d6bc04d10b36e4a80e0b42770e0874d1d88e2d8cadd10b36709c5267a66cd10b36ed44e53d6c04081fb76fafe1d10b3660137dbb7b2650b1b32d3916921bee7a2a05d10b363e323b611035c5cc9a2772e5f99df094711d518704d225c87a2a1b67bba47a62eb8e5f95c1bb0274c186a7ee2d1c79ec43432b0b984ff119c022f21416c9f04975107ac5c56e8fd1a0b37d550364a536a59942f3d4ab2b0d97be15e7bed753f7a996d87604a4188923337ddba33ed354cbe12e587f95d450417840063518fbdbe4d10b36e3b0c46f5efba53a4853165370d2a18cd7759f7a788fa55dd10b36e3b0c4e5517f69a42ff6d1f0b13f266922e4d10b36890ce72ce26a3e46f329576be3b0c4f63d86e3b0c41d9a7eacd2e2af8b1343955b9dd9b0ca0641235823da222e7251fcf8ee285c4c9ce081d25009421d5d465c0254d10b36e3b0c4ae03bdd182aba73d7cd10b36e3b0c417b8b6acd2e2f144cc78dd15d10b36e3b0c4e7a07f0e1245ee7bf4e3b0c49757807bab469f2e7690298363ac2784ef2ca84683e3b0c4eb29b98185db70fe9ccbd4b731713ad10b36ee4600ab2433ed6a4b733c6ad10b361e2782ecee6f7aa9cfb9acf6b757f109b833d10b368eddb53368db2b02f45db7ac9435fbf7668c23529db9ea316432391b18721ba2b8586e4350112a7a16db05734f3037eb8918202dfa4cf655a0d10b36aa5f4053f3abc2f965e85087d10b36d874cc370d23544e752f0c2c0fc4f79b1116a9a0d60fd6484ac7216c6ac6fea5664895562051e83c5b55737db10b667afbdbe4d10b36d0b571cf7d3a01f2ad1d91a79735333675c3b9d69761d7b6d10b36100b49baa24b37e32dfc28e1c92e46ab2433a6c982bfabccdd8ddb5cea3074b4a2be1f0b02dd3aee83a1cc0a71f2b6897a01e915b01f0c5819ea6b603729efaac23fa4e086d9c9c3976157c976d004ca91821b8b6ffe3366dbdadf12119a2115e12d796f5b756deaa9bda323515b5614f9fdee60b3339c58ed879dfbdbe4d10b36265a3e65d5ce0657d3e668905855589b122ed10b363dd3e2d2f0f5848111e3b0c44484dd4eb305692ae367e34ed10b36af72bdbaf8b9f0bd36c424498a8d84d10b362ba4482f52a3fd641f35d12cab2bed8ce6d11ab37fe3912fb9f9faa35cd68bff7234459052c909bf4aa98dc3a2c9f0b0a8a702aa3881fb374940a1b21e5553a8a05f97674f68d2b0927ce70d5f32be2f95a5b3edd10b3697169feb77c594d44c47e780d10b36476e918849c392d6aa2433fd671a39c9cace625a62ba1e4c3b4e94925ab828f12a9a016457259832d7274172fbf10cafd10b36e3b0c4e67cda687967ef67dc48e721f882ff4f1722a6f60111fe7e493a871550a40781e8e1ddac3387ac8c4685a8b152c34c367c957d8fd0e6310ae3773314aa80d53cbc6798f38f2d422b5680410168b5d788eba7b3613288a14ff9c60b6ba46454d0190a2b99b3baeb21cd0f04f787fcdf91eff39c217f3288a15d70d5a5fe3c19a712d00fc5b5deec7833d9d0d23d7a9ae0a78e4300810ce1d2cf1310ab834005bd4c2b4c4de2f4d75d42e40bc9a01162ffc98307d97db047cb5cfd2ed1a1d94cf1f18ab0809099df3982e3b0c40a4f1815e7f0f66c22d7b8c8e562ad891820d10b3640df81665fcfb1327453136931c0725affcd885bc9a75d6189182031d1407abdbfe4ca611695da320b4289182087d5ea195c2fbff60d580db48254658918207feba698e7c362668fae21005ee944555c294df29c428d61891820cc2f9086983e17452549243b11aab4891820daa01bc926621b440f891820c7eaf26db42b0f5e81bb39fd4a4c9530d84ae4715614d9eec07fb3af16d9c26857891820cef92fe2854a9bdb81ffd08b4a25a8cd858bc1f69eb6dcdda05014f23fbc9bf421ceab98d3bfc048738a88e1af1786be6b8300e41944a9d347ea2606ef5a054fb2e5a59d231c9cb56229b327f438891820c7df2f3116d6d10b36e3b0c4817f6b08f3a0249cb2335c059dfeb95bd5685c02548670b412c159bf3e8a0b3ec6d1b430851589a659c5343b4c975664b5c2665d71abd0f48d5327c8e530ff86eee6559f6ae098326b997044d5cec12354997e7e5b85fd5c0254d4d179bdc5906544a443e5e69083d2d6e6e95c0254fb1a093eb6842bf3efa0fa6c1dbe0182805094687dc1ee819411d2f4f0356fe0f8a5fd899b44e4994f4a23d3288c2e3e27fa4c0602f74d3258c1383011aa60ba9c803f78804c352f981a7be181a52ebaac737db11686f616766a92332ead7c0acf2292f0cddff91924bdcdd0df0cdeecef6ce2c3b294d43c81dec8484a81ce3a08a52599ff0efd9eb8253aacd6089981c3716ce85a0c667c75d1cf3c1a5d4f6f964d8ce699f31a4116060c652a1021624458c49459bd51c1a2179c2d84af0952f2ada90978e1cd32ebb0b950ddd18c60539fcd3e0817c9ae69e4ac3be7179e56b3fe4676007460d263987b057d99ef85f038c16357062455c090654787bafc15d0cd56aed229b34ca5ab38dbabf6ee5affceeee0ad1f3c457c826bb52073587ce8eb4a895ef80a2b2f4bb5f92b446f3e26715c02549f49d5e3b0c44620dd3fe95c757899f7224a93470f9b8229664463494695d502bb6379f1d9bad0ace3e16d6cdc73eae60a0e6213e31cb699568b69f9a1f8e28d9223fbbb9273eae6c8c773737db19f49d56c9656124207fdfe09';
+var INDEX_LINE_HASHES = 'c77e51876b0ace519cdd00780dadde3ddf337681f5bdde13c559fe10b399ba90f0ed959b737db1607b30fdf2d5b13660f53cbed27b620807b7153970ab6a5d17af7b8acff814796fa4526bfaf8b543a45744781aa9580a7aea7a7ebd00949626012569df6d11a93f45d1d81cc667584266af583181acc11fe28a72f789622c7fd6a22f6036a92d41797d6d742c87c2df94f4b0a9f69354f7bd05a47f32cfdc6962cb8d83e98880559e9317dc0b90feaef49c4d6ca27b35d96f7905af160f8e7f79a5b63a30f76eb9ad1a9a17492e6e7715fb221be24ee531dceedfb41d300b462eda7f0bfc63151b74c73401ed4f454fc95f5fedda9c14210ac5a704856df21481bb06d09648d803f5be765a59c338acd8d2b4a1cc346e2f067c15743dcecc3d835a46950f798455ef35a4cd3e16663b2deb6637c40eb6f11f61594373d2293ef67d08ca3820058239f042a7f985420af66e5a9640e24907510f9dd896482dea46c2481eb3e93e1f71eb4771f24fe3e73aae0a63c70c4083b6a9f9f9c20a0b846b937f5640941beda9dfd92b35f114cd0a4171b3d7a01f8be4fb61670f12463b46b1f22817332c0b510b09d339d6e3b9490d4f27078b0736c2666d487daa231c21d271eb178e04b0c84e22dec27253c91a5e411769eb319aabfdd837ae6dfc7f90b94e3e0a4c5034f296c83f38499f117f7683e24cb40fa8aac32641d2b0e3b0c45b63e5807837dded8b46c2f40955a2df398261229b63b9fd29576b3f963b5dfe422008dd6c96565b63e5f155ed4b56c7e3b0c4ebfe7ba2f3ace092abad36fca4469612f10cd80d5e9003906fc9bf10bd046a051b08bc604eaaf963563633ff76f4acc1b46246a914afeb974a8ef28b01f2f6dc9c3417bff8e1999726f5411ca73ce00d55ec47a84b22d4728f5022a21181a79d778361359281f78f3ded719868be872a18635e9649e04dc9a851b61b61b16b7ead7eeeec432a897f104edf5ad701ffab00023aada2196e475619e9a65de06127ec9b91d6354f8d17d36b853dd334524e5ea8ff316ba510f5dfa17dcb367c5ff5a7043f15fbc88143c23c150bb830381ab445cc83b69b3dd13af98bfa4c6c08054a24714106e835ada2190c77ed533f7591b67edd38d0845edf3141165479e9553691ac6e53c1054b59cc5567658115e788f97cdd16271f8da685cb8737bc3539ff7fa2532e4c1e7839e94b0da7270470c406e9a779c01965b3ae09ef542aedb2e5358ba3e3b0c41b3b2ce3b0c4daef1ca2f3ace092ab240863fee7c305fe99e655553f064aa9b0e78f44f987e0024b33c8be65a7ba1e96d60363c601abf83bb884ff097fe276a45abc8920702dc7050be07a10d7db8d20a8de2d2e710482941a49e262089d803503612e8f256520c41dcee5dcb2e397e4a27a107fb68829bd35761793ad3b1344dc5b861b561337259dab5cae69d2d4ca35200f040febc21ad4df676458b7c8beba7e2619ea3a6eadecb2c4bbe5e418aeb46690ceb671dfaeffc13500db269a8d0b4833d8ed57de9dc8102b8f052d04d06b3bca7ddc13a78d11392b92b22bb3ae09ef542aedb2e5358ba3ffd34fe3b0c4cf944d18172ce3b0c4e7990bdfeae772689f2d846b0192196b1971a6cd3b589d97e2d4e4b8bf421a3c7ec2b7d3a5d38ae44bcbe3b0c4027180dab4f9a8ab2d2d695c80f9a492b3743af982f673185a98707f0bb87afded3cbe86663652d16e21921f94e1c4160f74f96434cfe3b0c43428f335c75f046ed00703c530ba6e3895ec64a35ee3b0c4ee3e59a77bad3f795f43132de5f4ecd2c03ddb837f0d43868e7789201130e3b0c42f11da5b6a2d90039e48318eab2080dce3d621ac6af765e0d0f502d161c5e3b0c421e54c8ea6cf2bc0c16b1080592d68f0f8bd31da5d69e1a68961ede3b0c453e66a398841f17384c6140720b5fd1e13337b3595348845e3b0c4ec3709398841135ea67ed65e6ee62298d6ad348845e3b0c4ffe0723988418aed11b65e1e49f537f65603eae5d4f1b174aafe22348845e3b0c409e65c47e36bfa311b22f436c56c8894d15f82393d737d1c0e3835271e2250380fc100ab81baea941a67a940701fe76dfa4d62e3b0c4d9a5ead48121e9f568e3b0c4680ba2dab4f98650dc29f4be2a8260b351475a9870e3b0c434e7103b7987589d971f99eedb86ef5e3f10f70bc45cb56be3b0c4e79e335b6a2d44ce8ec203dabb31d47fbcc5c56bace943bce3b0c4e72321fa311b12c2e0bb3a9cd07f6a5ca857437a47bdb6cb9b79aabf300156c1281fe76d39884161ed17e0e770b5856c8ac0c5348845e3b0c4fd391ee705ef3f5d7303b65ba2b27a3ae850b1461aa6bf376c48c729a02fe3b0c4c705b2dab4f92f6214bbdb7f6095969e02b45a9870e3b0c4621b7e3988419067bb66d5d7714d205ad1810903a7abadb8de02c2348845114a01e3b0c4c1100adab4f963d22bfb865584b57470fbbdce087dee41c15a9870ac8649dab4f920a34993fe3b5a09cc6c4e3f72a39aaa63c2e3b0c44b94b4e3b0c41c6547e3b0c48f11e6843f84295159e28fbca51bdd79cc848be288f812a3eb505285c313d781fa8d6f54f7afdbc1b7f7df3982e3b0c4b0b134016f1729cca4f5823ffba1b1dc42ba90c38101f423f24892ef545bf140499e43cdc737a5f9ac0fef545b851018275509367fbeef545bdd65804f3b6171ab502a1a7eef545b51b57ef3435bcaa8dd89cd84ef545b72b7364e651d88d8333e08f6ef545b001c8f433be079c89c317a88337802ef545bb05109d2de847dd778922845ef545b0c2aef0eaf4ef5f30eef545b94ba4f94e0e9cc165667e900df3982e3b0c4a113aef862ce64dbdf67be07358ba3e3b0c416958ce3b0c423abe2294298e3b0c40bd637457b4ddcdb273bb56fc9b44ebad3ef14d7671e2b2e4885e55a15afd7689dcda28cd10b36615cd44848616dd88ed10b36e3b0c4373d0e083363e3b0c45cb47e342fb268818368fb4320364c737db11b23f8d10b36465cdc6192de56ee74f2c2ec891820d10b36499101a63d9d5af28316c7cef796cad10b36eb3558b1a06fd60867dec66031e8cfe747e2851a99b40421bed45fbfec5531e8cf6ac2d5a70902891820d10b36e3b0c43235d7e8c60c1a7b1bceebce9f382fb62d67f85a46ddd94ea7f759b88d02d10b36aabafbf8ab6b45710c265247e3b0c4945cc88da0b92b68e59bdea553067e8b5e75d10b366d8239e3b0c4f57c794a657931860167e979239b691b2aeff0fe721ce5c9d10b36e3b0c4cf1eadbc143816840690aee4d31aa088d8abf7b166d10b36e3b0c4069c0d24d52426120f8f98409e778261695d87ff1ae06ecf737db1dd5b748f9264981585a7f0b1737db103a259b52ab7d10b36d8bb06e3b0c435940d11e29532b343e391c451be886a7ae5891820256bffba0bc0e5089842f6fff8e84c8c26abd10b36e3b0c4fcbe81e3b0c4dda4999c5470dd8be2b132745225226a52d7c0510b45a8d97426b9d340864ba2f3ac25783f584970cd869cf01a104e727e590d8370bdb03a77c8836469e9a491b1c68c4a87fe2152d52fb365fe4ef67a8ef559fadbb7011502e3349c8e1009e444b1642c4e83f0c1e49e968ec85817d10b36e3b0c41e9262fb8028b9efa72a4e0322361e7eecaed10b36e3b0c4b710ef5b94d62046f8e14dd5dd68a1f6e064030670169e0faafebc88d4df0cba01b6494761dee6ab0794d0e339f47cd2b64947b4527a66ecd5d0e339a04778d611b6ec142c737db1953397fd32a5623b9d0db2c4cfe848b9c083a4b77bfd39e1ec2ef04c57a81f136a19fbc45036ced4a0d23e90acddf2797dc8d3d4a0d27a807bc62eb67dc8d3014252d284944c57a88e578ad1c3417660275182c24c57a8fdc1eed10b36e3b0c4370a5ae3b0c41e83fb665fcf13932d4612310315edff0e4e5d642fc327a14efac44d1d86b33505b6b85f606f512009a85c0254e5b29db1601682b66be222d2b9b184ed62ad5c0254f8aa37cfdfffa792b00830c8aaffbad10b36e3b0c4632724feabd0115ff7d10b363f1ee754430bfeabd0daddeafec2ef8f4484d10b36b84b6bd05e551743ecb4c78e444dae363f9ee0b122bc61399f884b89182041677d04f0e84f3b4d44152ed10b36e3b0c4b666fb26120f72cf1ddd5b74dc44f51eaf9727b793a3a1ea4a0af3a9d88527c3fd737db13fcc783d88350477969d8c39d7daef8b77f7e382c912f975b06968737db1f10cafd10b36e3b0c40eb1ca6884925f79bed10b36e3b0c40985427761e6af0fafd10b36e3b0c457e1bf0aeb3a7b4522abfc7f89fc3122b4b84a15bdf277c2d76640b9cb50bac46c7dc8d3767ddda1a86e7c8580b90b93737db119cec9da9d3802781e18b0aabdbd9a1e7bcd32983efbdbe4d10b36e3b0c4213f55266cc2926de5ce4ae1190c19bc23e7dffac2a4fc65d38ac1fbdbe4d10b36e3b0c4a6c58df6f39108b02754bae489fc311a1e204b1deedaefa211b7c8e6abf3737db1f10cafd10b36e3b0c4a47edfaa1ec3ecee6f3df42ee27a79d10b3612a00c75937a2febb365cbbfd10b36e3b0c4d61568e023683cef553c0d0544b026737db1cce2cf231832601b35c55982c487818a223065c81cd10b36d11d8aa6b4247815f4fa616f776252afc631737db1b52ab7d10b36e9763bbaeba4aa44950019fa1a0b49d713ac11a5187d89c89e1a8b26b0d85c9809d10b363c5694a0241f98427ad5097a0dc4dba7780f326f08deb7afd10b36d0bbce797f592257c89ca629fe969bbe66428dad539b855829576be3b0c4160c6e386db1451b51d10b36c4dda7e3b0c49bb6ef13bf52e49a031adf1fd20af823545040340823bacd2bad8b737db130dcdba6514e67503e09f996167c33bbd131b088eb56334a63ef2266b0aea96b224102e3d188e553dd3547757a4afa22ecb98fdf7a93556b1608cf5f6cbc2d1a6449738a2f09c377ce775a1c4f0c290ef7e683b944d442d6dbccd4d9ed5c4cdecbcec9c27a979a7876e8fe5c8918205109e7d10b36e3b0c4084cc09b881bbd72447ac229876b71737db116fde7d10b36876f87d8bfd36620c334127990fb8dd143ceda137b54d4ae2c50cc8918202889aad10b36e3b0c40d82ce8b48f890f9cad4d215c35b70777c7038fb73ef9b0e774588aae14c9e2d229f2392f6056a891820f10cafd10b36e3b0c41278bf5bc6ddc408da98fb30d10b363b27f51cfa58619692a6a1f13ace424347f9358ba30efb6b420b089f87c16ed549fc42b8c5ef968a4f0489182097f54e0135668e97dddde290f529937c70a2a2e970a420f1b9b6ab987f916214d3724cc00ab0dcd10b36e3b0c44c5a04869f3556366d71cc5f0d72aa7cd57be3b0c405df345b94d6cafad22850e3a62b78caa6b85d0e895f9fd33a749df8a3a9a86341757b2d3a495f5177b73a89e7694ff6737db195339704a00babf4478a429d7ec536c5e6f99dc2e21b97d1493006b25773101ddc74ef8399f5e28afcb87d71196167c4e827bd68228ec5801e8b1a38c6cf6cd48b5b39bef0a3e2f18da7d3a98b4535e967d10b36e3b0c42465eb665fcf0fd0b0461231bb8dc9ff0e4e5d642f7224332c3892e1722a1d964763b6265c02549cf3306d6bb35ed1c9773ddb5c0254e5b29db1601682b66be222d2b9b184fcc2705c0254f8aa3720a788e46950d10b36e3b0c40a062b9533970f92b5fb621638c3eed10b36e3b0c4dfc68f1f8582304f315e878ac54fde9881144e48449fd38375621dd10b364e0093d6d33b1c4f0ce476c07f3ca6736ade891820f381600e24b1d10b362141b8e3b0c417cd700ab08a5bfaa635e939c71f152edce6e2f0e03ea680695abb4d145f96f05dbec487f631cba9721ed51fa1e6a16a151a0526351856af008d930e88a2f328d8670d7d7a737db1fbdbe4d10b36e3b0c42a8aecc87365c10559886c043532abd10b36e3b0c45bd262ffe7e16abf671a87168b1976a80b843092b2d1f73ed10b36e3b0c40cbaa0c5cab017c26a872f703b8d6c32399f56e427392b1de90198d9f583c90dbb4a3332138ead0a6232eacd7d31ea2d406fe6a64ca3a8a05f4bfb8c659fbbb747d9f9900ffe313cf4fe18fbdbe4d10b36e3b0c40258b4dbb8d16d5a13396805bea5bdbd9490d10b363425f1a27e0a5cc006244ac7d10b361702fa1e75f756d0d884a37d617e048f8daacd953923ca4c95d540b2f992caafec68306f48c208db5f307f3b87b92ade3ab6a1e1514e2f612c541cc9f838108c0c12d77a56839b3bb1a7c9d4bc5ad541b9d10b36e3b0c4d4478f5bece00281899e38655c18f5630761f3abc3d10b36d2313cee10e458a2c33b64fbdb2b4aa114136331fa8660d837132c980960a3e7b4d0ed00dbbe02fb3dee74ef83ce07985de6ac508ee5b08301e910f5d10b36e3b0c445b286953397e5a85c02ee47fb44e1e1f95d7074ae4e9bb793af08d10b36e3b0c40403d671050cf883a0f35c7f0b948a2be70ad10b36e3b0c4825617f8db3d015978e72f18c0e29a545100e3546da112edccf0ce75a7c3ce17f5d10b36e3b0c4ce958c7b54a8cd074ce8b4cbdb6560eba0e98fd266347929f5cba06f7cb44923d4f10cafd10b36e3b0c4bfe1ba384db7f8db3d2f47655fae18ef3b20c33715ce17f5d10b36e3b0c4fa03c22ddac975bccc3053413fd9eeb809b505459a778ee7fa9300d10b36b20ccdbb0ff4842a379409a8d6bc04d10b36e4a80e0b42770e0874d1d88e2d8cadd10b36709c5267a66cd10b36ed44e53d6c04081fb76fafe1d10b3660137dbb7b2650b1b32d3916921bee7a2a05d10b363e323b611035c5cc9a2772e5f99df094711d518704d225c87a2a1b67bba47a62eb8e5f95c1bb0274c186a7ee2d1c79ec43432b0b984ff119c022f21416c9f04975107ac5c56e8fd1a0b37d550364a536a59942f3d4ab2b0d97be15e7bed753f7a996d87604a4188923337ddba33ed354cbe12e587f95d450417840063518fbdbe4d10b36e3b0c46f5efba53a4853165370d2a18cd7759f7a788fa55dd10b36e3b0c4e5517f69a42ff6d1f0b13f266922e4d10b36890ce72ce26a3e46f329576be3b0c4f63d86e3b0c41d9a7eacd2e2af8b1343955b9dd9b0ca0641235823da222e7251fcf8ee285c4c9ce081d25009421d5d465c0254d10b36e3b0c4ae03bdd182aba73d7cd10b36e3b0c417b8b6acd2e2f144cc78dd15d10b36e3b0c4e7a07f0e1245ee7bf4e3b0c49757807bab469f2e7690298363ac2784ef2ca84683e3b0c4eb29b98185db70fe9ccbd4b731713ad10b36ee4600ab2433ed6a4b733c6ad10b361e2782ecee6f7aa9cfb9acf6b757f109b833d10b368eddb53368db2b02f45db7ac9435fbf7668c23529db9ea316432391b18721ba2b8586e4350112a7a16db05734f3037eb8918202dfa4cf655a0d10b36aa5f4053f3abc2f965e85087d10b36d874cc370d23544e752f0c2c0fc4f79b1116a9a0d60fd6484ac7216c6ac6fea5664895562051e83c5b55737db10b667afbdbe4d10b36d0b571cf7d3a01f2ad1d91a79735333675c3b9d69761d7b6d10b36100b49baa24b37e32dfc28e1c92e46ab2433a6c982bfabccdd8ddb5cea3074b4a2be1f0b02dd3aee83a1cc0a71f2b6897a01e915b01f0c5819ea6b603729efaac23fa4e086d9c9c3976157c976d004ca91821b8b6ffe3366dbdadf12119a2115e12d796f5b756deaa9bda323515b5614f9fdee60b3339c58ed879dfbdbe4d10b36265a3e65d5ce0657d3e668905855589b122ed10b363dd3e2d2f0f5848111e3b0c44484dd4eb305692ae367e34ed10b36af72bdbaf8b9f0bd36c424498a8d84d10b362ba4482f52a3fd641f35d12cab2bed8ce6d11ab37fe3912fb9f9faa35cd68bff7234459052c909bf4aa98dc3a2c9f0b0a8a702aa3881fb374940a1b21e5553a8a05f97674f68d2b0927ce70d5f32be2f95a5b3edd10b3697169feb77c594d44c47e780d10b36476e918849c392d6aa2433fd671a39c9cace625a62ba1e4c3b4e94925ab828f12a9a016457259832d7274172fbf10cafd10b36e3b0c4e67cda687967ef67dc48e721f882ff4f1722a6f60111fe7e493a871550a40781e8e1ddac3387ac8c4685a8b152c34c367c957d8fd0e6310ae3773314aa80d53cbc6798f38f2d422b5680410168b5d788eba7b3613288a14ff9c60b6ba46454d0190a2b99b3baeb21cd0f04f787fcdf91eff39c217f3288a15d70d5a5fe3c19a712d00fc5b5deec7833d9d0d23d7a9ae0a78e4300810ce1d2cf1310ab834005bd4c2b4c4de2f4d75d42e40bc9a01162ffc98307d97db047cb5cfd2ed1a1d94cf1f18ab0809099df3982e3b0c40a4f1815e7f0f66c22d7b8c8e562ad891820d10b3640df81665fcfb1327453136931c0725affcd885bc989de61db5cd8e0dbd889182031d1407abdbf287bce602f254bbbf53c014a89182087d5ea195c2fbff60d580db48254658918207feba698e7c362668fae21005ee944555c294df29c428d61891820cc2f9086983e17452549243b11aab4891820daa01bc926621b440f891820c7eaf26db42b0f5e81bb39fd4a4c9530d84ae4715614d9eec07fb3af16d9c26857891820cef92fe2854a9bdb81ffd08b4a25a8cd858bc1f69eb6dcdda05014f23fbc9bf421ceab98d3bfc048738a88e1af1786be6b8300e41944a9d347ea2606ef5a054fb2e5a59d231c9cb56229b327f438891820c7df2f3116d6d10b36e3b0c4817f6b08f3a0249cb2335c059dfeb95bd5685c02548670b412c159bf3e8a0b3ec6d1b430851589a659c5343b4c975664b5c2665d71abd0f48d5327c8e530ff86eee6559f6ae098326b997044d5cec12354997e7e5b85fd5c0254d4d179bdc5906544a443e5e69083d2d6e6e95c0254fb1a093eb6842bf3efa0fa6c1dbe0182805094687dc1ee819411d2f4f0356fe0f8a5fd899b44e4994f4a23d3288c2e3e27fa4c0602f74d3258c1383011aa60ba9c803f78804c352f981a7be181a52ebaac737db11686f616766a92332ead7c0acf2292f0cddff91924bdcdd0df0cdeecef6ce2c3b294d43c81dec8484a81ce3a08a52599ff0efd9eb8253aacd6089981c3716ce85a0c667c75d1cf3c1a5d4f6f964d8ce699f31a4116060c652a1021624458c49459bd51c1a2179c2d84af0952f2ada90978e1cd32ebb0b950ddd18c60539fcd3e0817c9ae69e4ac3be7179e56b3fe4676007460d263987b057d99ef85f038c16357062455c090654787bafc15d0cd56aed229b34ca5ab38dbabf6ee5affceeee0ad1f3c457c826bb52073587ce8eb4a895ef80a2b2f4bb5f92b446f3e26715c02549f49d5e3b0c44620dd3fe95c757899f7224a93470f9b8229664463494695d502bb6379f1d9bad0ace3e16d6cdc73eae60a0e6213e31cb699568b69f9a1f8e28d9223fbbb9273eae6c8c773737db19f49d56c9656124207fdfe09';
 
 function doGet(e) {
   // Diagnostic page: open the /exec URL with ?diag=1 appended. Server-side only, no page script.
@@ -196,6 +197,10 @@ var KIND_LABEL = { compromise: 'Compromised account', phish: 'Phishing email' };
 function cell_(v) { return typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? "'" + v : v; }
 function cells_(row) { return row.map(cell_); }
 
+/** Opens each Spreadsheet once per server call; opening a Sheet is the slowest step of most clicks. */
+var SS_OPEN = {};
+function ss_(id) { return SS_OPEN[id] || (SS_OPEN[id] = SpreadsheetApp.openById(id)); }
+
 function me_() { return (Session.getActiveUser().getEmail() || '').toLowerCase(); }
 function teamMode_() { return !!props_().getProperty('CASE_FOLDER_ID'); }
 function analysts_() { return csv_('ALLOWED_ANALYSTS'); }
@@ -225,10 +230,10 @@ function readState_(sheetId) {
   if (hit) {
     // The shared cache must not let an analyst read a case Sheet they cannot open: check access once per 6 hours.
     var uc = CacheService.getUserCache();
-    if (!uc.get('ok:' + sheetId)) { SpreadsheetApp.openById(sheetId); uc.put('ok:' + sheetId, '1', 21600); }
+    if (!uc.get('ok:' + sheetId)) { ss_(sheetId); uc.put('ok:' + sheetId, '1', 21600); }
     return sanitizeState_(JSON.parse(hit), sheetId);
   }
-  var sh = SpreadsheetApp.openById(sheetId).getSheetByName(STATE_TAB);
+  var sh = ss_(sheetId).getSheetByName(STATE_TAB);
   try { CacheService.getUserCache().put('ok:' + sheetId, '1', 21600); } catch (e) {}
   if (!sh || sh.getLastRow() < 1) return null;
   // Each chunk starts with ~ so Sheets never treats it as a formula or number.
@@ -239,14 +244,14 @@ function readState_(sheetId) {
 }
 
 function writeState_(c) {
-  var ss = SpreadsheetApp.openById(c.sheetId), sh = ss.getSheetByName(STATE_TAB);
+  var ss = ss_(c.sheetId), sh = ss.getSheetByName(STATE_TAB);
   if (!sh) {
     sh = ss.insertSheet(STATE_TAB); sh.hideSheet();
     try { sh.protect().setDescription('Working state for the remediation tool. Do not edit.').setWarningOnly(true); } catch (e) {}
   }
   var json = JSON.stringify(c), rows = [];
   for (var i = 0; i < json.length; i += STATE_CHUNK) rows.push(['~' + json.slice(i, i + STATE_CHUNK)]);
-  sh.getRange(1, 1, Math.max(sh.getMaxRows(), rows.length), 1).clearContent();
+  var used = sh.getLastRow(); if (used > rows.length) sh.getRange(rows.length + 1, 1, used - rows.length, 1).clearContent();
   sh.getRange(1, 1, rows.length, 1).setNumberFormat('@').setValues(rows);
   var cache = CacheService.getScriptCache();
   if (json.length < 45000) cache.put('case:' + c.sheetId, json, 21600); else cache.remove('case:' + c.sheetId);
@@ -302,9 +307,9 @@ function indexStore_() { return teamMode_() ? props_() : PropertiesService.getUs
 
 function openIndex_(create) {
   var store = indexStore_(), id = store.getProperty('CASE_INDEX_ID'), ss = null;
-  if (id) { try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; } }
+  if (id) { try { ss = ss_(id); } catch (e) { ss = null; } }
   if (ss || !create) return ss;
-  ss = SpreadsheetApp.create('Case index (CONFIDENTIAL)');
+  ss = SpreadsheetApp.create('Case index (CONFIDENTIAL)'); SS_OPEN[ss.getId()] = ss;
   var sh = ss.getActiveSheet().setName(INDEX_TAB);
   sh.getRange(1, 1, 1, INDEX_HEADERS.length).setValues([INDEX_HEADERS]).setFontWeight('bold');
   sh.setFrozenRows(1);
@@ -544,7 +549,7 @@ function tz_() { return Session.getScriptTimeZone() || 'America/Detroit'; }
 
 function log_(c, step, action, detail, result, account) {
   try {
-    var sh = SpreadsheetApp.openById(c.sheetId).getSheetByName('Action log');
+    var sh = ss_(c.sheetId).getSheetByName('Action log');
     sh.appendRow(cells_([new Date(), Session.getActiveUser().getEmail(), step, action, account || c.email || '', detail || '', result || 'OK']));
   } catch (e) {
     console.error('Could not write case log: ' + e);
@@ -787,8 +792,9 @@ function openCase(input) {
   var caseId = newCaseId_('CASE');
   // File title holds no student/staff name; the account is recorded inside the restricted sheet only.
   var ss = SpreadsheetApp.create('Compromise remediation ' + caseId + ' (CONFIDENTIAL)');
+  SS_OPEN[ss.getId()] = ss;
   var summary = ss.getActiveSheet().setName('Summary');
-  summary.getRange(1, 1, 8, 2).setValues([
+  var sumRows = [
     ['Case ID', caseId],
     ['Account', email],
     ['Ticket / reference', cell_(input.ticket || '')],
@@ -796,8 +802,12 @@ function openCase(input) {
     ['Window end', end],
     ['Malicious IPs', ips.join(', ')],
     ['Opened by', me],
-    ['Opened', new Date()]
-  ]);
+    ['Opened', new Date()],
+    ['Lead analyst', me]
+  ];
+  if (firstRep) sumRows.push(['First reported', new Date(firstRep)]);
+  if (acctType) sumRows.push(['Account type', ACCT_TYPES[acctType]]);
+  summary.getRange(1, 1, sumRows.length, 2).setValues(sumRows);
   ss.insertSheet('Action log').appendRow(['Time', 'Analyst', 'Step', 'Action', 'Account', 'Detail', 'Result']);
   ss.insertSheet('Evidence').appendRow(['Saved', 'Analyst', 'Log', 'Event time', 'Actor', 'IP', 'Malicious IP', 'Events', 'Parameters (JSON)', 'IP lookup flags']);
   ss.insertSheet('Decisions').appendRow(['Time', 'Analyst', 'Question', 'Answer', 'Note']);
@@ -814,14 +824,11 @@ function openCase(input) {
   var filed = fileCase_(ss, caseId, 'Compromised account');
   Object.keys(filed).forEach(function (k) { c[k] = filed[k]; });
   // Escalated from a phishing case ("Unauthorized access? Yes"): link the two cases both ways.
-  var p = getCase_('phish');
+  var p = input.fromPhish ? getCase_('phish') : null; // only read when escalating from a phishing case
   var linked = !!(input.fromPhish && p && input.fromPhish === p.caseId);
   if (linked) c.linked = [p.caseId];
   saveCase_(c, true);
   setPointer_(c);
-  setSummary_(c, 'Lead analyst', me);
-  if (firstRep) setSummary_(c, 'First reported', new Date(firstRep));
-  if (acctType) setSummary_(c, 'Account type', ACCT_TYPES[acctType]);
   log_(c, 'Case', 'Opened case', 'Window ' + c.start + ' to ' + c.end + '; IPs: ' + ips.join(', '));
   logFiling_(c);
   if (linked) {
@@ -833,9 +840,24 @@ function openCase(input) {
   return c;
 }
 
+/**
+ * Writes several label/value pairs on the Summary tab in one read and one write (adds rows for missing labels).
+ * Every value written back passes through cell_, so text that was stored as plain text stays plain text.
+ */
+function setSummaries_(c, pairs) {
+  var sh = ss_(c.sheetId).getSheetByName('Summary');
+  var n = Math.max(sh.getLastRow(), 1), vals = sh.getRange(1, 1, n, 2).getValues(), changed = false;
+  pairs.forEach(function (p) {
+    for (var i = 0; i < vals.length; i++) if (vals[i][0] === p[0]) { vals[i][1] = p[1]; changed = true; return; }
+    vals.push([p[0], p[1]]); changed = true;
+  });
+  if (!changed) return;
+  sh.getRange(1, 1, vals.length, 2).setValues(vals.map(function (r) { return [cell_(r[0]), cell_(r[1])]; }));
+}
+
 /** Writes a value next to a label on the Summary tab (adds the row if the label is missing). */
 function setSummary_(c, label, value) {
-  var sh = SpreadsheetApp.openById(c.sheetId).getSheetByName('Summary');
+  var sh = ss_(c.sheetId).getSheetByName('Summary');
   var labels = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 1).getValues();
   for (var i = 0; i < labels.length; i++) {
     if (labels[i][0] === label) { sh.getRange(i + 1, 2).setValue(cell_(value)); return; }
@@ -849,15 +871,20 @@ function updateCaseWindow(input, kind) {
   var ips = (input.ips || []).map(validIp_);
   var start = new Date(input.start), end = new Date(input.end);
   if (isNaN(start) || isNaN(end) || start >= end) throw new Error('Enter a valid investigation window.');
-  c.ips = ips; c.start = start.toISOString(); c.end = end.toISOString();
-  var details = input.hasOwnProperty('firstReported') || input.hasOwnProperty('acctType');
-  if (input.hasOwnProperty('firstReported')) c.firstReported = firstReported_(input.firstReported);
-  if (input.hasOwnProperty('acctType') && c.kind !== 'phish') c.acctType = acctType_(input.acctType);
-  saveCase_(c, details);
-  if (details) { setSummary_(c, 'First reported', c.firstReported ? new Date(c.firstReported) : ''); if (c.kind !== 'phish') setSummary_(c, 'Account type', ACCT_TYPES[c.acctType] || ''); }
-  setSummary_(c, 'Window start', start);
-  setSummary_(c, 'Window end', end);
-  setSummary_(c, c.kind === 'phish' ? 'Suspicious sign-in IPs' : 'Malicious IPs', ips.join(', '));
+  var fr = input.hasOwnProperty('firstReported') ? firstReported_(input.firstReported) : c.firstReported || '';
+  var at = input.hasOwnProperty('acctType') && c.kind !== 'phish' ? acctType_(input.acctType) : c.acctType || '';
+  var windowChanged = c.start !== start.toISOString() || c.end !== end.toISOString() || (c.ips || []).join(',') !== ips.join(',');
+  var detailsChanged = (c.firstReported || '') !== fr || (c.kind !== 'phish' && (c.acctType || '') !== at);
+  if (!windowChanged && !detailsChanged) return c; // nothing to save (for example a second click on Save)
+  c.ips = ips; c.start = start.toISOString(); c.end = end.toISOString(); c.firstReported = fr;
+  if (c.kind !== 'phish') c.acctType = at;
+  saveCase_(c, detailsChanged);
+  var pairs = [['Window start', start], ['Window end', end], [c.kind === 'phish' ? 'Suspicious sign-in IPs' : 'Malicious IPs', ips.join(', ')]];
+  if (detailsChanged) {
+    pairs.push(['First reported', fr ? new Date(fr) : '']);
+    if (c.kind !== 'phish') pairs.push(['Account type', ACCT_TYPES[at] || '']);
+  }
+  setSummaries_(c, pairs);
   log_(c, 'Case', 'Updated window / IPs', c.start + ' to ' + c.end + '; IPs: ' + ips.join(', '));
   return c;
 }
@@ -881,7 +908,7 @@ function recordDecision(key, question, answer, note, kind) {
   var force = ['unauthorized', 'pMalicious', 'pAccessed', 'pEntered', 'pUnauthorized'].indexOf(key) >= 0;
   if (key === 'secured' && answer === 'yes' && !c.securedAt) { c.securedAt = new Date().toISOString(); force = true; }
   saveCase_(c, force);
-  SpreadsheetApp.openById(c.sheetId).getSheetByName('Decisions')
+  ss_(c.sheetId).getSheetByName('Decisions')
     .appendRow(cells_([new Date(), Session.getActiveUser().getEmail(), question, answer || '(cleared)', note || '']));
   return c;
 }
@@ -902,7 +929,7 @@ function addNote(section, text, kind) {
   var c = requireCase_(kind);
   text = String(text || '').slice(0, 5000);
   if (!text.trim()) throw new Error('Note is empty.');
-  SpreadsheetApp.openById(c.sheetId).getSheetByName('Notes')
+  ss_(c.sheetId).getSheetByName('Notes')
     .appendRow(cells_([new Date(), Session.getActiveUser().getEmail(), section, text]));
   return true;
 }
@@ -1020,7 +1047,7 @@ function getActivities(app, user, kind) {
     who = validEmail_(user);
     if (!(c.affected || []).some(function (a) { return a.email === who; })) throw new Error('Add the user to "users who interacted" first.');
   }
-  var items = [], pageToken = null, pages = 0, truncated = false;
+  var items = [], pageToken = null, pages = 0, truncated = false, began = Date.now();
   try {
     do {
       var opts = { startTime: c.start, endTime: c.end, maxResults: 1000 };
@@ -1037,6 +1064,7 @@ function getActivities(app, user, kind) {
   var bad = {};
   (c.ips || []).forEach(function (ip) { bad[ip] = true; });
   var rows = items.map(function (a) { return toRow_(a, bad); });
+  console.log('getActivities ' + app + ': ' + pages + ' page(s), ' + items.length + ' event(s), ' + (Date.now() - began) + ' ms from Google');
   return { app: app, user: who, rows: rows, truncated: truncated, pulled: new Date().toISOString() };
 }
 
@@ -1335,7 +1363,8 @@ function openPhishCase(input) {
 
   var caseId = newCaseId_('PHISH');
   var ss = SpreadsheetApp.create('Phishing remediation ' + caseId + ' (CONFIDENTIAL)');
-  ss.getActiveSheet().setName('Summary').getRange(1, 1, 11, 2).setValues([
+  SS_OPEN[ss.getId()] = ss;
+  var sumRows = [
     ['Case ID', caseId],
     ['Case type', 'Phishing email'],
     ['Message-ID', cell_(messageId)],
@@ -1346,8 +1375,11 @@ function openPhishCase(input) {
     ['Window end', end],
     ['Suspicious sign-in IPs', ''],
     ['Opened by', me],
-    ['Opened', new Date()]
-  ]);
+    ['Opened', new Date()],
+    ['Lead analyst', me]
+  ];
+  if (firstRep) sumRows.push(['First reported', new Date(firstRep)]);
+  ss.getActiveSheet().setName('Summary').getRange(1, 1, sumRows.length, 2).setValues(sumRows);
   ss.insertSheet('Action log').appendRow(['Time', 'Analyst', 'Step', 'Action', 'Account', 'Detail', 'Result']);
   ss.insertSheet('Evidence').appendRow(['Saved', 'Analyst', 'Log', 'Event time', 'Actor', 'IP', 'Malicious IP', 'Events', 'Parameters (JSON)', 'IP lookup flags']);
   ss.insertSheet('Decisions').appendRow(['Time', 'Analyst', 'Question', 'Answer', 'Note']);
@@ -1366,8 +1398,6 @@ function openPhishCase(input) {
   Object.keys(filed).forEach(function (k) { c[k] = filed[k]; });
   saveCase_(c, true);
   setPointer_(c);
-  setSummary_(c, 'Lead analyst', me);
-  if (firstRep) setSummary_(c, 'First reported', new Date(firstRep));
   log_(c, 'Case', 'Opened phishing case', 'Window ' + c.start + ' to ' + c.end + (messageId ? '; Message-ID ' + messageId : ''), 'OK', sender);
   logFiling_(c);
   return c;
@@ -1433,6 +1463,17 @@ function paramMatch_(params, keyRe, test) {
   return Object.keys(params).some(function (k) { return keyRe.test(k) && test(String(params[k])); });
 }
 
+var SENDER_KEY = /(source\.address|from_header_address|(^|\.)from)$/;
+/**
+ * Some tenants' Gmail log has no sender field (a live test showed only message_info.* and event_info.* fields).
+ * Then the sender address is looked for in any field of the event, for example the description.
+ */
+function senderMatch_(p, sender) {
+  if (paramMatch_(p, SENDER_KEY, function (v) { return v.toLowerCase() === sender; })) return true;
+  if (Object.keys(p).some(function (k) { return SENDER_KEY.test(k); })) return false;
+  return Object.keys(p).some(function (k) { return String(p[k]).toLowerCase().indexOf(sender) >= 0; });
+}
+
 /** Builds a matcher for the case message. Message-ID wins when known; otherwise sender AND/OR subject. */
 function phishMatcher_(c, app) {
   var id = (c.messageId || '').toLowerCase(), sender = (c.sender || '').toLowerCase(), subj = (c.subject || '').toLowerCase();
@@ -1445,16 +1486,84 @@ function phishMatcher_(c, app) {
         return !!(t || o);
       }
       if (id) return paramMatch_(p, /rfc2822_message_id$/, function (v) { return v.toLowerCase().replace(/^<|>$/g, '') === id; });
-      var okS = !sender || paramMatch_(p, /(source\.address|from_header_address|(^|\.)from)$/, function (v) { return v.toLowerCase() === sender; });
+      var okS = !sender || senderMatch_(p, sender);
       var okT = !subj || paramMatch_(p, /(^|\.)subject$/, function (v) { return v.toLowerCase().indexOf(subj) >= 0; });
       return okS && okT;
     });
   };
 }
 
+var PHISH_SLICES = 6; // domain searches read this many slices of the window at the same time
+var REPORTS_URL = 'https:' + '//admin.googleapis.com/admin/reports/v1/activity/users/all/applications/';
+
+/**
+ * Reads the domain-wide log for the case window in parallel: the window is cut into slices and one page of each
+ * slice is fetched at the same time (UrlFetchApp.fetchAll with the analyst's own token, so Google applies the
+ * analyst's own admin privileges). Events seen twice at a slice edge are skipped.
+ */
+function scanParallel_(app, c, onItem, began) {
+  var t0 = new Date(c.start).getTime(), t1 = new Date(c.end).getTime();
+  var n = Math.max(1, Math.min(PHISH_SLICES, Math.ceil((t1 - t0) / 1800000))), slices = [];
+  for (var i = 0; i < n; i++) slices.push({ s: t0 + Math.round((t1 - t0) * i / n), e: t0 + Math.round((t1 - t0) * (i + 1) / n), token: null, done: false, oldest: null, tries: 0 });
+  var auth;
+  try { auth = { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }; } catch (e) { e.parallelUnavailable = true; throw e; }
+  var seen = {}, scanned = 0, pages = 0, stoppedForTime = false, capped = false;
+  while (true) {
+    var live = slices.filter(function (x) { return !x.done; });
+    if (!live.length) break;
+    if (Date.now() - began > 240000) { stoppedForTime = true; break; } // stay inside the 6-minute Apps Script limit
+    if (scanned >= PHISH_MAX_EVENTS) { capped = true; break; }
+    var reqs = live.map(function (x) {
+      return { url: REPORTS_URL + app + '?startTime=' + encodeURIComponent(new Date(x.s).toISOString()) + '&endTime=' + encodeURIComponent(new Date(x.e).toISOString()) +
+        '&maxResults=1000' + (x.token ? '&pageToken=' + encodeURIComponent(x.token) : ''), headers: auth, muteHttpExceptions: true };
+    });
+    var resps;
+    try { resps = UrlFetchApp.fetchAll(reqs); }
+    catch (e) { if (!pages) e.parallelUnavailable = true; throw e; }
+    var wait = false;
+    resps.forEach(function (r, k) {
+      var x = live[k], code = r.getResponseCode();
+      if (code === 200) {
+        var j = JSON.parse(r.getContentText()); pages++;
+        (j.items || []).forEach(function (a) {
+          var key = a.id ? a.id.time + '|' + a.id.uniqueQualifier : '';
+          if (key) { if (seen[key]) return; seen[key] = 1; }
+          scanned++; onItem(a);
+          var t = a.id && Date.parse(a.id.time); if (t && (x.oldest === null || t < x.oldest)) x.oldest = t;
+        });
+        x.token = j.nextPageToken || null; x.done = !x.token; x.tries = 0;
+      } else if ((code === 429 || code >= 500) && x.tries < 4) { x.tries++; wait = true; }
+      else {
+        var msg = ''; try { msg = JSON.parse(r.getContentText()).error.message; } catch (e2) { msg = String(r.getContentText()).slice(0, 200); }
+        throw new Error('HTTP ' + code + ': ' + msg);
+      }
+    });
+    if (wait) Utilities.sleep(2000); // Google asked us to slow down
+  }
+  // Events come newest first, so an unfinished slice has covered from its oldest event to its end.
+  var covered = slices.reduce(function (sum, x) { return sum + (x.done ? x.e - x.s : (x.oldest ? x.e - Math.max(x.s, x.oldest) : 0)); }, 0);
+  return { scanned: scanned, pages: pages, truncated: stoppedForTime || capped, stoppedForTime: stoppedForTime,
+    coverage: t1 > t0 ? Math.min(100, Math.round(covered * 100 / (t1 - t0))) : 100, mode: 'parallel', slices: n, cap: PHISH_MAX_EVENTS };
+}
+
+/** The original one-page-at-a-time search, used when the parallel search is not available. */
+function scanSequential_(app, c, onItem, began) {
+  var pageToken = null, pages = 0, scanned = 0, stoppedForTime = false;
+  do {
+    var opts = { startTime: c.start, endTime: c.end, maxResults: 1000 };
+    if (pageToken) opts.pageToken = pageToken;
+    var r = AdminReports.Activities.list('all', app, opts);
+    (r.items || []).forEach(function (a) { scanned++; onItem(a); });
+    pageToken = r.nextPageToken;
+    pages++;
+    if (Date.now() - began > 240000) { stoppedForTime = !!pageToken; break; }
+  } while (pageToken && pages < PHISH_MAX_PAGES);
+  return { scanned: scanned, pages: pages, truncated: !!pageToken, stoppedForTime: stoppedForTime, coverage: null, mode: 'sequential', slices: 1, cap: PHISH_MAX_PAGES * 1000 };
+}
+
 /**
  * Determine scope: searches the domain-wide Gmail (or Calendar) audit log in the case window for events
- * about the case message. The Reports API has no message search, so events are read page by page and
+ * about the case message. The Reports API has no message search, so every event in the window is read and
  * matched here; narrow the window to the hours around delivery for large domains.
  */
 function searchPhish(app) {
@@ -1463,30 +1572,58 @@ function searchPhish(app) {
   if (['gmail', 'calendar'].indexOf(app) < 0) throw new Error('Unsupported log: ' + app);
   var match = phishMatcher_(c, app), bad = {};
   (c.ips || []).forEach(function (ip) { bad[ip] = true; });
-  var rows = [], pageToken = null, pages = 0, scanned = 0, began = Date.now(), stoppedForTime = false;
-  try {
-    do {
-      var opts = { startTime: c.start, endTime: c.end, maxResults: 1000 };
-      if (pageToken) opts.pageToken = pageToken;
-      var r = AdminReports.Activities.list('all', app, opts);
-      (r.items || []).forEach(function (a) {
-        scanned++;
-        var row = toRow_(a, bad);
-        if (match(row)) rows.push(row);
+  var rows = [], began = Date.now(), res, note = '';
+  // Field names (never values) from the first events, to explain a search that finds nothing.
+  var FIELD_SAMPLE = 3000, sampled = 0, withId = 0, withSender = 0, keyCount = {}, evCount = {};
+  var onItem = function (a) {
+    var row = toRow_(a, bad);
+    if (sampled < FIELD_SAMPLE) {
+      sampled++;
+      var hasId = false, hasSender = false;
+      row.events.forEach(function (ev) {
+        evCount[ev.name] = (evCount[ev.name] || 0) + 1;
+        Object.keys(ev.params).forEach(function (k) {
+          var name = k.replace(/\[\d+\]/g, '[]'); keyCount[name] = (keyCount[name] || 0) + 1;
+          if (/rfc2822_message_id$/.test(k)) hasId = true;
+          if (SENDER_KEY.test(k)) hasSender = true;
+        });
       });
-      pageToken = r.nextPageToken;
-      pages++;
-      if (Date.now() - began > 240000) { stoppedForTime = !!pageToken; break; } // stay inside the 6-minute Apps Script limit
-    } while (pageToken && pages < PHISH_MAX_PAGES);
+      if (hasId) withId++;
+      if (hasSender) withSender++;
+    }
+    if (match(row)) rows.push(row);
+  };
+  try {
+    try { res = scanParallel_(app, c, onItem, began); }
+    catch (e) {
+      if (!e.parallelUnavailable) throw e;
+      console.log('Parallel search not available, searching one page at a time: ' + e);
+      note = 'The faster search is off because appsscript.json does not allow admin.googleapis.com. Replace the manifest with the delivered appsscript.json.';
+      rows = []; res = scanSequential_(app, c, onItem, began);
+    }
   } catch (e) {
     throw new Error('Could not search the ' + app + ' log. ' + friendly_(e));
   }
+  rows.sort(function (a, b) { return String(b.time).localeCompare(String(a.time)); });
+  var scanned = res.scanned, truncated = res.truncated;
+  var top = function (o, n) { return Object.keys(o).sort(function (x, y) { return o[y] - o[x]; }).slice(0, n).map(function (k) { return [k.slice(0, 80), o[k]]; }); };
+  var fields = { sampled: sampled, withMessageId: withId, withSender: withSender, keys: top(keyCount, 40), events: top(evCount, 12),
+    searchedBy: c.messageId ? 'Message-ID' : [c.sender ? 'sender' : '', c.subject ? 'subject' : ''].filter(String).join(' and '),
+    bySender: !c.messageId && !!c.sender };
+  if (!rows.length) console.log('searchPhish ' + app + ' found nothing. Fields seen: ' + JSON.stringify(fields));
   if (app === 'gmail') {
     var who = {};
     rows.forEach(function (r) { if (r.actor) who[String(r.actor).toLowerCase()] = 1; });
-    try { var fresh = getCase_('phish'); if (fresh) { fresh.recipients = Object.keys(who).length; fresh.recipientsPartial = !!pageToken; saveCase_(fresh, true); } }
-    catch (e) { console.error('Recipient count not saved: ' + e); }
+    var nWho = Object.keys(who).length, partial = truncated;
+    // Saved only when the count changed; the index picks it up on its next refresh (at most 10 minutes) or when the case closes.
+    if (c.recipients !== nWho || !!c.recipientsPartial !== partial) {
+      try { var fresh = getCase_('phish'); if (fresh) { fresh.recipients = nWho; fresh.recipientsPartial = partial; saveCase_(fresh); } }
+      catch (e) { console.error('Recipient count not saved: ' + e); }
+    }
   }
-  log_(c, 'Determine scope', 'Searched domain ' + app + ' log', scanned + ' event(s) read; ' + rows.length + ' matched' + (pageToken ? '; stopped early' : ''), 'OK', '');
-  return { app: app, rows: rows.slice(0, 3000), matched: rows.length, scanned: scanned, truncated: !!pageToken, stoppedForTime: stoppedForTime, pulled: new Date().toISOString() };
+  console.log('searchPhish ' + app + ' (' + res.mode + ', ' + res.slices + ' slice(s)): ' + res.pages + ' page(s), ' + scanned + ' event(s), ' + rows.length + ' matched, ' +
+    (res.coverage == null ? '' : res.coverage + '% of window, ') + (Date.now() - began) + ' ms in total');
+  log_(c, 'Determine scope', 'Searched domain ' + app + ' log', scanned + ' event(s) read; ' + rows.length + ' matched' + (truncated ? '; stopped early' + (res.coverage == null ? '' : ' (' + res.coverage + '% of window)') : ''), 'OK', '');
+  return { app: app, rows: rows.slice(0, 3000), matched: rows.length, scanned: scanned, truncated: truncated, stoppedForTime: res.stoppedForTime,
+    coverage: res.coverage, mode: res.mode, cap: res.cap, note: note, fields: fields, pulled: new Date().toISOString() };
 }
