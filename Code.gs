@@ -16,8 +16,19 @@
  *
  * Required Script Property:
  *   ALLOWED_ANALYSTS  comma-separated list of staff emails allowed to use the tool
- * Optional Script Property:
+ * Optional Script Properties:
  *   ALLOWED_DOMAINS   comma-separated domains a case account may belong to (e.g. district.org)
+ *   SETTINGS_ADMINS   comma-separated analyst emails who may change settings on the in-app Settings page
+ * Created by the tool: CASE_INDEX_ID (the case index Sheet; a user property when no case folder is set).
+ * Set on the Settings page (stored as Script Properties):
+ *   CASE_FOLDER_ID    Google Drive folder where new case Sheets are filed
+ *   CASE_SUBFOLDERS   'on' (default) puts each case in its own subfolder; 'off' files Sheets directly
+ *   HOME_STATE        two-letter US state for the IP "outside home state" flag (default MI)
+ *   GUIDE_URL         link to the Google Doc copy of the user guide
+ *   DISTRICT_NAME     shown in the header and in notices to other organizations
+ *   CASE_PREFIX       optional 2-8 letters/digits put in front of case IDs (e.g. XYZ-CASE-20261212-0930)
+ *   HEADER_COLOR      optional colour band across the top of the page (a preset name or #rrggbb), for branding
+ *   KNOWN_IPS         JSON list of the district's own public IPs or ranges: [{"ip":"192.0.2.10","label":"Main"}]
  */
 
 var APP_TITLE = 'Workspace Incident Remediation';
@@ -29,11 +40,11 @@ var PHISH_MAX_PAGES = 20; // domain-wide searches: up to 20,000 events
 
 /* ---------------- Web app entry ---------------- */
 
-var BUILD = '2026-12-11i';
-var INDEX_SHA256 = '9c7b0caa150eff5ad338ad81beb3e5ec917f8550525370f4714acce44d9f28c3'; // fingerprint of the delivered Index.html (CR removed, trailing whitespace trimmed)
-var INDEX_LENGTH = 132960;
+var BUILD = '2026-12-12i';
+var INDEX_SHA256 = '4d6b7ce70fd85fe7b4f0332c9e3ca5d864595cad48e2e1dca7b22739f333d4f0'; // fingerprint of the delivered Index.html (CR removed, trailing whitespace trimmed)
+var INDEX_LENGTH = 204694;
 // Short fingerprint of every line of the delivered Index.html (6 hex characters per line), so ?diag=1 can name damaged lines.
-var INDEX_LINE_HASHES = 'c77e51876b0ace519cdd00780dadde3ddf337681f5bdde13c559fe10b399ba90f0ed959b737db1607b30fdf2d5b13660f53cbed27b620807b7153970ab6a5d17af7b8acff814796fa4526bfaf8b543a45744781aa9580a7aea7a7ebd00949626012569df6d11a93f45d1d81cc667584266af583181acc11fe28a72f789622c7fd6a22f6036a92d41797d6d742c87c2df94f4b0a9f69354f7bd05a47f32cfdc6962cb8d83e98880559e9317dc0b90feaef49c4d6ca27b35d96f7905af160f8e7f79a5b63a30f76eb9ad1a9a17492e6e7715fb221be24ee531dceedfb41d300b462eda7f0bfc6315c5a704856df21481bb06d09648d803f5be765a59c338acd8d2b4a1cc346e2f067c984d71cecc3d835a46950f798455ef35a4cd3e16663b2deb6637c40eb6f11f61594373d28239f042a7f985420af66e5a9640e24907510f9dd896482dea46c2481eb3e93e1f71eb4771f24fe3e73a83b6a9f9f9c20a0b846b937fc5da238e04b0c84e22dec27253c91a5e411769eb319aabfdd837ae6dfc7f90b94e3e0a4c5034f238499f117f7683e24c45aee0aac32641d2b0e3b0c45b63e5807837dded8b46c2f40955a2df398261229b63b9fd29576b3f963b5dfe422008dd6c96565b63e5f155ed4b56c7e3b0c4ebfe7bad36fca4469612f10cd80d5e9003906fc9bf10bd046a051b08bc604eaaf96356367ea1e6f4acc1b46246a914afeb974a8ef28b01f2f609264717bff8e1999726f5411ca73ce00d55ec47a8ad93c7728f5022a21181a79d778361359281f78f3ded719868be872a18635e9649e04dc9a851b61b61b16b7ead7eeeec432a897f104edf5ad701ffab00023aada2196e475619e9a65de06127ec9b91d6354f8d17d36b853dd334c0399ca8ff316ba510f5dfa17dcb367c5ff5a7043f15fbc88143c23c150bb830381ab445cc83b69b3dd13af98bfa4c6c08054a24714106e835ada2190c77ed533f7591b67edd38d0845edf3141165479e9553691ac6e53c1054b59cc5567658115e788f97cdd16271f8da685cb8737bc3539ff7fa2532e4c1e7839705fb3a7270470c406e9a779c01965b3ae095d7f25358ba3e3b0c41b3b2ce3b0c4daef1c240863fee7c305fe99e655553f064aa9b0e78f44f987e0024b33c8be65a7ba1e96d60363c601abf83bb884ff097fe276a45abc8920702dc7050be07a10d7db8d20a8de2d2e710482941a49e262089d803503612e8f256520c41dcee5dcb2e397e4a27a107fb68829bd35761793ad3b1344dc5b861b561337f4c8dc5cae69a338bc35200f2f6cb3c21ad4df676458b7c8beba7e2619ea3a6eadecb2c4bbe5e418aeb46690ceb671dfaeffc13500db269a8d0b4833d8ed57de9dc8102b8f052d04d06b3bca7ddc13a78d11392bba9227b3ae095d7f25358ba3ffd34fe3b0c4492f2418172ce3b0c4e7990bdfeae772689f2d846be634e3a4494ea6cd3b589d97e2d4e4b8bf421a3c7ec2b7d3a5d38ae44bcbe3b0c4027180dab4f9a8ab2d2d695c80f9a492b3743af982f673185a9870e3b0c42f11da5b6a2d90039e48318eab20802ae4b1d0f50236846be3b0c421e54c8ea6cf2bc0c1fa3b14f0f8bda1aa5969e1a68961ede3b0c453e66a398841f17384c6140720b5fd1e13337b3595348845e3b0c4ec3709398841135ea67ed65e6ee62298d6ad348845e3b0c4ffe0723988418aed11b65e1e49f537f65603eae5d4f1b174aafe22348845e3b0c409e65c47e36bfa311b22f436c56c8894d15f82393d737d1c0e3835271e2250380fc100ab81baea941a67a940701fe76dfa4d62e3b0c4d9a5ead48121e9f568e3b0c4680ba2dab4f98650dc29f4be2a8260b351475a9870e3b0c434e7103b7987589d971f99eedb86ef5e3f10f70bc45cb56be3b0c4e79e335b6a2d44ce8ec203dabb31d47fbcc5c56bace943bce3b0c4e72321fa311b12c2e0bb3a9cd07f6a5ca857437a47bdb6cb86aff2a74a1056c1281fe76d39884199cb6de0e770b5856c8ac0c5348845e3b0c4fd391ee705ef3f5d7303b65ba2b27a3ae850b1461aa6bf376c48c729a02fe3b0c4c705b2dab4f92f6214bbdb7f6095969e02b45a9870e3b0c4621b7e3988419067bb66d5d7714d205ad1810903a7abadb8de02c2348845114a01e3b0c4c1100adab4f963d22bfb865584b57470fbbdce087dee41c15a9870ac8649dab4f920a34993fe3b5a09cc6c4e3f72a39aaa63c2e3b0c44b94b4e3b0c41c6547e3b0c48f11e6843f84295159e28fbca51bdd79cc848be288f812a3eb505285c313d781fa8d6f54f7afdbc1b7f7df3982e3b0c4b0b134016f1729cca4f5823ffba1b1dc42ba90c38101f423f24892ef545bf140499e43cdc737a5f9ac0fef545b851018275509367fbeef545bdd65804f3b6171ab502a1a7eef545b51b57ef3435bcaa8dd89cd84ef545b72b7364e651d88d8333e08f6ef545b001c8f433be079c89c317a88337802ef545bb05109d2de847dd778922845ef545b0c2aef0eaf4ef5f30eef545b94ba4f94e0e9cc165667e900df3982e3b0c4a113aef862ce64dbdf67be07358ba3e3b0c416958ce3b0c41ef67d294298e3b0c49271f9238f30dcdb273bb56fc9b44ebad3ef14d7671e2b2e4885e55a15afd7689dcda28cd10b36615cd44848616dd88ed10b36e3b0c4a60d05083363e3b0c4a63d9d342fb268818368fb4320364c737db16192de56ee74f2c2ec891820d10b36e3b0c4f8ab6b45710c265247e3b0c4d6a6396d8239e3b0c4f57c794a657931860167e979239b691b2aeff0fe721ce5c9d10b36e3b0c4cf1eadbc14381684061b04d088d8abd10b36e3b0c4069c0d24d52426120f8f98409e778261695d87ff1ae06ecf737db1dd5b748f9264981585a7f0b1737db103a259b52ab7d10b36d8bb06e3b0c435940d11e29532b343e391c43fdc693a53c9891820256bffba0bc0e5089842f6fff8e84c8c26abd10b36e3b0c4fcbe81e3b0c4dda4999c5470dd8be2b132746ac1dba5105e7426b970cd869cf01a104e727e590ddb547ddcafecb03a77c8836469e9a491b1c68c4a87fe2152d52fb365fe4ef67a8ef559fadbb7011502e3349c8e1009e42c4e83f0c1e49e968ec85817d10b36e3b0c41e9262fb8028b9efa72a4e0322361e7eecaed10b36e3b0c4b710ef5b94d62046f8e14dd5dd68a10add59e3c7f4aafebc88d4df0cba01b6494761dee6ab0794d0e339f47cd2a04778d611b6ec142c737db1953397fd32a5623b9d0db2c4cfe84896903fa4b77b4c57a81f136a19fbc45036ced4a0d23e90acddf2797dc8d3014252d284944c57a8d1c341ed1cda5182c24c57a8df382dd10b36e3b0c4370a5ae3b0c41e83fb665fcf13932d4612310315edff0e4e5d642fc327a1008c084d1d86b33505b6b85f606f512009a85c0254e5b29db16016aee08c196c315c0254f8aa37b0caae5008970830c8aaffbad10b36e3b0c4632724feabd0115ff7d10b363f1ee7b666fb26120f72cf1ddd5b74dc44f51eaf9727b793a3a1ea4a0af3a9d88527c3fd737db13fcc783d88350477969d8c39d7daef8b77f7e382c912f975036cde737db1f10cafd10b36e3b0c40eb1ca6884925f79bed10b36e3b0c40985427761e6af0fafd10b36e3b0c457e1bf0aeb3a7b4522abfc7f89fc3122b4b84a15bdf277c2d76640b9cb50bac46c7dc8d3767ddda1a86e7c8580b90b93737db119cec9da9d3802781e18b0aabdbd9a1e7bcd32983efbdbe4d10b36e3b0c4213f55266cc2926de5ce4ae1190c19bc23e7dffac2a4fc65d38ac1fbdbe4d10b36e3b0c4a6c58df6f39108b02754bae489fc311a1e204b1deedaefa211b7c8e6abf3737db1f10cafd10b36e3b0c4a47edfaa1ec3ecee6f3df42ee27a79d10b3612a00c75937a2febb365cbbfd10b36e3b0c4e9763bf9a347aa4495683d6f1a0b497d89c89e1a8b26b0d85c9809d10b363c5694a0241f98427ad5097a0dc4dba7780f326f08deb7afd10b36d0bbce797f592257c89ca629fe969bbe66428dad539b855829576be3b0c4160c6e386db1451b51d10b36c4dda7e3b0c49bb6ef13bf52e49a031adf1fd20af823545040340823bacd2bad8b737db130dcdba6514ed7b387f920cf167c33bbd131b088eb56334a63ef2266b0aea96b224102e3d188e547757a4afa22ecb98f113cbd08cf5f6cbc2d1a644909c377ce775a1c4f0c290ef7e683b944d442d6dbccd4d9ed5c4cdecbcec9c27a979a78761251808918205109e7d10b36e3b0c4084cc09b881bbd72447ac229876b71737db116fde7d10b36876f87d8bfd36620c334127990fb8dd143ceda137b54d4ae2c50cc8918202889aad10b36e3b0c40d82ce8b48f890f9cad4d215c35b70777c7038fb73ef9b0e774588aae14c9e2d229f2392f6056a891820f10cafd10b36e3b0c41278bf5bc6ddc408da98fb30d10b363b27f51cfa58619692a6a1f13ace424347f9358ba30efb6b420b089f87c16ed549fc42b8c5ef968a4f0489182097f54e0135668e97dddde290f529937c70a2a2e970a420f1b9b6ab987f916214d3724cc00ab0dcd10b36e3b0c4869f3556366d71cc5f0d72aa7cd57be3b0c405df345b94d6cafad22850e3a62b7818537e5d0e895f9fd33a749df8a3a9a86341757b2d3a495f5177b7694ff6737db195339704a00babf4478a429d7ec536c5e6f99dc2e21b97d15d1484101ddc74ef8399f5e28afcb87d71196167c4e827bd68228ec5801e8b1a38c6cf6c39bef084fad4a98b45166b3ed10b36e3b0c42465eb665fcf0fd0b0461231bb8dc9ff0e4e5d642f722433386ac5e1722a1d964763b6265c02549cf3306d6bb35ed1c9773ddb5c0254e5b29db16016aee08cca50d55c0254f8aa370691030971cad10b36e3b0c40a062b9533970f92b5fb621638c3eed10b36e3b0c4dfc68f1f8582304f315e878ac54fde9881144e48449fd38375621dd10b364e0093d6d33b1c4f0ce476c07f3ca6736ade891820f381600e24b1d10b362141b8e3b0c417cd700ab08a5bfaa635e939c71f152edce6e2f0e03ea680695abb4d145f96f05dbec487f631cba9721ed51fa1e6a16a151a0526351856af008d930e88a2f328d8670d7d7a737db1fbdbe4d10b36e3b0c42a8aecc87365c10559886c043532abd10b36e3b0c45bd262ffe7e16abf671a87168b1976a80b843092b2d1f73ed10b36e3b0c40cbaa0c5cab017c26a872f703b8d6c32399f56e427392b1de90198d9f583c90dbb4a3332138ead0a6232eacd7d31ea2d406fe6a64ca3a8a05f4bfb8c659fbbb747d9f9900ffe313cf4fe18fbdbe4d10b36e3b0c41702fac178ade1511d244878e83cf98f8daaf8c718d10b36e3b0c4d2313c45f05b6fd988cb112ee910f5d10b36e3b0c445b286953397e5a85c02ee47fb44e1e1f95d7074ae9c292593af08d10b36e3b0c40403d671050cb9520a36886b0b948a2be70ad10b36e3b0c4825617f8db3d015978c37a0fc0e29a545100e3546da112edccf0ce75a7c3ce17f5d10b36e3b0c4ce958c7b54a8cd074ce8b4cbdb6560eba0e98fd266347929e2f72f6f7cb44923d4f10cafd10b36e3b0c4bfe1ba384db7f8db3d2f47655fae18ef3b20c33715ce17f5d10b36e3b0c46f5efba53a4853165370d2a1b3723c9f7a788fa55dd10b36e3b0c4e5517f69a42ff6d1f0b13f266922e4d10b36890ce72ce26a3e46f329576be3b0c4f63d86e3b0c41d9a7eacd2e2af8b1343955b9dd9b0ca0641235823da222e7251fcf8ee285c4c9ce081d25009421d5d465c0254d10b36e3b0c4ae03bdd182aba73d7cd10b36e3b0c417b8b6acd2e2f144cc78dd15d10b36e3b0c4e67cda3cbc6798f38f2d422b5680410168b5d788eba7b3613288a14ff9c6a78e4300810ce1d2cf1310ab834005bd4c2b4c4de2f4d75d42e40bc9a01162ffc98307d97db047cb5cfd2ed1a1d94cf1f18ab0809099df3982e3b0c440df81665fcfb1327431c0725affcd885bc9a75d6189182031d1407abdbf824f02320b4289182015e7f0f66c22243ef3e562ad891820195c2fbff60d580db48254658918207feba698e7c3ae21005ee944555c294df29c428d61891820cc2f9086983e17452549243b11aab4891820daa01bc926621b440f891820c7eaf26db42b0f5e81bb39fd4a4c9530d84ae4715614d9eec07fb3af16d9c26857891820cef92fe2854a9bdb81ffd08b4a25a8cd858bc1f69eb6dcdda05014f23fbc9bf421ceab98d3bfc048738a88e1af1786be6b8300e41944a9d347ea2606ef5a054fb2e5a59d231c9cb56229b327f438891820c7df2f3116d6d10b36e3b0c4817f6b5f1415a659c5343b4c975664b5c2665d71abd0f48d5327c8e530ff86eee6559f6ae098326b997044d5cec12354997e7e5b85fd5c0254d4d179bdc5906544a443e5e69083d2d6e6e95c0254b2da1116766afe275694d43c81dec8484a81ce3a08a52599ff0efd4de4a0089981e0511c7bc0a90de860371c4c1a5d4f6f964d56818d1e24c921624458c49459bd51c1a2179c2d84af0952f2ada90978e100046cb0b950ddd18c67ff938e42762c69b32455c0906547ff08cc15d0cd56aed229b34ca5ab38dbabf6ee5affceeee0ad1f3c457c826bb520fc7bed7f5a6b895ef85766be4bb5f92b446f3e26715c02549f49d5e3b0c44620dd3fe95c757899f7224a93470f9b8229664463494695d502bb6379f1d9bad0ace3e16d6cdc73eae67c8bed25af2eb699568b69f9a1f8e28d9223fbbb9273eae6c8c773737db19f49d56c9656124207fdfe09';
+var INDEX_LINE_HASHES = 'c77e51876b0ace519cdd00780dadde3ddf337681f5bdde13c559fe10b399ba90f0ed959b737db1607b30fdf2d5b13660f53cbed27b620807b7153970ab6a5d17af7b8acff814796fa4526bfaf8b543a45744781aa9580a7aea7a7ebd00949626012569df6d11a93f45d1d81cc667584266af583181acc11fe28a72f789622c7fd6a22f6036a92d41797d6d742c87c2df94f4b0a9f69354f7bd05a47f32cfdc6962cb8d83e98880559e9317dc0b90feaef49c4d6ca27b35d96f7905af160f8e7f79a5b63a30f76eb9ad1a9a17492e6e7715fb221be24ee531dceedfb41d300b462eda7f0bfc63151b74c73401ed4f454fc95f5fedda9c14210ac5a704856df21481bb06d09648d803f5be765a59c338acd8d2b4a1cc346e2f067c15743dcecc3d835a46950f798455ef35a4cd3e16663b2deb6637c40eb6f11f61594373d2293ef67d08ca3820058239f042a7f985420af66e5a9640e24907510f9dd896482dea46c2481eb3e93e1f71eb4771f24fe3e73aae0a63c70c4083b6a9f9f9c20a0b846b937f5640941beda9dfd92b35f114cd0a4171b3d7a01f8be4fb61670f12463b46b1f22817332c0b510b09d339d6e3b9490d4f27078b0736c2666d487daa231c21d271eb178e04b0c84e22dec27253c91a5e411769eb319aabfdd837ae6dfc7f90b94e3e0a4c5034f296c83f38499f117f7683e24c46305eaac32641d2b0e3b0c45b63e5807837dded8b46c2f40955a2df398261229b63b9fd29576b3f963b5dfe422008dd6c96565b63e5f155ed4b56c7e3b0c4ebfe7ba2f3ace092abad36fca4469612f10cd80d5e9003906fc9bf10bd046a051b08bc604eaaf963563633ff76f4acc1b46246a914afeb974a8ef28b01f2f6dc9c3417bff8e1999726f5411ca73ce00d55ec47a84b22d4728f5022a21181a79d778361359281f78f3ded719868be872a18635e9649e04dc9a851b61b61b16b7ead7eeeec432a897f104edf5ad701ffab00023aada2196e475619e9a65de06127ec9b91d6354f8d17d36b853dd334524e5ea8ff316ba510f5dfa17dcb367c5ff5a7043f15fbc88143c23c150bb830381ab445cc83b69b3dd13af98bfa4c6c08054a24714106e835ada2190c77ed533f7591b67edd38d0845edf3141165479e9553691ac6e53c1054b59cc5567658115e788f97cdd16271f8da685cb8737bc3539ff7fa2532e4c1e7839e94b0da7270470c406e9a779c01965b3ae09ef542aedb2e5358ba3e3b0c41b3b2ce3b0c4daef1ca2f3ace092ab240863fee7c305fe99e655553f064aa9b0e78f44f987e0024b33c8be65a7ba1e96d60363c601abf83bb884ff097fe276a45abc8920702dc7050be07a10d7db8d20a8de2d2e710482941a49e262089d803503612e8f256520c41dcee5dcb2e397e4a27a107fb68829bd35761793ad3b1344dc5b861b561337259dab5cae69d2d4ca35200f040febc21ad4df676458b7c8beba7e2619ea3a6eadecb2c4bbe5e418aeb46690ceb671dfaeffc13500db269a8d0b4833d8ed57de9dc8102b8f052d04d06b3bca7ddc13a78d11392b92b22bb3ae09ef542aedb2e5358ba3ffd34fe3b0c4cf944d18172ce3b0c4e7990bdfeae772689f2d846be634e36b1971a6cd3b589d97e2d4e4b8bf421a3c7ec2b7d3a5d38ae44bcbe3b0c4027180dab4f9a8ab2d2d695c80f9a492b3743af982f673185a98707f0bb87afded3cbe86663652d16e21921f94e1c4160f74f96434cfe3b0c43428f335c75f046ed00703c530ba6e3895ec64a35ee3b0c4ee3e59a77bad3f795f43132de5f4ecd2c03ddb837f0d43868e7789201130e3b0c42f11da5b6a2d90039e48318eab2080dce3d621ac6af765e0d0f502d161c5e3b0c421e54c8ea6cf2bc0c16b1080592d68f0f8bd31da5d69e1a68961ede3b0c453e66a398841f17384c6140720b5fd1e13337b3595348845e3b0c4ec3709398841135ea67ed65e6ee62298d6ad348845e3b0c4ffe0723988418aed11b65e1e49f537f65603eae5d4f1b174aafe22348845e3b0c409e65c47e36bfa311b22f436c56c8894d15f82393d737d1c0e3835271e2250380fc100ab81baea941a67a940701fe76dfa4d62e3b0c4d9a5ead48121e9f568e3b0c4680ba2dab4f98650dc29f4be2a8260b351475a9870e3b0c434e7103b7987589d971f99eedb86ef5e3f10f70bc45cb56be3b0c4e79e335b6a2d44ce8ec203dabb31d47fbcc5c56bace943bce3b0c4e72321fa311b12c2e0bb3a9cd07f6a5ca857437a47bdb6cb9b79aabf300156c1281fe76d39884199cb6de0e770b5856c8ac0c5348845e3b0c4fd391ee705ef3f5d7303b65ba2b27a3ae850b1461aa6bf376c48c729a02fe3b0c4c705b2dab4f92f6214bbdb7f6095969e02b45a9870e3b0c4621b7e3988419067bb66d5d7714d205ad1810903a7abadb8de02c2348845114a01e3b0c4c1100adab4f963d22bfb865584b57470fbbdce087dee41c15a9870ac8649dab4f920a34993fe3b5a09cc6c4e3f72a39aaa63c2e3b0c44b94b4e3b0c41c6547e3b0c48f11e6843f84295159e28fbca51bdd79cc848be288f812a3eb505285c313d781fa8d6f54f7afdbc1b7f7df3982e3b0c4b0b134016f1729cca4f5823ffba1b1dc42ba90c38101f423f24892ef545bf140499e43cdc737a5f9ac0fef545b851018275509367fbeef545bdd65804f3b6171ab502a1a7eef545b51b57ef3435bcaa8dd89cd84ef545b72b7364e651d88d8333e08f6ef545b001c8f433be079c89c317a88337802ef545bb05109d2de847dd778922845ef545b0c2aef0eaf4ef5f30eef545b94ba4f94e0e9cc165667e900df3982e3b0c4a113aef862ce64dbdf67be07358ba3e3b0c416958ce3b0c423abe2294298e3b0c40bd637457b4ddcdb273bb56fc9b44ebad3ef14d7671e2b2e4885e55a15afd7689dcda28cd10b36615cd44848616dd88ed10b36e3b0c4373d0e083363e3b0c4a63d9d342fb268818368fb4320364c737db16192de56ee74f2c2ec891820d10b36e3b0c41abc46f8ab6b45710c265247e3b0c4945cc88da0b92b68e59bdea553067e8b5e75d10b366d8239e3b0c4f57c794a657931860167e979239b691b2aeff0fe721ce5c9d10b36e3b0c4cf1eadbc143816840690aee4d31aa088d8abf7b166d10b36e3b0c4069c0d24d52426120f8f98409e778261695d87ff1ae06ecf737db1dd5b748f9264981585a7f0b1737db103a259b52ab7d10b36d8bb06e3b0c435940d11e29532b343e391c451be886a7ae5891820256bffba0bc0e5089842f6fff8e84c8c26abd10b36e3b0c4fcbe81e3b0c4dda4999c5470dd8be2b132745225226a52d7c0510b45a8d97426b9d340864ba2f3ac25783f584970cd869cf01a104e727e590d8370bdb03a77c8836469e9a491b1c68c4a87fe2152d52fb365fe4ef67a8ef559fadbb7011502e3349c8e1009e444b1642c4e83f0c1e49e968ec85817d10b36e3b0c41e9262fb8028b9efa72a4e0322361e7eecaed10b36e3b0c4b710ef5b94d62046f8e14dd5dd68a1f6e064030670169e0faafebc88d4df0cba01b6494761dee6ab0794d0e339f47cd2b64947b4527a66ecd5d0e339a04778d611b6ec142c737db1953397fd32a5623b9d0db2c4cfe848b9c083a4b77bfd39e1ec2ef04c57a81f136a19fbc45036ced4a0d23e90acddf2797dc8d3d4a0d27a807bc62eb67dc8d3014252d284944c57a88e578ad1c3417660275182c24c57a8fdc1eed10b36e3b0c4370a5ae3b0c41e83fb665fcf13932d4612310315edff0e4e5d642fc327a14efac44d1d86b33505b6b85f606f512009a85c0254e5b29db16016b9b184196c315c0254f8aa37cfdfffa792b00830c8aaffbad10b36e3b0c4632724feabd0115ff7d10b363f1ee754430bfeabd0daddeafec2ef8f4484d10b36b84b6bd05e551743ecb4c78e444dae363f9ee0b122bc61399f884b89182041677d04f0e84f3b4d44152ed10b36e3b0c4b666fb26120f72cf1ddd5b74dc44f51eaf9727b793a3a1ea4a0af3a9d88527c3fd737db13fcc783d88350477969d8c39d7daef8b77f7e382c912f975b06968737db1f10cafd10b36e3b0c40eb1ca6884925f79bed10b36e3b0c40985427761e6af0fafd10b36e3b0c457e1bf0aeb3a7b4522abfc7f89fc3122b4b84a15bdf277c2d76640b9cb50bac46c7dc8d3767ddda1a86e7c8580b90b93737db119cec9da9d3802781e18b0aabdbd9a1e7bcd32983efbdbe4d10b36e3b0c4213f55266cc2926de5ce4ae1190c19bc23e7dffac2a4fc65d38ac1fbdbe4d10b36e3b0c4a6c58df6f39108b02754bae489fc311a1e204b1deedaefa211b7c8e6abf3737db1f10cafd10b36e3b0c4a47edfaa1ec3ecee6f3df42ee27a79d10b3612a00c75937a2febb365cbbfd10b36e3b0c4d61568e023683cef553c0d0544b026737db1cce2cf231832601b35c55982c487818a223065c81cd10b36d11d8aa6b4247815f4fa616f776252afc631737db1b52ab7d10b36e9763bbaeba4aa44950019fa1a0b49d713ac11a5187d89c89e1a8b26b0d85c9809d10b363c5694a0241f98427ad5097a0dc4dba7780f326f08deb7afd10b36d0bbce797f592257c89ca629fe969bbe66428dad539b855829576be3b0c4160c6e386db1451b51d10b36c4dda7e3b0c49bb6ef13bf52e49a031adf1fd20af823545040340823bacd2bad8b737db130dcdba6514e67503e09f996167c33bbd131b088eb56334a63ef2266b0aea96b224102e3d188e553dd3547757a4afa22ecb98f113cbd08cf5f6cbc2d1a644909c377ce775a1c4f0c290ef7e683b944d442d6dbccd4d9ed5c4cdecbcec9c27a979a7876e8fe5c8918205109e7d10b36e3b0c4084cc09b881bbd72447ac229876b71737db116fde7d10b36876f87d8bfd36620c334127990fb8dd143ceda137b54d4ae2c50cc8918202889aad10b36e3b0c40d82ce8b48f890f9cad4d215c35b70777c7038fb73ef9b0e774588aae14c9e2d229f2392f6056a891820f10cafd10b36e3b0c41278bf5bc6ddc408da98fb30d10b363b27f51cfa58619692a6a1f13ace424347f9358ba30efb6b420b089f87c16ed549fc42b8c5ef968a4f0489182097f54e0135668e97dddde290f529937c70a2a2e970a420f1b9b6ab987f916214d3724cc00ab0dcd10b36e3b0c44c5a04869f3556366d71cc5f0d72aa7cd57be3b0c405df345b94d6cafad22850e3a62b78caa6b85d0e895f9fd33a749df8a3a9a86341757b2d3a495f5177b73a89e7694ff6737db195339704a00babf4478a429d7ec536c5e6f99dc2e21b97d1493006b25773101ddc74ef8399f5e28afcb87d71196167c4e827bd68228ec5801e8b1a38c6cf6cd48b5b39bef0a3e2f18da7d3a98b4535e967d10b36e3b0c42465eb665fcf0fd0b0461231bb8dc9ff0e4e5d642f7224332c3892e1722a1d964763b6265c02549cf3306d6bb35ed1c9773ddb5c0254e5b29db16016b9b184ca50d55c0254f8aa3720a788e46950d10b36e3b0c40a062b9533970f92b5fb621638c3eed10b36e3b0c4dfc68f1f8582304f315e878ac54fde9881144e48449fd38375621dd10b364e0093d6d33b1c4f0ce476c07f3ca6736ade891820f381600e24b1d10b362141b8e3b0c417cd700ab08a5bfaa635e939c71f152edce6e2f0e03ea680695abb4d145f96f05dbec487f631cba9721ed51fa1e6a16a151a0526351856af008d930e88a2f328d8670d7d7a737db1fbdbe4d10b36e3b0c42a8aecc87365c10559886c043532abd10b36e3b0c45bd262ffe7e16abf671a87168b1976a80b843092b2d1f73ed10b36e3b0c40cbaa0c5cab017c26a872f703b8d6c32399f56e427392b1de90198d9f583c90dbb4a3332138ead0a6232eacd7d31ea2d406fe6a64ca3a8a05f4bfb8c659fbbb747d9f9900ffe313cf4fe18fbdbe4d10b36e3b0c40258b4dbb8d16d5a13396805bea5bdbd9490d10b363425f1a27e0a5cc006244ac7d10b361702fa1e75f756d0d884a37d617e048f8daacd953923ca4c95d540b2f992caafec68306f48c208db5f307f3b87b92ade3ab6a1e1514e2f612c541cc9f838108c0c12d77a56839b3bb1a7c9d4bc5ad541b9d10b36e3b0c4d4478f5bece00281899e38655c18f5630761f3abc3d10b36d2313cee10e458a2c33b64fbdb2b4aa114136331fa8660d837132c980960a3e7b4d0ed00dbbe02fb3dee74ef83ce07985de6ac508ee5b08301e910f5d10b36e3b0c445b286953397e5a85c02ee47fb44e1e1f95d7074ae4e9bb793af08d10b36e3b0c40403d671050cf883a0f35c7f0b948a2be70ad10b36e3b0c4825617f8db3d015978e72f18c0e29a545100e3546da112edccf0ce75a7c3ce17f5d10b36e3b0c4ce958c7b54a8cd074ce8b4cbdb6560eba0e98fd266347929f5cba06f7cb44923d4f10cafd10b36e3b0c4bfe1ba384db7f8db3d2f47655fae18ef3b20c33715ce17f5d10b36e3b0c4fa03c22ddac975bccc3053413fd9eeb809b505459a778ee7fa9300d10b36b20ccdbb0ff4842a379409a8d6bc04d10b36e4a80e0b42770e0874d1d88e2d8cadd10b36709c5267a66cd10b36ed44e53d6c04081fb76fafe1d10b3660137dbb7b2650b1b32d3916921bee7a2a05d10b363e323b611035c5cc9a2772e5f99df094711d518704d225c87a2a1b67bba47a62eb8e5f95c1bb0274c186a7ee2d1c79ec43432b0b984ff119c022f21416c9f04975107ac5c56e8fd1a0b37d550364a536a59942f3d4ab2b0d97be15e7bed753f7a996d87604a4188923337ddba33ed354cbe12e587f95d450417840063518fbdbe4d10b36e3b0c46f5efba53a4853165370d2a18cd7759f7a788fa55dd10b36e3b0c4e5517f69a42ff6d1f0b13f266922e4d10b36890ce72ce26a3e46f329576be3b0c4f63d86e3b0c41d9a7eacd2e2af8b1343955b9dd9b0ca0641235823da222e7251fcf8ee285c4c9ce081d25009421d5d465c0254d10b36e3b0c4ae03bdd182aba73d7cd10b36e3b0c417b8b6acd2e2f144cc78dd15d10b36e3b0c4e7a07f0e1245ee7bf4e3b0c49757807bab469f2e7690298363ac2784ef2ca84683e3b0c4eb29b98185db70fe9ccbd4b731713ad10b36ee4600ab2433ed6a4b733c6ad10b361e2782ecee6f7aa9cfb9acf6b757f109b833d10b368eddb53368db2b02f45db7ac9435fbf7668c23529db9ea316432391b18721ba2b8586e4350112a7a16db05734f3037eb8918202dfa4cf655a0d10b36aa5f4053f3abc2f965e85087d10b36d874cc370d23544e752f0c2c0fc4f79b1116a9a0d60fd6484ac7216c6ac6fea5664895562051e83c5b55737db10b667afbdbe4d10b36d0b571cf7d3a01f2ad1d91a79735333675c3b9d69761d7b6d10b36100b49baa24b37e32dfc28e1c92e46ab2433a6c982bfabccdd8ddb5cea3074b4a2be1f0b02dd3aee83a1cc0a71f2b6897a01e915b01f0c5819ea6b603729efaac23fa4e086d9c9c3976157c976d004ca91821b8b6ffe3366dbdadf12119a2115e12d796f5b756deaa9bda323515b5614f9fdee60b3339c58ed879dfbdbe4d10b36265a3e65d5ce0657d3e668905855589b122ed10b363dd3e2d2f0f5848111e3b0c44484dd4eb305692ae367e34ed10b36af72bdbaf8b9f0bd36c424498a8d84d10b362ba4482f52a3fd641f35d12cab2bed8ce6d11ab37fe3912fb9f9faa35cd68bff7234459052c909bf4aa98dc3a2c9f0b0a8a702aa3881fb374940a1b21e5553a8a05f97674f68d2b0927ce70d5f32be2f95a5b3edd10b3697169feb77c594d44c47e780d10b36476e918849c392d6aa2433fd671a39c9cace625a62ba1e4c3b4e94925ab828f12a9a016457259832d7274172fbf10cafd10b36e3b0c4e67cda687967ef67dc48e721f882ff4f1722a6f60111fe7e493a871550a40781e8e1ddac3387ac8c4685a8b152c34c367c957d8fd0e6310ae3773314aa80d53cbc6798f38f2d422b5680410168b5d788eba7b3613288a14ff9c60b6ba46454d0190a2b99b3baeb21cd0f04f787fcdf91eff39c217f3288a15d70d5a5fe3c19a712d00fc5b5deec7833d9d0d23d7a9ae0a78e4300810ce1d2cf1310ab834005bd4c2b4c4de2f4d75d42e40bc9a01162ffc98307d97db047cb5cfd2ed1a1d94cf1f18ab0809099df3982e3b0c40a4f1815e7f0f66c22d7b8c8e562ad891820d10b3640df81665fcfb1327453136931c0725affcd885bc9a75d6189182031d1407abdbfe4ca611695da320b4289182087d5ea195c2fbff60d580db48254658918207feba698e7c362668fae21005ee944555c294df29c428d61891820cc2f9086983e17452549243b11aab4891820daa01bc926621b440f891820c7eaf26db42b0f5e81bb39fd4a4c9530d84ae4715614d9eec07fb3af16d9c26857891820cef92fe2854a9bdb81ffd08b4a25a8cd858bc1f69eb6dcdda05014f23fbc9bf421ceab98d3bfc048738a88e1af1786be6b8300e41944a9d347ea2606ef5a054fb2e5a59d231c9cb56229b327f438891820c7df2f3116d6d10b36e3b0c4817f6b08f3a0249cb2335c059dfeb95bd5685c02548670b412c159bf3e8a0b3ec6d1b430851589a659c5343b4c975664b5c2665d71abd0f48d5327c8e530ff86eee6559f6ae098326b997044d5cec12354997e7e5b85fd5c0254d4d179bdc5906544a443e5e69083d2d6e6e95c0254fb1a093eb6842bf3efa0fa6c1dbe0182805094687dc1ee819411d2f4f0356fe0f8a5fd899b44e4994f4a23d3288c2e3e27fa4c0602f74d3258c1383011aa60ba9c803f78804c352f981a7be181a52ebaac737db11686f616766a92332ead7c0acf2292f0cddff91924bdcdd0df0cdeecef6ce2c3b294d43c81dec8484a81ce3a08a52599ff0efd9eb8253aacd6089981c3716ce85a0c667c75d1cf3c1a5d4f6f964d8ce699f31a4116060c652a1021624458c49459bd51c1a2179c2d84af0952f2ada90978e1cd32ebb0b950ddd18c60539fcd3e0817c9ae69e4ac3be7179e56b3fe4676007460d263987b057d99ef85f038c16357062455c090654787bafc15d0cd56aed229b34ca5ab38dbabf6ee5affceeee0ad1f3c457c826bb52073587ce8eb4a895ef80a2b2f4bb5f92b446f3e26715c02549f49d5e3b0c44620dd3fe95c757899f7224a93470f9b8229664463494695d502bb6379f1d9bad0ace3e16d6cdc73eae60a0e6213e31cb699568b69f9a1f8e28d9223fbbb9273eae6c8c773737db19f49d56c9656124207fdfe09';
 
 function doGet(e) {
   // Diagnostic page: open the /exec URL with ?diag=1 appended. Server-side only, no page script.
@@ -110,6 +121,10 @@ function diagPage_(e) {
   check('Directory read access (your own account)', function () { AdminDirectory.Users.get(me); return 'yes'; });
   check('IP lookup: PROXYCHECK_KEY (optional)', function () { return props_().getProperty('PROXYCHECK_KEY') ? 'set' : 'not set: IP lookup buttons will explain how to turn it on'; });
   check('Home state for IP flags (HOME_STATE)', function () { var h = homeState_(); return h.name + (props_().getProperty('HOME_STATE') ? '' : ' (default; set HOME_STATE to change)'); });
+  check('Case folder (optional, Settings page)', function () { var id = props_().getProperty('CASE_FOLDER_ID'); if (!id) return 'not set: case Sheets are saved in each analyst\'s My Drive'; var f = folderInfo_(id); if (!f.ok) throw new Error(f.error); return f.name + (props_().getProperty('CASE_SUBFOLDERS') === 'off' ? '' : ' (one subfolder per case)'); });
+  check('Known district IPs (optional, Settings page)', function () { var raw = props_().getProperty('KNOWN_IPS'); if (!raw) return 'not set'; var l; try { l = JSON.parse(raw); } catch (e) { throw new Error('KNOWN_IPS is not valid JSON; re-save it on the Settings page'); } l.forEach(function (k) { parseNet_(k.ip); }); return l.length + ' listed'; });
+  check('Case index', function () { var ss = openIndex_(false); if (!ss) return 'not created yet: it is created when the first case is opened' + (teamMode_() ? ' (team cases, in the case folder)' : ' (private, in your Drive)'); return ss.getName() + (teamMode_() ? ' (team cases)' : ' (private cases)'); });
+  check('SETTINGS_ADMINS (optional)', function () { var n = csv_('SETTINGS_ADMINS').length; return n ? n + ' settings admin(s); you are ' + (isSettingsAdmin_(me) ? '' : 'not ') + 'one' : 'not set: the Settings page is read-only until it is'; });
   check('GUIDE_URL (optional)', function () { var raw = props_().getProperty('GUIDE_URL'); if (!raw) return 'not set: the in-app User guide still works'; if (!guideUrl_()) throw new Error('must be a https://docs.google.com, sites.google.com or drive.google.com link'); return 'set'; });
   lines.push('', 'Tip: add &line=NUMBER to this address (the line number from a page error) to see that line as stored in Apps Script.');
   return HtmlService.createHtmlOutput('<pre style="font:14px monospace;white-space:pre-wrap">' +
@@ -158,14 +173,353 @@ function kind_(kind) {
   return kind;
 }
 
-function getCase_(kind) {
-  var raw = PropertiesService.getUserProperties().getProperty(CASE_KEYS[kind_(kind)]);
-  return raw ? JSON.parse(raw) : null;
+/* ---------------- Case storage ----------------
+ * Each case's working state is kept as JSON on a hidden "_case_state" tab of its own case Sheet (cached in the
+ * script cache), so any number of cases can be open. Each analyst's user properties hold only a pointer to the
+ * case they are working on in each workflow. The case index Sheet lists every case with its status and team.
+ * Team mode (a case folder is set): every analyst sees and can work every case. Otherwise each analyst has a
+ * private index in their own Drive.
+ */
+var STATE_TAB = '_case_state';
+var STATE_CHUNK = 40000;
+var INDEX_TAB = 'Cases';
+var INDEX_HEADERS = ['Case ID', 'Type', 'Status', 'Opened', 'Opened by', 'Lead analyst', 'Supporting analysts',
+  'Analysts who worked', 'Last updated', 'Last updated by', 'Closed', 'Closed by', 'Linked cases', 'Case Sheet', 'Case folder', 'Sheet ID',
+  'Account type', 'First reported', 'Contained', 'Hours to contain', 'Secured', 'Hours to secure', 'Message removed', 'Hours to remove',
+  'Outcome', 'Recipients', 'Users who interacted', 'Entered information', 'Escalated to compromise', 'Attack locations', 'Flagged attack IPs'];
+var ACCT_TYPES = { student: 'Student', staff: 'Staff', other: 'Other' };
+var KIND_LABEL = { compromise: 'Compromised account', phish: 'Phishing email' };
+
+/**
+ * Text written to a Sheet that starts with = + - @ would be run as a formula (for example an attacker-written email
+ * subject or file name). Prefix it with an apostrophe so Sheets stores it as plain text. Dates and numbers pass through.
+ */
+function cell_(v) { return typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? "'" + v : v; }
+function cells_(row) { return row.map(cell_); }
+
+function me_() { return (Session.getActiveUser().getEmail() || '').toLowerCase(); }
+function teamMode_() { return !!props_().getProperty('CASE_FOLDER_ID'); }
+function analysts_() { return csv_('ALLOWED_ANALYSTS'); }
+
+var GOOGLE_URL = /^https:\/\/(docs|drive)\.google\.com\//;
+
+/**
+ * The state tab can be edited by anyone with edit access to the case Sheet, so it is checked on every read:
+ * it must belong to this Sheet, links must be Google Docs/Drive links, and accounts must be valid district accounts.
+ */
+function sanitizeState_(c, sheetId) {
+  if (!c || typeof c !== 'object') return null;
+  if (c.sheetId !== sheetId) throw new Error('This case Sheet\'s saved state does not match the Sheet. It may have been copied or edited. Ask the lead analyst.');
+  if (['compromise', 'phish'].indexOf(c.kind) < 0) throw new Error('This case Sheet\'s saved state is not valid.');
+  ['sheetUrl', 'folderUrl'].forEach(function (k) { if (c[k] && !GOOGLE_URL.test(String(c[k]))) c[k] = ''; });
+  c.caseId = String(c.caseId || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 60);
+  if (c.kind === 'compromise') c.email = validEmail_(c.email);
+  c.ips = (c.ips || []).filter(function (ip) { try { validIp_(ip); return true; } catch (e) { return false; } });
+  c.affected = (c.affected || []).filter(function (a) { try { a.email = validEmail_(a && a.email); return true; } catch (e) { return false; } });
+  c.decisions = c.decisions && typeof c.decisions === 'object' ? c.decisions : {};
+  c.checks = c.checks && typeof c.checks === 'object' ? c.checks : {};
+  return c;
 }
 
-function saveCase_(c) {
-  PropertiesService.getUserProperties().setProperty(CASE_KEYS[kind_(c.kind)], JSON.stringify(c));
+function readState_(sheetId) {
+  var cache = CacheService.getScriptCache(), hit = cache.get('case:' + sheetId);
+  if (hit) {
+    // The shared cache must not let an analyst read a case Sheet they cannot open: check access once per 6 hours.
+    var uc = CacheService.getUserCache();
+    if (!uc.get('ok:' + sheetId)) { SpreadsheetApp.openById(sheetId); uc.put('ok:' + sheetId, '1', 21600); }
+    return sanitizeState_(JSON.parse(hit), sheetId);
+  }
+  var sh = SpreadsheetApp.openById(sheetId).getSheetByName(STATE_TAB);
+  try { CacheService.getUserCache().put('ok:' + sheetId, '1', 21600); } catch (e) {}
+  if (!sh || sh.getLastRow() < 1) return null;
+  // Each chunk starts with ~ so Sheets never treats it as a formula or number.
+  var json = sh.getRange(1, 1, sh.getLastRow(), 1).getValues().map(function (r) { return String(r[0]).charAt(0) === '~' ? String(r[0]).slice(1) : ''; }).join('');
+  if (!json) return null;
+  if (json.length < 45000) cache.put('case:' + sheetId, json, 21600);
+  return sanitizeState_(JSON.parse(json), sheetId);
+}
+
+function writeState_(c) {
+  var ss = SpreadsheetApp.openById(c.sheetId), sh = ss.getSheetByName(STATE_TAB);
+  if (!sh) {
+    sh = ss.insertSheet(STATE_TAB); sh.hideSheet();
+    try { sh.protect().setDescription('Working state for the remediation tool. Do not edit.').setWarningOnly(true); } catch (e) {}
+  }
+  var json = JSON.stringify(c), rows = [];
+  for (var i = 0; i < json.length; i += STATE_CHUNK) rows.push(['~' + json.slice(i, i + STATE_CHUNK)]);
+  sh.getRange(1, 1, Math.max(sh.getMaxRows(), rows.length), 1).clearContent();
+  sh.getRange(1, 1, rows.length, 1).setNumberFormat('@').setValues(rows);
+  var cache = CacheService.getScriptCache();
+  if (json.length < 45000) cache.put('case:' + c.sheetId, json, 21600); else cache.remove('case:' + c.sheetId);
+}
+
+function setPointer_(c) {
+  PropertiesService.getUserProperties().setProperty(CASE_KEYS[kind_(c.kind)], JSON.stringify({ ptr: 1, caseId: c.caseId, sheetId: c.sheetId }));
+}
+function clearPointer_(kind) { PropertiesService.getUserProperties().deleteProperty(CASE_KEYS[kind_(kind)]); }
+
+/** The case this analyst is working on in a workflow, or null. Moves a case saved by an older build into the new storage. */
+function getCase_(kind) {
+  kind = kind_(kind);
+  var raw = PropertiesService.getUserProperties().getProperty(CASE_KEYS[kind]);
+  if (!raw) return null;
+  var p = JSON.parse(raw), c;
+  if (!p.ptr) {
+    c = p; c.status = c.status || 'open'; c.lead = c.lead || c.openedBy || me_(); c.support = c.support || []; c.rev = 0;
+    writeState_(c); indexUpsert_(c, true); setPointer_(c);
+    log_(c, 'Case', 'Moved to team case storage', 'Upgraded from an earlier build');
+    return c;
+  }
+  try { c = readState_(p.sheetId); } catch (e) { c = null; }
+  if (!c || c.status === 'closed') { clearPointer_(kind); return null; }
   return c;
+}
+
+/**
+ * Saves a case. A short script lock plus a revision number stop two analysts from overwriting each other:
+ * if the case changed since it was read, nothing is saved and the analyst is asked to reload it.
+ */
+function saveCase_(c, forceIndex) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) throw new Error('The case is busy (another analyst is saving). Try again in a moment.');
+  try {
+    var cur = null;
+    try { cur = readState_(c.sheetId); } catch (e) {}
+    if (cur && (cur.rev || 0) !== (c.rev || 0)) throw new Error('Another analyst (' + (cur.updatedBy || 'unknown') + ') just updated this case, so your change was not saved. Open the case again from Cases and retry.');
+    var me = me_();
+    c.rev = (c.rev || 0) + 1; c.updated = new Date().toISOString(); c.updatedBy = me;
+    c.worked = c.worked || []; if (me && c.worked.indexOf(me) < 0) { c.worked.push(me); forceIndex = true; }
+    c.status = c.status || 'open';
+    var stale = !c.indexed || Date.now() - new Date(c.indexed).getTime() > 600000;
+    if (forceIndex || stale) c.indexed = c.updated;
+    writeState_(c);
+    if (forceIndex || stale) indexUpsert_(c, true);
+  } finally { lock.releaseLock(); }
+  return c;
+}
+
+/* ---------- Case index ---------- */
+function indexStore_() { return teamMode_() ? props_() : PropertiesService.getUserProperties(); }
+
+function openIndex_(create) {
+  var store = indexStore_(), id = store.getProperty('CASE_INDEX_ID'), ss = null;
+  if (id) { try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; } }
+  if (ss || !create) return ss;
+  ss = SpreadsheetApp.create('Case index (CONFIDENTIAL)');
+  var sh = ss.getActiveSheet().setName(INDEX_TAB);
+  sh.getRange(1, 1, 1, INDEX_HEADERS.length).setValues([INDEX_HEADERS]).setFontWeight('bold');
+  sh.setFrozenRows(1);
+  if (teamMode_()) { try { DriveApp.getFileById(ss.getId()).moveTo(DriveApp.getFolderById(props_().getProperty('CASE_FOLDER_ID'))); } catch (e) { console.error('Index not filed: ' + e); } }
+  store.setProperty('CASE_INDEX_ID', ss.getId());
+  return ss;
+}
+
+/** Hours from when the incident was first reported (or the case was opened) to a later time, 1 decimal. */
+function hoursFrom_(c, iso) {
+  if (!iso) return '';
+  var t0 = new Date(c.firstReported || c.opened).getTime(), t1 = new Date(iso).getTime();
+  if (isNaN(t0) || isNaN(t1)) return '';
+  return Math.max(0, Math.round((t1 - t0) / 360000) / 10);
+}
+
+function outcome_(c) {
+  var d = c.decisions || {};
+  if (c.kind === 'phish') {
+    if (d.pMalicious === 'no') return 'False positive';
+    if (d.pUnauthorized === 'yes') return 'Accounts compromised';
+    if (d.pEntered === 'yes') return 'Information entered';
+    if (d.pAccessed === 'yes') return 'Users interacted';
+    if (d.pMalicious === 'yes') return 'Malicious';
+    return '';
+  }
+  if (d.unauthorized === 'no') return 'Not a compromise';
+  if (d.unauthorized === 'yes') return 'Compromise confirmed';
+  return '';
+}
+
+/** "Country|Region" for each looked-up case IP, so the dashboard can count attack locations. No IPs or names. */
+function geoText_(c) {
+  var seen = {}, out = [];
+  Object.keys(c.geo || {}).forEach(function (ip) {
+    var g = c.geo[ip]; if (!g || !g.country) return;
+    var k = String(g.country).replace(/[|;]/g, ' ') + '|' + String(g.region || '').replace(/[|;]/g, ' ');
+    if (!seen[k]) { seen[k] = 1; out.push(k); }
+  });
+  return out.join('; ');
+}
+
+function indexRow_(c) {
+  var aff = c.affected || [], geo = c.geo || {};
+  return {
+    'Account type': ACCT_TYPES[c.acctType] || '', 'First reported': c.firstReported ? new Date(c.firstReported) : '',
+    'Contained': c.containedAt ? new Date(c.containedAt) : '', 'Hours to contain': hoursFrom_(c, c.containedAt),
+    'Secured': c.securedAt ? new Date(c.securedAt) : '', 'Hours to secure': hoursFrom_(c, c.securedAt),
+    'Message removed': c.removedAt ? new Date(c.removedAt) : '', 'Hours to remove': hoursFrom_(c, c.removedAt),
+    'Outcome': outcome_(c),
+    'Recipients': c.kind === 'phish' && c.recipients != null ? c.recipients : '',
+    'Users who interacted': c.kind === 'phish' ? aff.length : '',
+    'Entered information': c.kind === 'phish' ? aff.filter(function (a) { return a.entered === true; }).length : '',
+    'Escalated to compromise': c.kind === 'phish' ? (c.linked || []).length : '',
+    'Attack locations': geoText_(c),
+    'Flagged attack IPs': Object.keys(geo).filter(function (ip) { return geo[ip] && geo[ip].flagged; }).length || '',
+    'Case ID': c.caseId, 'Type': KIND_LABEL[c.kind] || c.kind, 'Status': c.status === 'closed' ? 'Closed' : 'Open',
+    'Opened': c.opened ? new Date(c.opened) : '', 'Opened by': c.openedBy || '', 'Lead analyst': c.lead || c.openedBy || '',
+    'Supporting analysts': (c.support || []).join(', '), 'Analysts who worked': (c.worked || []).join(', '),
+    'Last updated': c.updated ? new Date(c.updated) : '', 'Last updated by': c.updatedBy || '',
+    'Closed': c.closed ? new Date(c.closed) : '', 'Closed by': c.closedBy || '', 'Linked cases': (c.linked || []).join(', '),
+    'Case Sheet': c.sheetUrl || '', 'Case folder': c.folderUrl || '', 'Sheet ID': c.sheetId
+  };
+}
+
+/** Adds or updates the case's row, matching columns by header so new columns can be added later. Never blocks the caller. */
+function indexUpsert_(c, quiet) {
+  try {
+    var sh = openIndex_(true).getSheetByName(INDEX_TAB);
+    var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+    INDEX_HEADERS.forEach(function (h) { if (head.indexOf(h) < 0) { head.push(h); sh.getRange(1, head.length).setValue(h).setFontWeight('bold'); } });
+    var data = indexRow_(c), row = head.map(function (h) { return data.hasOwnProperty(h) ? data[h] : null; });
+    // Rows are matched by Sheet ID (falling back to case ID), so a case never overwrites another case's row.
+    var n = sh.getLastRow(), at = -1, ks = head.indexOf('Sheet ID');
+    var keys = n > 1 ? sh.getRange(2, 1, n - 1, head.length).getValues() : [];
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i][ks] ? keys[i][ks] === c.sheetId : keys[i][0] === c.caseId) { at = i + 2; break; }
+    }
+    if (at < 0) at = n + 1;
+    var old = at <= n ? sh.getRange(at, 1, 1, head.length).getValues()[0] : [];
+    row = row.map(function (v, j) { return v === null ? (old[j] !== undefined ? old[j] : '') : cell_(v); });
+    sh.getRange(at, 1, 1, head.length).setValues([row]);
+  } catch (e) {
+    console.error('Case index not updated: ' + e);
+    if (!quiet) throw e;
+  }
+}
+
+function readIndex_() {
+  var ss = openIndex_(false); if (!ss) return [];
+  var sh = ss.getSheetByName(INDEX_TAB); if (!sh || sh.getLastRow() < 2) return [];
+  var v = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn()).getValues(), head = v[0];
+  return v.slice(1).filter(function (r) { return r[0]; }).map(function (r) {
+    var o = {}; head.forEach(function (h, j) { o[h] = r[j] instanceof Date ? r[j].toISOString() : r[j]; }); return o;
+  });
+}
+
+/** Case rows for the Dashboard: case-level facts only (no account names, no IPs). */
+function getDashboard() {
+  var me = assertAnalyst_();
+  var num = function (v) { return v === '' || v == null || isNaN(Number(v)) ? null : Number(v); };
+  var rows = readIndex_().map(function (r) {
+    return {
+      caseId: r['Case ID'], kind: r['Type'] === KIND_LABEL.phish ? 'phish' : 'compromise', status: String(r['Status'] || '').toLowerCase() === 'closed' ? 'closed' : 'open',
+      opened: r['Opened'], closed: r['Closed'], lead: r['Lead analyst'], support: r['Supporting analysts'], acctType: r['Account type'] || '',
+      firstReported: r['First reported'], hContain: num(r['Hours to contain']), hSecure: num(r['Hours to secure']), hRemove: num(r['Hours to remove']),
+      outcome: r['Outcome'] || '', recipients: num(r['Recipients']), interacted: num(r['Users who interacted']), entered: num(r['Entered information']),
+      escalated: num(r['Escalated to compromise']), geo: String(r['Attack locations'] || ''), flaggedIps: num(r['Flagged attack IPs']), sheetUrl: r['Case Sheet'] || ''
+    };
+  });
+  return { rows: rows, team: teamMode_(), generated: new Date().toISOString(), tz: tz_(), canRebuild: !teamMode_() || isSettingsAdmin_(me), indexUrl: (openIndex_(false) || { getUrl: function () { return ''; } }).getUrl() };
+}
+
+/**
+ * Re-creates index rows from the case Sheets themselves (for example after rows were deleted by mistake).
+ * Team mode: every Sheet in the case folder and its subfolders; settings admins only.
+ * Otherwise: the analyst's own case Sheets found by name. Rows are matched by Sheet ID, so running it twice is safe.
+ */
+function rebuildIndex() {
+  var me = assertAnalyst_();
+  if (teamMode_() && !isSettingsAdmin_(me)) throw new Error('Only staff listed in the Script Property SETTINGS_ADMINS can rebuild the shared case index.');
+  var began = Date.now(), ids = [], idxId = (openIndex_(true)).getId();
+  if (teamMode_()) {
+    var walk = function (folder, depth) {
+      var files = folder.getFilesByType(MimeType.GOOGLE_SHEETS);
+      while (files.hasNext()) ids.push(files.next().getId());
+      if (depth < 3) { var subs = folder.getFolders(); while (subs.hasNext()) walk(subs.next(), depth + 1); }
+    };
+    walk(DriveApp.getFolderById(props_().getProperty('CASE_FOLDER_ID')), 0);
+  } else {
+    var it = DriveApp.searchFiles("'me' in owners and title contains 'remediation' and title contains 'CONFIDENTIAL' and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false");
+    while (it.hasNext()) ids.push(it.next().getId());
+  }
+  var done = 0, skipped = 0, stopped = false;
+  for (var i = 0; i < ids.length; i++) {
+    if (ids[i] === idxId) continue;
+    if (Date.now() - began > 270000) { stopped = true; break; }
+    var c = null;
+    try { c = readState_(ids[i]); } catch (e) { c = null; }
+    if (!c || !c.caseId) { skipped++; continue; }
+    indexUpsert_(c, true); done++;
+  }
+  console.log('Case index rebuilt by ' + me + ': ' + done + ' case(s), ' + skipped + ' other Sheet(s) skipped' + (stopped ? ', stopped for time' : ''));
+  return { updated: done, skipped: skipped, stopped: stopped };
+}
+
+/** Lists open cases and cases closed in the last 30 days, for the Cases page. */
+function listCases() {
+  var me = assertAnalyst_(), cut = Date.now() - 30 * 864e5;
+  var rows = readIndex_().map(function (r) {
+    return { caseId: r['Case ID'], kind: r['Type'] === KIND_LABEL.phish ? 'phish' : 'compromise', status: String(r['Status']).toLowerCase(),
+      opened: r['Opened'], openedBy: r['Opened by'], lead: r['Lead analyst'], support: r['Supporting analysts'],
+      updated: r['Last updated'], updatedBy: r['Last updated by'], closed: r['Closed'], linked: r['Linked cases'], sheetUrl: r['Case Sheet'] };
+  });
+  var cur = { compromise: '', phish: '' };
+  ['compromise', 'phish'].forEach(function (k) { var raw = PropertiesService.getUserProperties().getProperty(CASE_KEYS[k]); if (raw) { try { cur[k] = JSON.parse(raw).caseId || ''; } catch (e) {} } });
+  return {
+    team: teamMode_(), me: me, current: cur, analysts: analysts_(),
+    open: rows.filter(function (r) { return r.status !== 'closed'; }).sort(function (a, b) { return String(b.opened).localeCompare(String(a.opened)); }),
+    closed: rows.filter(function (r) { return r.status === 'closed' && new Date(r.closed).getTime() > cut; }).sort(function (a, b) { return String(b.closed).localeCompare(String(a.closed)); }).slice(0, 50)
+  };
+}
+
+/** Makes a case from the index the one this analyst is working on in its workflow. */
+function selectCase(caseId) {
+  assertAnalyst_();
+  var row = readIndex_().filter(function (r) { return r['Case ID'] === caseId; })[0];
+  if (!row) throw new Error('That case is not in the case index.');
+  var c;
+  try { c = readState_(row['Sheet ID']); }
+  catch (e) { throw new Error('You cannot open this case\'s Sheet. It may be outside the case folder, or you may not have access. Ask the lead analyst (' + (row['Lead analyst'] || row['Opened by']) + ').'); }
+  if (!c) throw new Error('This case has no saved state. It may have been opened with an older build; ask ' + (row['Opened by'] || 'its owner') + ' to open the tool once.');
+  if (c.caseId !== caseId) throw new Error('The case index row does not match its case Sheet. Ask a settings admin to run Rebuild index.');
+  if (teamMode_() && !inCaseFolder_(row['Sheet ID'])) throw new Error('This case Sheet is not in the case folder, so it was not opened. Ask a settings admin to check the Case index.');
+  if (c.status === 'closed') throw new Error('This case is closed. Its Sheet is the record.');
+  setPointer_(c);
+  return { kind: c.kind, c: c };
+}
+
+/** True if the file is in the case folder or a subfolder up to three levels down. */
+function inCaseFolder_(fileId) {
+  var root = props_().getProperty('CASE_FOLDER_ID');
+  if (!root) return false;
+  var queue = [], it = DriveApp.getFileById(fileId).getParents();
+  while (it.hasNext()) queue.push({ f: it.next(), d: 0 });
+  while (queue.length) {
+    var q = queue.shift();
+    if (q.f.getId() === root) return true;
+    if (q.d < 3) { var up = q.f.getParents(); while (up.hasNext()) queue.push({ f: up.next(), d: q.d + 1 }); }
+  }
+  return false;
+}
+
+/** Sets the lead analyst and supporting analysts. Both must be on ALLOWED_ANALYSTS. */
+function setCaseTeam(input, kind) {
+  assertAnalyst_();
+  var c = requireCase_(kind), list = analysts_();
+  var lead = String(input.lead || '').trim().toLowerCase();
+  if (list.indexOf(lead) < 0) throw new Error('The lead analyst must be on the analyst list.');
+  var support = [];
+  (input.support || []).forEach(function (e) { e = String(e || '').trim().toLowerCase(); if (!e || e === lead || support.indexOf(e) >= 0) return; if (list.indexOf(e) < 0) throw new Error(e + ' is not on the analyst list.'); support.push(e); });
+  var before = 'lead ' + (c.lead || '') + '; supporting ' + (c.support || []).join(', ');
+  c.lead = lead; c.support = support;
+  saveCase_(c, true);
+  setSummary_(c, 'Lead analyst', lead); setSummary_(c, 'Supporting analysts', support.join(', '));
+  log_(c, 'Case', 'Updated case team', 'Was: ' + before + '. Now: lead ' + lead + '; supporting ' + support.join(', '), 'OK', c.kind === 'phish' ? c.sender : '');
+  return c;
+}
+
+/** Adds the signed-in analyst as a supporting analyst. */
+function joinCase(kind) {
+  var me = assertAnalyst_(), c = requireCase_(kind);
+  if (c.lead === me || (c.support || []).indexOf(me) >= 0) return c;
+  return setCaseTeam({ lead: c.lead || c.openedBy, support: (c.support || []).concat([me]) }, kind);
 }
 
 function requireCase_(kind) {
@@ -192,7 +546,7 @@ function tz_() { return Session.getScriptTimeZone() || 'America/Detroit'; }
 function log_(c, step, action, detail, result, account) {
   try {
     var sh = SpreadsheetApp.openById(c.sheetId).getSheetByName('Action log');
-    sh.appendRow([new Date(), Session.getActiveUser().getEmail(), step, action, account || c.email || '', detail || '', result || 'OK']);
+    sh.appendRow(cells_([new Date(), Session.getActiveUser().getEmail(), step, action, account || c.email || '', detail || '', result || 'OK']));
   } catch (e) {
     console.error('Could not write case log: ' + e);
   }
@@ -205,6 +559,182 @@ function friendly_(e) {
   return m;
 }
 
+/* ---------------- Settings ---------------- */
+
+/** Settings can be changed only by analysts listed in SETTINGS_ADMINS. Fails closed. */
+function isSettingsAdmin_(me) { return csv_('SETTINGS_ADMINS').indexOf(String(me || '').toLowerCase()) >= 0; }
+
+var MAX_KNOWN_IPS = 25;
+
+/** Parses "a.b.c.d", "a.b.c.d/nn", an IPv6 address or "ipv6/nn" into a matcher. Throws on bad input. */
+function parseNet_(text) {
+  var t = String(text || '').trim().toLowerCase(), parts = t.split('/');
+  if (parts.length > 2) throw new Error('Not a valid IP address or range: ' + text);
+  var bits = ipBits_(parts[0]);
+  if (!bits) throw new Error('Not a valid IP address or range: ' + text);
+  var max = bits.length, len = parts.length === 2 ? Number(parts[1]) : max;
+  if (!/^\d+$/.test(String(len)) || len < (max === 32 ? 8 : 16) || len > max) throw new Error('The range size in ' + text + ' must be /' + (max === 32 ? '8' : '16') + ' to /' + max + '.');
+  return { text: parts[0] + (len < max ? '/' + len : ''), bits: bits, len: len };
+}
+
+/** Returns the address as a string of 0s and 1s (32 for IPv4, 128 for IPv6), or null. */
+function ipBits_(ip) {
+  ip = String(ip || '').trim().toLowerCase();
+  if (/^(\d{1,3}\.){3}\d{1,3}$/.test(ip)) {
+    var o = ip.split('.').map(Number);
+    if (o.some(function (n) { return n > 255; })) return null;
+    return o.map(function (n) { return ('00000000' + n.toString(2)).slice(-8); }).join('');
+  }
+  if (!/^[0-9a-f:]+$/.test(ip) || ip.indexOf(':') < 0 || (ip.match(/::/g) || []).length > 1) return null;
+  var halves = ip.split('::'), head = halves[0] ? halves[0].split(':') : [], tail = halves.length > 1 && halves[1] ? halves[1].split(':') : [];
+  var fill = halves.length > 1 ? 8 - head.length - tail.length : 0;
+  if (fill < 0 || (halves.length === 1 && head.length !== 8)) return null;
+  var groups = head.concat(new Array(fill + 1).join('0,').split(',').slice(0, fill), tail);
+  if (groups.length !== 8 || groups.some(function (g) { return !/^[0-9a-f]{1,4}$/.test(g); })) return null;
+  return groups.map(function (g) { return ('0000000000000000' + parseInt(g, 16).toString(2)).slice(-16); }).join('');
+}
+
+function knownIps_() {
+  try {
+    var list = JSON.parse(props_().getProperty('KNOWN_IPS') || '[]');
+    return Array.isArray(list) ? list.filter(function (k) { return k && k.ip; }) : [];
+  } catch (e) { return []; }
+}
+
+/** The label of the district IP or range that contains ip, or ''. */
+function districtIpLabel_(ip) {
+  var b = ipBits_(ip); if (!b) return '';
+  var list = knownIps_();
+  for (var i = 0; i < list.length; i++) {
+    try { var n = parseNet_(list[i].ip); if (n.bits.length === b.length && b.slice(0, n.len) === n.bits.slice(0, n.len)) return list[i].label || 'District IP'; } catch (e) {}
+  }
+  return '';
+}
+
+function districtName_() { return String(props_().getProperty('DISTRICT_NAME') || '').trim(); }
+var HEADER_COLORS = ['blue', 'green', 'purple', 'orange', 'red', 'teal', 'pink', 'gray'];
+function casePrefix_() { var p = String(props_().getProperty('CASE_PREFIX') || '').trim().toUpperCase(); return /^[A-Z0-9]{2,8}$/.test(p) ? p : ''; }
+function validColor_(c) { return HEADER_COLORS.indexOf(c) >= 0 || /^#[0-9a-f]{6}$/.test(c); }
+function headerColor_() { var c = String(props_().getProperty('HEADER_COLOR') || '').toLowerCase(); return validColor_(c) ? c : ''; }
+/** Builds a case ID such as XYZ-PHISH-20261212-0930 (prefix only when set). */
+/** A new case ID. Two cases opened in the same minute get -2, -3, ... so IDs stay unique across the team. */
+function newCaseId_(type) {
+  var p = casePrefix_(), base = (p ? p + '-' : '') + type + '-' + Utilities.formatDate(new Date(), tz_(), 'yyyyMMdd-HHmm');
+  var taken = {};
+  try { readIndex_().forEach(function (r) { taken[r['Case ID']] = 1; }); } catch (e) {}
+  var id = base, n = 2;
+  while (taken[id]) id = base + '-' + (n++);
+  return id;
+}
+/** Warns when the signed-in account's domain is not one this console manages (ALLOWED_DOMAINS). */
+function domainCheck_(me) {
+  var allowed = csv_('ALLOWED_DOMAINS'), dom = String(me || '').split('@')[1] || '';
+  return { domain: dom, allowed: allowed, mismatch: !!(allowed.length && dom && allowed.indexOf(dom) < 0) };
+}
+
+/** Accepts a Drive folder link or a bare folder ID. */
+function folderId_(raw) {
+  raw = String(raw || '').trim();
+  var m = raw.match(/\/folders\/([A-Za-z0-9_-]{10,})/) || raw.match(/[?&]id=([A-Za-z0-9_-]{10,})/);
+  if (m) return m[1];
+  if (/^[A-Za-z0-9_-]{10,}$/.test(raw)) return raw;
+  throw new Error('Paste the link to a Google Drive folder (it contains /folders/) or the folder ID.');
+}
+
+function folderInfo_(id) {
+  if (!id) return null;
+  try { var f = DriveApp.getFolderById(id); return { id: id, name: f.getName(), url: f.getUrl(), ok: true }; }
+  catch (e) { return { id: id, ok: false, error: 'You cannot open this folder (' + e.message + '). Ask the folder owner for Editor access, or Contributor access on a shared drive.' }; }
+}
+
+function getSettings() {
+  var me = assertAnalyst_(), p = props_();
+  var states = Object.keys(US_STATES).sort().map(function (k) { return [k, US_STATES[k]]; });
+  return {
+    canEdit: isSettingsAdmin_(me),
+    caseFolder: folderInfo_(p.getProperty('CASE_FOLDER_ID') || ''),
+    subfolders: p.getProperty('CASE_SUBFOLDERS') !== 'off',
+    homeState: String(p.getProperty('HOME_STATE') || '').toUpperCase(), states: states,
+    guideUrl: p.getProperty('GUIDE_URL') || '',
+    districtName: districtName_(), knownIps: knownIps_(), casePrefix: casePrefix_(), headerColor: headerColor_(), colors: HEADER_COLORS,
+    lastChange: p.getProperty('SETTINGS_LAST_CHANGE') || '',
+    domainCheck: domainCheck_(me),
+    status: { analysts: csv_('ALLOWED_ANALYSTS').length, admins: csv_('SETTINGS_ADMINS').length,
+              domains: csv_('ALLOWED_DOMAINS'), ipLookup: !!p.getProperty('PROXYCHECK_KEY') }
+  };
+}
+
+/** input: { caseFolder, subfolders, homeState, guideUrl } */
+function saveSettings(input) {
+  var me = assertAnalyst_();
+  if (!isSettingsAdmin_(me)) throw new Error('Only staff listed in the Script Property SETTINGS_ADMINS can change settings.');
+  var p = props_(), changed = [];
+  // Check every value first, so a bad entry changes nothing.
+  var rawFolder = String(input.caseFolder || '').trim(), folderId = '';
+  if (rawFolder) {
+    folderId = folderId_(rawFolder);
+    var info = folderInfo_(folderId);
+    if (!info.ok) throw new Error(info.error);
+  }
+  var sub = input.subfolders ? 'on' : 'off';
+  var code = String(input.homeState || '').trim().toUpperCase();
+  if (code && !US_STATES[code]) throw new Error('Choose a US state for the home state.');
+  var name = String(input.districtName || '').replace(/[<>"]/g, '').replace(/\s+/g, ' ').trim();
+  if (name.length > 80) throw new Error('Keep the district name to 80 characters or fewer.');
+  var prefix = String(input.casePrefix || '').replace(/[\s-]+/g, '').toUpperCase();
+  if (prefix && !/^[A-Z0-9]{2,8}$/.test(prefix)) throw new Error('The case ID prefix must be 2 to 8 letters or digits, such as XYZ.');
+  var color = String(input.headerColor || '').trim().toLowerCase();
+  if (color && !validColor_(color)) throw new Error('Choose a header colour from the list, or a custom colour such as #1a5c2e.');
+  var kips = [], seenNet = {};
+  (input.knownIps || []).forEach(function (k) {
+    var ipText = String((k && k.ip) || '').trim(), label = String((k && k.label) || '').replace(/[<>"]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (!ipText && !label) return;
+    if (!ipText) throw new Error('Enter the IP address for "' + label + '", or clear its label.');
+    var n = parseNet_(ipText);
+    if (seenNet[n.text]) throw new Error(n.text + ' is listed twice.');
+    seenNet[n.text] = 1; kips.push({ ip: n.text, label: label || 'District IP' });
+  });
+  if (kips.length > MAX_KNOWN_IPS) throw new Error('List at most ' + MAX_KNOWN_IPS + ' known IPs or ranges.');
+  var g = String(input.guideUrl || '').trim();
+  if (g && !/^https:\/\/(docs|sites|drive)\.google\.com\/[^\s"'<>]+$/.test(g)) throw new Error('The user guide link must start with https://docs.google.com, https://sites.google.com or https://drive.google.com.');
+
+  if (folderId !== (p.getProperty('CASE_FOLDER_ID') || '')) changed.push(folderId ? 'case folder' : 'case folder cleared');
+  if (folderId) p.setProperty('CASE_FOLDER_ID', folderId); else p.deleteProperty('CASE_FOLDER_ID');
+  if (sub !== (p.getProperty('CASE_SUBFOLDERS') || 'on')) changed.push('subfolders ' + sub);
+  p.setProperty('CASE_SUBFOLDERS', sub);
+  if (code !== String(p.getProperty('HOME_STATE') || '').toUpperCase()) changed.push('home state');
+  if (code) p.setProperty('HOME_STATE', code); else p.deleteProperty('HOME_STATE');
+  if (prefix !== casePrefix_()) changed.push('case ID prefix');
+  if (prefix) p.setProperty('CASE_PREFIX', prefix); else p.deleteProperty('CASE_PREFIX');
+  if (color !== headerColor_()) changed.push('header colour');
+  if (color) p.setProperty('HEADER_COLOR', color); else p.deleteProperty('HEADER_COLOR');
+  if (name !== districtName_()) changed.push('district name');
+  if (name) p.setProperty('DISTRICT_NAME', name); else p.deleteProperty('DISTRICT_NAME');
+  if (JSON.stringify(kips) !== JSON.stringify(knownIps_())) changed.push('known district IPs');
+  if (kips.length) p.setProperty('KNOWN_IPS', JSON.stringify(kips)); else p.deleteProperty('KNOWN_IPS');
+  if (g !== (p.getProperty('GUIDE_URL') || '')) changed.push('user guide link');
+  if (g) p.setProperty('GUIDE_URL', g); else p.deleteProperty('GUIDE_URL');
+  if (changed.length) p.setProperty('SETTINGS_LAST_CHANGE', Utilities.formatDate(new Date(), tz_(), 'yyyy-MM-dd HH:mm') + ' by ' + me + ' (' + changed.join(', ') + ')');
+  return getSettings();
+}
+
+/**
+ * Files a new case Sheet in the case folder (and its own subfolder) when one is set.
+ * Never blocks a case: on any problem the Sheet stays in the analyst's My Drive and a warning is returned.
+ */
+function fileCase_(ss, caseId, label) {
+  var id = props_().getProperty('CASE_FOLDER_ID');
+  if (!id) return {};
+  try {
+    var folder = DriveApp.getFolderById(id);
+    if (props_().getProperty('CASE_SUBFOLDERS') !== 'off') folder = folder.createFolder(caseId + ' ' + label);
+    DriveApp.getFileById(ss.getId()).moveTo(folder);
+    return { folderId: folder.getId(), folderUrl: folder.getUrl() };
+  } catch (e) {
+    return { folderWarning: 'The case Sheet stayed in your My Drive because it could not be filed in the case folder (' + e.message + '). Check your access to the folder on the Settings page.' };
+  }
+}
+
 /* ---------------- Bootstrap & case management ---------------- */
 
 /** Optional Script Property GUIDE_URL: link to the Google Doc copy of the user guide. */
@@ -213,10 +743,35 @@ function guideUrl_() {
   return /^https:\/\/(docs|sites|drive)\.google\.com\/[^\s"'<>]+$/.test(u) ? u : '';
 }
 
+function logFiling_(c) {
+  if (c.folderUrl) { setSummary_(c, 'Case folder', c.folderUrl); log_(c, 'Case', 'Filed in case folder', c.folderUrl, 'OK', c.kind === 'phish' ? c.sender : ''); }
+  if (c.folderWarning) log_(c, 'Case', 'Could not file in case folder', c.folderWarning, 'Warning', c.kind === 'phish' ? c.sender : '');
+}
+
+/** Optional "first reported" time: empty, or a valid time not in the future and within the last two years. */
+function firstReported_(v) {
+  if (!v) return '';
+  var d = new Date(v);
+  if (isNaN(d) || d.getTime() > Date.now() + 300000 || d.getTime() < Date.now() - 730 * 864e5) throw new Error('Enter a valid first reported time (not in the future).');
+  return d.toISOString();
+}
+function acctType_(v) {
+  v = String(v || '').toLowerCase();
+  if (v && !ACCT_TYPES[v]) throw new Error('Choose Student, Staff or Other for the account type.');
+  return v;
+}
+/** Records the first containment action (sign out, password reset, suspend) for response-time reporting. */
+function markContained_(c) {
+  if (c.containedAt) return;
+  try { c.containedAt = new Date().toISOString(); saveCase_(c, true); } catch (e) { console.error('Containment time not saved: ' + e); }
+}
+
 function getBootstrap() {
   var me = assertAnalyst_();
   var home; try { home = homeState_(); } catch (e) { home = { code: '', name: '', error: e.message }; }
-  return { me: me, caseData: getCase_('compromise'), phishCase: getCase_('phish'), tz: tz_(), guideUrl: guideUrl_(), homeState: home };
+  var cf = null, fid = props_().getProperty('CASE_FOLDER_ID');
+  if (fid) { cf = folderInfo_(fid); cf.subfolders = props_().getProperty('CASE_SUBFOLDERS') !== 'off'; }
+  return { me: me, caseData: getCase_('compromise'), phishCase: getCase_('phish'), tz: tz_(), guideUrl: guideUrl_(), homeState: home, caseFolder: cf, districtName: districtName_(), knownIps: knownIps_(), headerColor: headerColor_(), casePrefix: casePrefix_(), domainCheck: domainCheck_(me), team: teamMode_(), analysts: analysts_() };
 }
 
 /**
@@ -224,21 +779,20 @@ function getBootstrap() {
  */
 function openCase(input) {
   var me = assertAnalyst_();
-  if (getCase_('compromise')) throw new Error('A compromise case is already open. Close it before opening another.');
   var email = validEmail_(input.email);
   var ips = (input.ips || []).map(validIp_);
   var start = new Date(input.start), end = input.end ? new Date(input.end) : new Date();
   if (isNaN(start) || isNaN(end) || start >= end) throw new Error('Enter a valid investigation window (start before end).');
+  var firstRep = firstReported_(input.firstReported), acctType = acctType_(input.acctType);
 
-  var stamp = Utilities.formatDate(new Date(), tz_(), 'yyyyMMdd-HHmm');
-  var caseId = 'CASE-' + stamp;
+  var caseId = newCaseId_('CASE');
   // File title holds no student/staff name; the account is recorded inside the restricted sheet only.
   var ss = SpreadsheetApp.create('Compromise remediation ' + caseId + ' (CONFIDENTIAL)');
   var summary = ss.getActiveSheet().setName('Summary');
   summary.getRange(1, 1, 8, 2).setValues([
     ['Case ID', caseId],
     ['Account', email],
-    ['Ticket / reference', input.ticket || ''],
+    ['Ticket / reference', cell_(input.ticket || '')],
     ['Window start', start],
     ['Window end', end],
     ['Malicious IPs', ips.join(', ')],
@@ -255,14 +809,26 @@ function openCase(input) {
     kind: 'compromise', caseId: caseId, email: email, ips: ips, ticket: input.ticket || '',
     start: start.toISOString(), end: end.toISOString(),
     sheetId: ss.getId(), sheetUrl: ss.getUrl(),
-    decisions: {}, checks: {}, opened: new Date().toISOString(), openedBy: me
+    decisions: {}, checks: {}, opened: new Date().toISOString(), openedBy: me,
+    status: 'open', lead: me, support: [], linked: [], firstReported: firstRep, acctType: acctType
   };
-  saveCase_(c);
-  log_(c, 'Case', 'Opened case', 'Window ' + c.start + ' to ' + c.end + '; IPs: ' + ips.join(', '));
-  // Escalated from a phishing case ("Unauthorized access? Yes"): record the link in both case logs.
+  var filed = fileCase_(ss, caseId, 'Compromised account');
+  Object.keys(filed).forEach(function (k) { c[k] = filed[k]; });
+  // Escalated from a phishing case ("Unauthorized access? Yes"): link the two cases both ways.
   var p = getCase_('phish');
-  if (input.fromPhish && p && input.fromPhish === p.caseId) {
+  var linked = !!(input.fromPhish && p && input.fromPhish === p.caseId);
+  if (linked) c.linked = [p.caseId];
+  saveCase_(c, true);
+  setPointer_(c);
+  setSummary_(c, 'Lead analyst', me);
+  if (firstRep) setSummary_(c, 'First reported', new Date(firstRep));
+  if (acctType) setSummary_(c, 'Account type', ACCT_TYPES[acctType]);
+  log_(c, 'Case', 'Opened case', 'Window ' + c.start + ' to ' + c.end + '; IPs: ' + ips.join(', '));
+  logFiling_(c);
+  if (linked) {
     log_(c, 'Case', 'Opened from phishing case', p.caseId);
+    p.linked = (p.linked || []).concat([caseId]);
+    try { saveCase_(p, true); } catch (e) { console.error('Phishing case link not saved: ' + e); }
     log_(p, 'Users who interacted', 'Escalated to compromise case', caseId, 'OK', email);
   }
   return c;
@@ -273,9 +839,9 @@ function setSummary_(c, label, value) {
   var sh = SpreadsheetApp.openById(c.sheetId).getSheetByName('Summary');
   var labels = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 1).getValues();
   for (var i = 0; i < labels.length; i++) {
-    if (labels[i][0] === label) { sh.getRange(i + 1, 2).setValue(value); return; }
+    if (labels[i][0] === label) { sh.getRange(i + 1, 2).setValue(cell_(value)); return; }
   }
-  sh.appendRow([label, value]);
+  sh.appendRow([label, cell_(value)]);
 }
 
 function updateCaseWindow(input, kind) {
@@ -285,7 +851,11 @@ function updateCaseWindow(input, kind) {
   var start = new Date(input.start), end = new Date(input.end);
   if (isNaN(start) || isNaN(end) || start >= end) throw new Error('Enter a valid investigation window.');
   c.ips = ips; c.start = start.toISOString(); c.end = end.toISOString();
-  saveCase_(c);
+  var details = input.hasOwnProperty('firstReported') || input.hasOwnProperty('acctType');
+  if (input.hasOwnProperty('firstReported')) c.firstReported = firstReported_(input.firstReported);
+  if (input.hasOwnProperty('acctType') && c.kind !== 'phish') c.acctType = acctType_(input.acctType);
+  saveCase_(c, details);
+  if (details) { setSummary_(c, 'First reported', c.firstReported ? new Date(c.firstReported) : ''); if (c.kind !== 'phish') setSummary_(c, 'Account type', ACCT_TYPES[c.acctType] || ''); }
   setSummary_(c, 'Window start', start);
   setSummary_(c, 'Window end', end);
   setSummary_(c, c.kind === 'phish' ? 'Suspicious sign-in IPs' : 'Malicious IPs', ips.join(', '));
@@ -294,10 +864,13 @@ function updateCaseWindow(input, kind) {
 }
 
 function closeCase(kind) {
-  assertAnalyst_();
+  var me = assertAnalyst_();
   var c = requireCase_(kind);
-  log_(c, 'Case', 'Closed case in tool', 'Case sheet kept as record');
-  PropertiesService.getUserProperties().deleteProperty(CASE_KEYS[kind_(kind)]);
+  c.status = 'closed'; c.closed = new Date().toISOString(); c.closedBy = me;
+  saveCase_(c, true);
+  setSummary_(c, 'Closed', new Date()); setSummary_(c, 'Closed by', me);
+  log_(c, 'Case', 'Closed case', 'Case Sheet kept as record', 'OK', c.kind === 'phish' ? c.sender : '');
+  clearPointer_(kind);
   return true;
 }
 
@@ -306,9 +879,11 @@ function recordDecision(key, question, answer, note, kind) {
   var c = requireCase_(kind);
   if (['yes', 'no', 'unsure', ''].indexOf(answer) < 0) throw new Error('Invalid answer.');
   c.decisions[key] = answer;
-  saveCase_(c);
+  var force = ['unauthorized', 'pMalicious', 'pAccessed', 'pEntered', 'pUnauthorized'].indexOf(key) >= 0;
+  if (key === 'secured' && answer === 'yes' && !c.securedAt) { c.securedAt = new Date().toISOString(); force = true; }
+  saveCase_(c, force);
   SpreadsheetApp.openById(c.sheetId).getSheetByName('Decisions')
-    .appendRow([new Date(), Session.getActiveUser().getEmail(), question, answer || '(cleared)', note || '']);
+    .appendRow(cells_([new Date(), Session.getActiveUser().getEmail(), question, answer || '(cleared)', note || '']));
   return c;
 }
 
@@ -316,7 +891,9 @@ function recordCheck(key, label, done, kind) {
   assertAnalyst_();
   var c = requireCase_(kind);
   c.checks[key] = !!done;
-  saveCase_(c);
+  var force = false;
+  if (c.kind === 'phish' && key === 'pe2' && done && !c.removedAt) { c.removedAt = new Date().toISOString(); force = true; }
+  saveCase_(c, force);
   log_(c, 'Checklist', done ? 'Completed' : 'Unchecked', label);
   return c;
 }
@@ -327,7 +904,7 @@ function addNote(section, text, kind) {
   text = String(text || '').slice(0, 5000);
   if (!text.trim()) throw new Error('Note is empty.');
   SpreadsheetApp.openById(c.sheetId).getSheetByName('Notes')
-    .appendRow([new Date(), Session.getActiveUser().getEmail(), section, text]);
+    .appendRow(cells_([new Date(), Session.getActiveUser().getEmail(), section, text]));
   return true;
 }
 
@@ -473,7 +1050,7 @@ function saveEvidence(app, rows, kind) {
     return [new Date(), me, app, r.time, r.actor, r.ip, r.malicious ? 'YES' : '',
       (r.events || []).map(function (e) { return e.name; }).join(', '),
       JSON.stringify((r.events || []).map(function (e) { return e.params; })).slice(0, 49000),
-      String(r.ipFlags || '').slice(0, 200)];
+      String(r.ipFlags || '').slice(0, 200)].map(function (v) { return typeof v === 'string' || typeof v === 'number' ? cell_(String(v)) : v; });
   });
   var sh = SpreadsheetApp.openById(c.sheetId).getSheetByName('Evidence');
   if (!sh.getRange(1, 10).getValue()) sh.getRange(1, 10).setValue('IP lookup flags'); // older case Sheets
@@ -492,6 +1069,7 @@ function signOutUser(email, confirm, kind) {
   try {
     AdminDirectory.Users.signOut(email);
     log_(c, 'Disable the threat', 'Revoked active sessions (sign out)', '', 'OK', email);
+    markContained_(c);
     return 'All web and device sessions were signed out. Sign-in cookies are reset.';
   } catch (e) { log_(c, 'Disable the threat', 'Sign out FAILED', friendly_(e), 'ERROR'); throw new Error(friendly_(e)); }
 }
@@ -504,6 +1082,7 @@ function suspendUser(email, confirm) {
   try {
     AdminDirectory.Users.update({ suspended: true }, email);
     log_(c, 'Disable the threat', 'Suspended account', '');
+    markContained_(c);
     return 'Account suspended.';
   } catch (e) { log_(c, 'Disable the threat', 'Suspend FAILED', friendly_(e), 'ERROR'); throw new Error(friendly_(e)); }
 }
@@ -532,6 +1111,7 @@ function resetPassword(email, confirm, kind) {
   try {
     AdminDirectory.Users.update({ password: pw, changePasswordAtNextLogin: true }, email);
     log_(c, 'Disable the threat', 'Reset password (change required at next sign-in)', 'Temporary password not recorded', 'OK', email);
+    markContained_(c);
     return { message: 'Password reset. Give this temporary password to the user in person or by phone, never by email to the compromised account.', tempPassword: pw };
   } catch (e) { log_(c, 'Disable the threat', 'Password reset FAILED', friendly_(e), 'ERROR'); throw new Error(friendly_(e)); }
 }
@@ -668,8 +1248,13 @@ function lookupIps(ips, kind) {
   ips = (ips || []).map(validIp_).filter(function (ip) { if (seen[ip]) return false; seen[ip] = true; return true; }).slice(0, 200);
   if (!ips.length) throw new Error('No IP addresses to look up.');
   var sh = ipSheet_(c), known = readIpSheet_(sh), me = Session.getActiveUser().getEmail(), now = new Date(), rows = [];
-  var priv = ips.filter(function (ip) { return !known[ip] && isPrivateIp_(ip); });
-  var need = ips.filter(function (ip) { return !known[ip] && !isPrivateIp_(ip); });
+  var dist = ips.filter(function (ip) { return !known[ip] && districtIpLabel_(ip); });
+  var priv = ips.filter(function (ip) { return !known[ip] && !districtIpLabel_(ip) && isPrivateIp_(ip); });
+  var need = ips.filter(function (ip) { return !known[ip] && !districtIpLabel_(ip) && !isPrivateIp_(ip); });
+  dist.forEach(function (ip) {
+    known[ip] = { ip: ip, flags: [], country: '', region: '', city: '', provider: 'District: ' + districtIpLabel_(ip), proxy: '', type: 'District', source: 'not sent (known district IP)' };
+    rows.push(known[ip]);
+  });
   priv.forEach(function (ip) {
     known[ip] = { ip: ip, flags: ['Private network'], country: '', region: '', city: '', provider: '', proxy: '', type: 'Private', source: 'not sent (private address)' };
     rows.push(known[ip]);
@@ -692,13 +1277,26 @@ function lookupIps(ips, kind) {
     });
   }
   if (rows.length) {
-    var values = rows.map(function (k) { return [now, me, k.ip, k.flags.join(', '), k.country, k.region, k.city, k.provider, k.proxy, k.type, k.source]; });
+    var values = rows.map(function (k) { return cells_([now, me, k.ip, k.flags.join(', '), k.country, k.region, k.city, k.provider, k.proxy, k.type, k.source]); });
     sh.getRange(sh.getLastRow() + 1, 1, values.length, IP_HEADERS.length).setValues(values);
     var flagged = rows.filter(function (k) { return k.flags.length && k.flags[0] !== 'Private network'; }).length;
     log_(c, 'IP lookup', 'Looked up ' + rows.length + ' IP(s); ' + flagged + ' flagged', need.length ? 'Sent ' + need.length + ' IP(s) to proxycheck.io' : 'No external lookup needed');
   }
   var out = {};
   ips.forEach(function (ip) { if (known[ip]) out[ip] = known[ip]; });
+  // Remember where the case's own (attacker) IPs are, for the Dashboard's attack locations. Country and region only.
+  try {
+    var fresh = getCase_(c.kind), changed = false;
+    if (fresh) {
+      fresh.geo = fresh.geo || {};
+      (fresh.ips || []).forEach(function (ip) {
+        var k = known[ip]; if (!k || !k.country || fresh.geo[ip]) return;
+        fresh.geo[ip] = { country: k.country, region: k.region || '', flagged: (k.flags || []).some(function (f) { return /VPN|Proxy|TOR|Hosting/.test(f); }) };
+        changed = true;
+      });
+      if (changed) saveCase_(fresh, true);
+    }
+  } catch (e) { console.error('Attack locations not saved: ' + e); }
   return out;
 }
 
@@ -729,22 +1327,22 @@ function cleanSender_(v) {
  */
 function openPhishCase(input) {
   var me = assertAnalyst_();
-  if (getCase_('phish')) throw new Error('A phishing case is already open. Close it before opening another.');
   var messageId = cleanMessageId_(input.messageId), sender = cleanSender_(input.sender);
   var subject = String(input.subject || '').trim().slice(0, 300);
   if (!messageId && !sender && !subject) throw new Error('Enter the Message-ID, or at least the sender or subject, so the logs can be searched.');
   var start = new Date(input.start), end = input.end ? new Date(input.end) : new Date();
   if (isNaN(start) || isNaN(end) || start >= end) throw new Error('Enter a valid search window (start before end).');
+  var firstRep = firstReported_(input.firstReported);
 
-  var caseId = 'PHISH-' + Utilities.formatDate(new Date(), tz_(), 'yyyyMMdd-HHmm');
+  var caseId = newCaseId_('PHISH');
   var ss = SpreadsheetApp.create('Phishing remediation ' + caseId + ' (CONFIDENTIAL)');
   ss.getActiveSheet().setName('Summary').getRange(1, 1, 11, 2).setValues([
     ['Case ID', caseId],
     ['Case type', 'Phishing email'],
-    ['Message-ID', messageId],
-    ['Sender', sender],
-    ['Subject', subject],
-    ['Ticket / reference', input.ticket || ''],
+    ['Message-ID', cell_(messageId)],
+    ['Sender', cell_(sender)],
+    ['Subject', cell_(subject)],
+    ['Ticket / reference', cell_(input.ticket || '')],
     ['Window start', start],
     ['Window end', end],
     ['Suspicious sign-in IPs', ''],
@@ -762,10 +1360,17 @@ function openPhishCase(input) {
     kind: 'phish', caseId: caseId, messageId: messageId, sender: sender, subject: subject, ticket: input.ticket || '',
     start: start.toISOString(), end: end.toISOString(), ips: [], affected: [],
     sheetId: ss.getId(), sheetUrl: ss.getUrl(),
-    decisions: {}, checks: {}, opened: new Date().toISOString(), openedBy: me
+    decisions: {}, checks: {}, opened: new Date().toISOString(), openedBy: me,
+    status: 'open', lead: me, support: [], linked: [], firstReported: firstRep
   };
-  saveCase_(c);
+  var filed = fileCase_(ss, caseId, 'Phishing email');
+  Object.keys(filed).forEach(function (k) { c[k] = filed[k]; });
+  saveCase_(c, true);
+  setPointer_(c);
+  setSummary_(c, 'Lead analyst', me);
+  if (firstRep) setSummary_(c, 'First reported', new Date(firstRep));
   log_(c, 'Case', 'Opened phishing case', 'Window ' + c.start + ' to ' + c.end + (messageId ? '; Message-ID ' + messageId : ''), 'OK', sender);
+  logFiling_(c);
   return c;
 }
 
@@ -780,6 +1385,23 @@ function updatePhishMessage(input) {
   saveCase_(c);
   setSummary_(c, 'Message-ID', messageId); setSummary_(c, 'Sender', sender); setSummary_(c, 'Subject', subject);
   log_(c, 'Case', 'Updated message details', 'Message-ID ' + messageId + '; subject ' + subject, 'OK', sender);
+  return c;
+}
+
+/**
+ * Saves the phishing page URL (the portal the email links to) on the case.
+ * Stored as plain text only; the tool never opens or fetches it.
+ */
+function setPhishUrl(url) {
+  assertAnalyst_();
+  var c = requireCase_('phish');
+  url = String(url || '').trim();
+  if (url && !/^https?:\/\/[^\s]+$/i.test(url)) throw new Error('Enter the full link, starting with http or https, with no spaces.');
+  if (url.length > 2000) throw new Error('That link is too long (2,000 characters at most).');
+  c.portalUrl = url;
+  saveCase_(c);
+  setSummary_(c, 'Phishing page URL', url);
+  log_(c, 'Site takedown', url ? 'Saved phishing page URL' : 'Cleared phishing page URL', url, 'OK', '');
   return c;
 }
 
@@ -799,10 +1421,10 @@ function setAffectedUser(email, op) {
     if (!cur) throw new Error('Add the user first.');
     cur.entered = op === 'entered';
   } else throw new Error('Unknown change.');
-  saveCase_(c);
+  saveCase_(c, true);
   var label = { add: 'Added', remove: 'Removed', entered: 'Marked: entered information', notEntered: 'Marked: did not enter information' }[op];
   SpreadsheetApp.openById(c.sheetId).getSheetByName('Users who interacted')
-    .appendRow([new Date(), Session.getActiveUser().getEmail(), email, label, op === 'entered' ? 'YES' : (op === 'notEntered' ? 'no' : '')]);
+    .appendRow(cells_([new Date(), Session.getActiveUser().getEmail(), email, label, op === 'entered' ? 'YES' : (op === 'notEntered' ? 'no' : '')]));
   log_(c, 'Users who interacted', label, '', 'OK', email);
   return c;
 }
@@ -859,6 +1481,12 @@ function searchPhish(app) {
     } while (pageToken && pages < PHISH_MAX_PAGES);
   } catch (e) {
     throw new Error('Could not search the ' + app + ' log. ' + friendly_(e));
+  }
+  if (app === 'gmail') {
+    var who = {};
+    rows.forEach(function (r) { if (r.actor) who[String(r.actor).toLowerCase()] = 1; });
+    try { var fresh = getCase_('phish'); if (fresh) { fresh.recipients = Object.keys(who).length; fresh.recipientsPartial = !!pageToken; saveCase_(fresh, true); } }
+    catch (e) { console.error('Recipient count not saved: ' + e); }
   }
   log_(c, 'Determine scope', 'Searched domain ' + app + ' log', scanned + ' event(s) read; ' + rows.length + ' matched' + (pageToken ? '; stopped early' : ''), 'OK', '');
   return { app: app, rows: rows.slice(0, 3000), matched: rows.length, scanned: scanned, truncated: !!pageToken, stoppedForTime: stoppedForTime, pulled: new Date().toISOString() };

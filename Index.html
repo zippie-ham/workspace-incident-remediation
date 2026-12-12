@@ -75,6 +75,12 @@
   .seg button.on.unsure{background:var(--warn);color:#fff;border-color:var(--warn)}
   .route{margin-top:10px;padding:8px 12px;border-radius:6px;background:#eef2f8;font-size:14px}
   .route.yes{background:var(--bad-bg)}
+  .deciding{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--panel);border-radius:6px;padding:10px 14px;margin:0 0 14px}
+  .dline{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:3px 0}
+  .dk{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);min-width:78px}
+  .dq{flex:1;min-width:220px;font-size:14px}
+  .dnext{margin:2px 0 6px 88px;font-size:13px;color:var(--muted)}
+  #answerBox{scroll-margin-top:100px}
   .checks label{display:flex;gap:10px;padding:6px 0;align-items:flex-start;cursor:pointer}
   .checks input{margin-top:4px;width:16px;height:16px;flex:none}
   .checks .done{color:var(--muted);text-decoration:line-through}
@@ -86,7 +92,7 @@
   .btn:disabled{opacity:.5;cursor:not-allowed}
   .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
-  input[type=text],input[type=email],input[type=datetime-local],textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:14px;background:#fff}
+  input[type=text],input[type=email],input[type=datetime-local],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:14px;background:#fff}
   textarea{min-height:70px;resize:vertical}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
   .note{font-size:13px;color:var(--muted)}
@@ -98,6 +104,9 @@
   th{background:#f3f5f8;font-weight:600;position:sticky;top:0}
   tr.mal td{background:#fff3f2}
   .tablewrap{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:6px;margin-top:10px}
+  tr.mine td{background:#eef4ff}
+  .tsup label{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+  .tsup input{width:auto;margin:0}
   td details summary{cursor:pointer;color:var(--accent)}
   td pre{white-space:pre-wrap;word-break:break-all;margin:6px 0 0;font-size:12px}
   .ipbad{color:var(--danger);font-weight:600}
@@ -112,11 +121,34 @@
   .gam .fields{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
   .gam .fields > div{flex:1 1 220px}
   .gam .bad{border-color:var(--danger)}
+  .ipf-dist{background:#e4deff;color:#4b2fa8}
+  header h1 .dname{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
   .tag{font-size:11px;padding:1px 6px;border-radius:4px;background:var(--bad-bg);color:var(--danger);font-weight:600}
   .modal-bg{position:fixed;inset:0;background:rgba(15,23,41,.45);display:flex;align-items:center;justify-content:center;z-index:20}
   .modal{background:#fff;border-radius:10px;max-width:520px;width:92%;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
   .modal h3{margin-top:0}
-  .toast{position:fixed;bottom:20px;right:20px;background:var(--code);color:#fff;padding:10px 14px;border-radius:6px;font-size:14px;z-index:30;max-width:420px}
+  #toasts{position:fixed;bottom:20px;right:20px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+  .toast{background:var(--code);color:#fff;padding:10px 14px;border-radius:6px;font-size:14px;max-width:420px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .dash-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+  .tile b{display:block;font-size:12px;color:var(--muted);font-weight:500}
+  .tile .v{font-size:26px;font-weight:600;line-height:1.2}
+  .tile .s{font-size:12px;color:var(--muted)}
+  .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  .hb{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+  .hb>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hb .bar{height:12px;border-radius:0 4px 4px 0;background:#257de0;min-width:2px}
+  .hb .n{text-align:right;font-variant-numeric:tabular-nums}
+  .legend{display:flex;gap:16px;font-size:13px;margin:4px 0 6px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+  .usmap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:34px;gap:3px;max-width:460px}
+  .usmap div{display:flex;align-items:center;justify-content:center;font-size:10px;border-radius:3px;color:#1d2330;background:#eef1f5}
+  .usmap div.tdk{color:#fff}
+  .ramp{display:flex;gap:2px;align-items:center;font-size:12px;color:var(--muted);margin-top:6px}
+  .ramp i{display:inline-block;width:22px;height:10px;border-radius:2px}
+  .vz text{font-size:11px;fill:#5b6475}
+  @media (max-width:900px){ .dgrid{grid-template-columns:1fr} }
+  @media print{ header,nav,#demo,#toasts,.noprint,.domainwarn{display:none !important} body,main{background:#fff} .wrap{display:block !important} #modal{display:none} main{padding:0 !important;max-width:none !important} .tablewrap{max-height:none;overflow:visible} .tile,.card{break-inside:avoid} }
   .spin{display:inline-block;width:14px;height:14px;border:2px solid #c6cfdd;border-top-color:var(--accent);border-radius:50%;animation:s 0.8s linear infinite;vertical-align:-2px}
   @keyframes s{to{transform:rotate(360deg)}}
   .pw{font:18px ui-monospace,Consolas,monospace;background:#f3f5f8;padding:10px;border-radius:6px;text-align:center;letter-spacing:.05em;user-select:all}
@@ -129,10 +161,11 @@
   <div class="tools" id="tools" role="tablist" aria-label="Workflow"></div>
   <div class="meta" id="meta"></div>
 </header>
+<div id="domainWarn" class="demo" hidden style="background:#fdecea;color:#a50e0e;border-color:#f5c2c0"></div>
 <div id="demo" class="demo" hidden>Demo mode: sample data only. This page is not connected to Google Workspace and makes no changes.</div>
 <div class="wrap">
   <nav id="nav"></nav>
-  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-11i)</span></p></main>
+  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-12i)</span></p></main>
 </div>
 <div id="modal"></div>
 
@@ -154,6 +187,8 @@ window.__started = true;
 const GUIDE_DATE = '09/03/2026';
 
 const COMPROMISE_STEPS = [
+  { id:'cases', title:'Cases', group:'Start' },
+  { id:'dash', title:'Dashboard', group:'Start' },
   { id:'case', title:'Case setup', group:'Start' },
   { id:'detect', title:'Detection', group:'Start',
     q:{ key:'unauthorized', text:'Is the suspicious sign-in confirmed as unauthorized access?',
@@ -165,21 +200,21 @@ const COMPROMISE_STEPS = [
     help:'Review login events in the case window. Events from case IPs are flagged red. Use “Add IP to case” to flag another attacker IP.' },
   { id:'secure', title:'Account secured?', group:'Contain',
     q:{ key:'secured', text:'Is the account secured (attacker sessions ended and the password no longer known to the attacker)?',
-        no:'Reset the password and revoke active sessions below, then mark this “Yes”.',
+        no:'Reset the password and revoke active sessions above, then mark this “Yes”.',
         yes:'Continue to “New MFA registrations?”.' },
     checks:[['dis1','For accounts protected with 2-Step Verification, revoke active sessions'],
             ['dis2','For accounts not protected with 2-Step Verification, suspend the account']],
     panel:'contain' },
   { id:'mfa', title:'New MFA registrations?', group:'Contain',
     q:{ key:'mfa', text:'Did the attacker register a new 2SV method, passkey, or app password?',
-        yes:'Remove the unauthorized MFA method (below).', no:'Continue to “New email rules?”.' },
+        yes:'Remove the unauthorized MFA method (above).', no:'Continue to “New email rules?”.' },
     checks:[['scope1','Review User log events to determine if the attacker established persistent access with 2SV or a passkey'],
             ['dis3','Remove 2SV methods or passkeys added by the attacker, if present']],
     logs:'user_accounts', panel:'mfa',
     help:'Look for 2SV enrollment, passkey, recovery email/phone, and password change events from case IPs.' },
   { id:'rules', title:'New email rules?', group:'Audit logs & clean up',
     q:{ key:'rules', text:'Were forwarding rules, filters, delegates, or blocked addresses added by the attacker?',
-        yes:'Remove the unauthorized email rules with the GAM commands below.', no:'Continue to “Drive items created or accessed?”.' },
+        yes:'Remove the unauthorized email rules with the GAM commands above.', no:'Continue to “Drive items created or accessed?”.' },
     checks:[['rules1','Remove forwarding rules added by the attacker'],['rules2','Remove filtering rules added by the attacker'],
             ['rules3','Remove delegated access added by the attacker'],['rules4','Remove blocked addresses added by the attacker']],
     gam:'rules', panel:'blocked',
@@ -209,7 +244,7 @@ const COMPROMISE_STEPS = [
     logs:'gmail' },
   { id:'oauth', title:'New OAuth permissions?', group:'Audit logs & clean up',
     q:{ key:'oauth', text:'Was app access granted during the compromise window or from a malicious IP?',
-        yes:'Investigate scopes and revoke unauthorized apps below.', no:'Continue to “Calendar events?”.' },
+        yes:'Investigate scopes and revoke unauthorized apps above.', no:'Continue to “Calendar events?”.' },
     checks:[['oa1','Check for access granted during the period of compromise or by known malicious IP addresses'],
             ['oa2','Review activity to distinguish between legitimate and illegitimate use'],
             ['oa3','Display tokens to get the client ID(s) and view associated scopes'],
@@ -250,18 +285,21 @@ const COMPROMISE_STEPS = [
             ['tk4','Seek legal review of disclosures before distribution']] },
   { id:'learn', title:'Review & learn', group:'Wrap up',
     help:'Review all actions taken and consider improvements to detection and prevention.',
-    checks:[['ln0','Review all actions taken (case record below)'],
+    checks:[['ln0','Review all actions taken (case record above)'],
             ['ln1','Consider the rules in place that allowed the sign-in to be successful'],
             ['ln2','Assess improvements to detection or prevention: quarantine rules, custom alerts, user processes, Admin Console settings, communication and/or training for affected parties'],
             ['ln3','Deliberate on security measures that can mitigate the impact of a future compromise'],
             ['ln4','Restore user access and have the user re-enroll in 2-Step Verification']],
     panel:'record' },
-  { id:'help', title:'User guide', group:'Help' }
+  { id:'help', title:'User guide', group:'Help' },
+  { id:'settings', title:'Settings', group:'Help' }
 ];
 
 const PHISH_GUIDE_DATE = '09/04/2026';
 
 const PHISH_STEPS = [
+  { id:'cases', title:'Cases', group:'Start' },
+  { id:'dash', title:'Dashboard', group:'Start' },
   { id:'pcase', title:'Case setup', group:'Start' },
   { id:'pdetect', title:'Detection', group:'Start',
     qs:[{ key:'pMalicious', text:'Is the email malicious (not a false positive)?',
@@ -302,11 +340,11 @@ const PHISH_STEPS = [
     help:'Internal Drive audit logs do not show activity on files owned by an external account, so access is checked per user with GAM.' },
   { id:'pusers', title:'Users who interacted', group:'Disable the threat',
     qs:[{ key:'pAccessed', text:'Did any user access the link or attachment?',
-          yes:'Answer the next question, and mark each user below.', no:'Continue to “Communicate & block sender”.' },
+          yes:'Answer the next question, and mark each user above.', no:'Continue to “Communicate & block sender”.' },
         { key:'pEntered', text:'Did any user enter information (password, 2SV code, payment details)?', when:['pAccessed','yes'],
-          yes:'Reset password(s) and revoke active sessions for those users below, then check their sign-ins.', no:'Continue to “Communicate & block sender”.' },
+          yes:'Reset password(s) and revoke active sessions for those users above, then check their sign-ins.', no:'Continue to “Communicate & block sender”.' },
         { key:'pUnauthorized', text:'Was there unauthorized access to any of those accounts?', when:['pEntered','yes'],
-          yes:'Open a compromise case for each affected account (button below) and work the Compromised account workflow.', no:'Continue to “Communicate & block sender”.' }],
+          yes:'Open a compromise case for each affected account (button above) and work the Compromised account workflow.', no:'Continue to “Communicate & block sender”.' }],
     checks:[['pu1','Check User log events for those who interacted: failed sign-ins and successful suspicious sign-ins'],
             ['pu2','Executable payload with interaction: check device logs'],
             ['pu3','Check Access Evaluation logs in the Admin console (filter by IP) for signs of stolen session cookies'],
@@ -330,13 +368,14 @@ const PHISH_STEPS = [
     help:'Investigate the email rules that allowed delivery and consider improvements.',
     checks:[['pl1','Consider the rules in place that allowed the email to be delivered'],
             ['pl2','Assess improvements to detection or prevention: quarantine rules, custom alerts, user processes, Admin console settings, communication and/or training for recipients'],
-            ['pl3','Review all actions taken (case record below)']],
+            ['pl3','Review all actions taken (case record above)']],
     panel:'record' },
-  { id:'help', title:'User guide', group:'Help' }
+  { id:'help', title:'User guide', group:'Help' },
+  { id:'settings', title:'Settings', group:'Help' }
 ];
 let STEPS = COMPROMISE_STEPS;
 
-const GUIDE_ANCHOR = { case:'g-case', detect:'g-step-1', secure:'g-step-2', mfa:'g-step-3', rules:'g-step-4', drive:'g-step-5', phish:'g-step-6', gmailAccess:'g-step-7', oauth:'g-step-8', calendar:'g-step-9', invites:'g-step-10', chat:'g-step-11', takeout:'g-step-12', disclose:'g-sensitive', learn:'g-learn',
+const GUIDE_ANCHOR = { cases:'g-cases', dash:'g-dash', case:'g-case', detect:'g-step-1', secure:'g-step-2', mfa:'g-step-3', rules:'g-step-4', drive:'g-step-5', phish:'g-step-6', gmailAccess:'g-step-7', oauth:'g-step-8', calendar:'g-step-9', invites:'g-step-10', chat:'g-step-11', takeout:'g-step-12', disclose:'g-sensitive', learn:'g-learn',
   pcase:'g-pcase', pdetect:'g-p-1', pscope:'g-p-2', pemail:'g-p-3', pcal:'g-p-4', pdrive:'g-p-5', pusers:'g-p-6', pcomm:'g-p-7', ptakedown:'g-p-8', plearn:'g-p-9' };
 
 const GUIDE_HTML = `<h3 id="g-overview">Overview</h3>
@@ -344,7 +383,7 @@ const GUIDE_HTML = `<h3 id="g-overview">Overview</h3>
 <ul><li><b>Compromised account</b>: follows the guide <i>Google Workspace User Compromise Remediation</i> (updated 09/03/2026) and its decision flowchart.</li>
 <li><b>Phishing email</b>: follows the guide <i>Google Workspace Phishing Remediation</i> (updated 09/04/2026) and its decision flowchart. See <a href="#" data-guide="g-phish">Phishing email workflow</a>.</li></ul>
 <p><b>Credit:</b> Both guides and their flowcharts were written by the Ottawa Area Intermediate School District (OAISD) Cyber Security Operations Center (CSOC). This console puts their workflow into a tool; see their <a href="https:&#47;&#47;www.oaisd.org/programs-services/innovation-technology-information-security/technology-services/cyber-security-operations-center-csoc/technical-documentation" target="_blank" rel="noopener">technical documentation</a> for the original guides.</p>
-<p>Each workflow keeps its own open case, so you can work a phishing case and a compromise case at the same time. A red dot on a workflow button means that workflow has an open case.</p>
+<p>Several cases can be open at once. Each workflow shows the case you are working on, so you can work a phishing case and a compromise case side by side; a red dot on a workflow button means you have a case in that workflow. Use <b>Cases</b> (top of the left menu, or <b>Switch case</b> in the header) to see every open case and move between them. See <a href="#" data-guide="g-cases">Cases and the case team</a>.</p>
 <p><b>Who may use it:</b> only staff listed in the script’s <code>ALLOWED_ANALYSTS</code> setting. Every action runs with your own Google admin privileges.</p>
 <table><tr><th>Work</th><th>Where it happens</th></tr>
 <tr><td>Sign-in, account, OAuth, Drive, Gmail, Calendar, Chat and Takeout audit logs</td><td>Live in the console</td></tr>
@@ -363,22 +402,53 @@ const GUIDE_HTML = `<h3 id="g-overview">Overview</h3>
 <li><b>Load each log once</b> (Gmail, Chat, Takeout) to learn which ones your Workspace edition returns.</li>
 <li><b>Run one safe GAM command</b>, such as Show forwarding rules, to confirm the syntax matches your GAM version.</li>
 </ol>
+<h4 id="g-settings">Settings</h4>
+<p><b>Settings</b> (left menu, under Help) applies to everyone who uses the tool. Anyone on the analyst list can view it; only staff on the <code>SETTINGS_ADMINS</code> Script Property can save it.</p>
+<ul><li><b>Case folder:</b> paste a Google Drive folder link. New case Sheets are filed there, each in its own subfolder named after the case ID and type unless you untick the subfolder option. Save exported evidence (such as .eml files) in the case subfolder. Not set: Sheets stay in the My Drive of the analyst who opens the case.</li>
+<li>Every analyst needs Editor access to the folder (Contributor or higher on a shared drive). A shared drive is recommended so records belong to the district. If filing fails, the case still opens, the Sheet stays in your My Drive, and a warning appears on Case setup and in the Action log.</li>
+<li><b>Branding:</b> the <b>district name</b> appears under the app name in the header and in the notice to a phishing sender’s IT staff. The optional <b>case ID prefix</b> (2–8 letters or digits) is added to new case IDs, Sheet names and subfolder names, for example XYZ-PHISH-20261212-0930. The optional <b>header colour</b> (a preset or a custom district colour) draws a band across the top of the page.</li>
+<li><b>Wrong-district warning:</b> when <code>ALLOWED_DOMAINS</code> is set and you open the console with an account from another domain, a red banner says so. Staff who work for several districts should open each district’s own console, signed in with that district’s account.</li>
+<li><b>Known district IP addresses:</b> list the district’s own public IPs or ranges with a label (for example “Main office”, “Secondary site”). Log rows from them get a purple <b>District: label</b> tag that is also saved to the Evidence tab. They are never sent to the IP lookup service and never counted as flagged; tick <b>Hide district IPs</b> above a log to hide them. A warning appears if a district IP is entered as a case IP, and <b>Add IP to case</b> is not offered for them.</li>
+<li><b>Home state</b> sets the IP lookup “Outside [state]” flag. <b>User guide link</b> adds an “Open the full guide” button to this page.</li>
+<li>Access lists and the IP lookup key are changed only in the Apps Script editor (Project Settings → Script Properties), never from the app.</li></ul>
+
+<h3 id="g-cases">Cases and the case team</h3>
+<p><b>Cases</b> lists every open case and the cases closed in the last 30 days, from the <b>Case index</b> Sheet. Click <b>Work on this case</b> to make it the case you are working on in its workflow; <b>New compromise case</b> and <b>New phishing case</b> start another. Opening or switching never closes a case: it stays open until someone clicks <b>Close case</b>.</p>
+<ul><li><b>Shared with your team</b> when a case folder is set in Settings: every analyst sees every case, and several analysts can work the same case at once. Each action is saved straight away and the Action log shows who did it. If two analysts save the same case in the same moment, one is asked to open the case again and retry, so neither overwrites the other.</li>
+<li><b>No case folder:</b> each analyst sees only the cases they opened, in an index in their own Drive.</li>
+<li><b>Lead analyst:</b> the analyst who owns the case and its closing, the person opening it by default. <b>Supporting analysts</b> help with it. Change either on Case setup under <b>Case team</b>, or click <b>Join as supporting analyst</b>. Both come from the analyst list and are written to the case Sheet’s Summary tab and to the index, with every analyst who worked the case, for reporting.</li>
+<li><b>Escalating</b> a phishing case opens a compromise case linked to it; both cases list the link.</li>
+<li>The <b>Case index (CONFIDENTIAL)</b> Sheet holds case IDs, dates, status and analysts, never account names. It is filed in the case folder. Share it like the case Sheets, only with staff who need it.</li></ul>
+
+<h3 id="g-dash">Dashboard</h3>
+<p><b>Dashboard</b> (top of the left menu) reports on the cases in the Case index. Pick a year (or the last 12 months) and a workflow. It shows only case-level facts: IDs, dates, analysts, counts, and countries or US states. It never shows account names or IP addresses.</p>
+<ul><li><b>Open now</b> and <b>Open more than 7 days</b>: cases still open, oldest first, with the lead analyst.</li>
+<li><b>Response times</b> are medians, in hours or days, measured from <b>First reported</b> when you entered it on Case setup, otherwise from when the case was opened. <b>Contain</b> = the first revoke sessions, password reset or suspend. <b>Secure</b> = “Account secured?” answered Yes. <b>Remove message</b> = the “Remove the message from all inboxes” item ticked. Cases opened before build 2026-12-12i have no response times.</li>
+<li><b>Outcomes</b> come from the Detection and Users who interacted answers. <b>Compromised accounts by type</b> uses the optional Account type (Student, Staff, Other) on compromise cases.</li>
+<li><b>Attack locations</b> count cases by the country and US state of their own case IPs, after <b>Look up these IPs</b> has been run. District IPs and private addresses are never looked up.</li>
+<li><b>Phishing funnel</b>: recipients found by the Gmail log search, users who interacted, users who entered information, and compromise cases opened from those cases.</li>
+<li><b>Cases led per analyst</b> and supporting roles, from the case team.</li>
+<li><b>Export CSV</b> downloads the filtered case rows; <b>Print</b> prints the page without the menu. Both are confidential records: store and dispose of them under board policy.</li>
+<li><b>Rebuild index</b> re-creates rows from the case Sheets (in team mode, settings admins only). Use it if rows were deleted or the index was replaced. Running it twice is safe.</li></ul>
 
 <h3 id="g-case">Opening a case</h3>
 <table><tr><th>Field</th><th>What to enter</th></tr>
 <tr><td>Compromised account email</td><td>The affected account, in a district domain listed in <code>ALLOWED_DOMAINS</code>.</td></tr>
 <tr><td>Known malicious IP addresses</td><td>Attacker IPs from the alert, separated by commas. You can add more later.</td></tr>
 <tr><td>Investigation window</td><td>Start before the first suspicious sign-in; end at now. Default is the last 7 days.</td></tr>
-<tr><td>Ticket or reference number</td><td>Optional help desk ticket number. Never a student name.</td></tr></table>
+<tr><td>Ticket or reference number</td><td>Optional help desk ticket number. Never a student name.</td></tr>
+<tr><td>First reported (optional)</td><td>When the incident was first reported or alerted. Response times on the Dashboard are measured from it.</td></tr>
+<tr><td>Account type (optional)</td><td>Student, Staff or Other, for the Dashboard’s split. Both can be changed later on Case setup.</td></tr></table>
 <p>The gray text in each box is only an example. Opening a case creates the case Sheet, with tabs Summary, Action log, Evidence, Decisions and Notes. Open it any time with <b>Case record (Sheet)</b> in the header.</p>
-<p><b>Adjusting:</b> on Case setup, edit the IPs or window and click <b>Save changes</b>, then reload each log. <b>Closing:</b> <b>Close case in tool</b> clears it from the console; the Sheet stays in your Drive.</p>
+<p><b>Adjusting:</b> on Case setup, edit the IPs or window and click <b>Save changes</b>, then reload each log. <b>Closing:</b> <b>Close case</b> marks the case closed for everyone and takes it off the open list; the Sheet stays as the record.</p>
 
 <h3 id="g-screen">Using the screen</h3>
 <table><tr><th>Part</th><th>How to use it</th></tr>
 <tr><td>Left menu</td><td>Steps in flowchart order. Badges show your answer (yes, no, ?), checklist progress, <b>sensitive</b>, and <b>needed</b> on Sensitive data review.</td></tr>
-<tr><td>Decision question</td><td>Click Yes, No or Not sure yet; the line under it says what to do next. Click the same answer again to clear it.</td></tr>
+<tr><td>Deciding box (top of a step)</td><td>Shows the question this step settles, your answer and what to do next, plus checklist progress. Click <b>↓ Answer and checklist</b> to jump to the bottom.</td></tr>
+<tr><td>Decision question (bottom of a step)</td><td>After reviewing the evidence and taking the actions above it, click Yes, No or Not sure yet; the line under it says what to do next. Click the same answer again to clear it.</td></tr>
 <tr><td>Sensitive data question</td><td>Appears after Yes on Drive, Gmail access and Takeout. Yes turns on Sensitive data review.</td></tr>
-<tr><td>Checklist</td><td>The remediation guide’s items. Each tick is logged.</td></tr>
+<tr><td>Checklist</td><td>The remediation guide’s items, under the decision at the bottom of the step. Each tick is logged.</td></tr>
 <tr><td>Account and token panels</td><td>Live data with action buttons. Every change asks you to retype the account email.</td></tr>
 <tr><td>Findings / notes</td><td>Type what you found and click Save note. It goes to the Notes tab.</td></tr></table>
 
@@ -466,8 +536,8 @@ const GUIDE_HTML = `<h3 id="g-overview">Overview</h3>
 <tr id="g-p-4"><td>4</td><td>Calendar invitation?</td><td>Search the Calendar log (matches the subject in the event title, or the sender as organizer). <b>Use IDs</b>, print matching events to a Sheet, then remove the event.</td></tr>
 <tr id="g-p-5"><td>5</td><td>Drive share notification?</td><td>Drive logs cannot see files owned by outside accounts. Get the file ID from Vault, email affected users to remove it from Shared with me (a draft is provided), and run <b>info drivefile</b> per user to see who opened it.</td></tr>
 <tr id="g-p-6"><td>6</td><td>Users who interacted</td><td>Mark whether each user entered information. For those who did: <b>Reset password</b> and <b>Revoke sessions</b>, then load their <b>Sign-ins</b>. Unauthorized access: <b>Open compromise case</b>. Check device logs (executable payloads) and Access Evaluation logs (stolen session cookies) in the Admin console.</td></tr>
-<tr id="g-p-7"><td>7</td><td>Communicate &amp; block sender</td><td>Tell stakeholders. Valid sender: contact their IT staff (a draft is provided); if they were not aware or did not answer, add a 7-day quarantine rule. Not valid: add a permanent quarantine rule.</td></tr>
-<tr id="g-p-8"><td>8</td><td>Site takedown</td><td>Report the portal to Google Safe Browsing and send takedown requests to the hosting providers.</td></tr>
+<tr id="g-p-7"><td>7</td><td>Communicate &amp; block sender</td><td>Tell stakeholders. Valid sender: contact their IT staff (a draft is provided); if they were not aware or did not answer, add a 7-day quarantine rule. Not valid: add a permanent quarantine rule. Open <b>How to create the compliance rule</b> on that step for the Admin console settings, with the sender, domain and rule names ready to copy.</td></tr>
+<tr id="g-p-8"><td>8</td><td>Site takedown</td><td>Paste the phishing link from the email (copy it without clicking) and click <b>Save to case</b>. The step then shows what to enter in each field of the Google Safe Browsing report form, with the URL and a ready-made <b>Additional details</b> text to copy. Then send takedown requests to the hosting providers.</td></tr>
 <tr id="g-p-9"><td>9</td><td>Learn something</td><td>What let the email through, and what would improve detection or prevention. Copy the summary for the ticket, then close the case.</td></tr>
 </table>
 <ul>
@@ -609,11 +679,11 @@ const ID_KEYS = [
 
 const LOG_NAMES = { login:'Login', user_accounts:'User accounts', token:'OAuth token', drive:'Drive', gmail:'Gmail', calendar:'Calendar', chat:'Chat', takeout:'Takeout' };
 
-const S = { me:'', kind:'compromise', c:null, step:'case', logs:{}, onlyBad:{}, onlyFlag:{}, ip:{}, ipConfigured:false, filter:{}, sel:{}, fields:{}, user:null, tokens:null, asps:null, record:null, busy:{} };
+const S = { me:'', kind:'compromise', c:null, step:'case', logs:{}, onlyBad:{}, onlyFlag:{}, hideDist:{}, ip:{}, ipConfigured:false, filter:{}, sel:{}, fields:{}, user:null, tokens:null, asps:null, record:null, busy:{} };
 const LIVE = !!(window.google && google.script && google.script.run);
 
-const PER_KIND = ['c','step','logs','onlyBad','onlyFlag','filter','sel','fields','user','tokens','asps','record','ip','ipLoaded','prevStep','pUser'];
-function freshKind(kind){ return { c:null, step: kind === 'phish' ? 'pcase' : 'case', logs:{}, onlyBad:{}, onlyFlag:{}, filter:{}, sel:{}, fields:{}, user:null, tokens:null, asps:null, record:null, ip:{}, ipLoaded:false, prevStep:null, pUser:null }; }
+const PER_KIND = ['c','step','logs','onlyBad','onlyFlag','hideDist','filter','sel','fields','user','tokens','asps','record','ip','ipLoaded','prevStep','pUser'];
+function freshKind(kind){ return { c:null, step: kind === 'phish' ? 'pcase' : 'case', logs:{}, onlyBad:{}, onlyFlag:{}, hideDist:{}, filter:{}, sel:{}, fields:{}, user:null, tokens:null, asps:null, record:null, ip:{}, ipLoaded:false, prevStep:null, pUser:null }; }
 S.other = freshKind('phish');
 function caseFor(kind){ return kind === S.kind ? S.c : S.other.c; }
 function switchKind(k){
@@ -630,7 +700,7 @@ function loadIntel(){
   run('getIpIntel').then(r => { Object.assign(ipObj, r.intel || {}); S.ipConfigured = !!r.configured; render(); }).catch(() => {});
 }
 
-const KIND_ARGS = { closeCase:0, getIpIntel:0, getCaseRecord:0, lookupIps:1, addNote:2, recordGamCommand:2, saveEvidence:2,
+const KIND_ARGS = { closeCase:0, setCaseTeam:1, joinCase:0, getIpIntel:0, getCaseRecord:0, lookupIps:1, addNote:2, recordGamCommand:2, saveEvidence:2,
   getActivities:2, updateCaseWindow:1, recordCheck:3, recordDecision:4, signOutUser:2, resetPassword:2 };
 
 function run(fn, ...args){
@@ -645,11 +715,18 @@ function run(fn, ...args){
   });
 }
 
+const safeUrl = u => { const t = String(u || ''); return /^https:[/][/](docs|drive|sites|script|mail|support|admin|safebrowsing|vault)[.]google[.]com[/]/.test(t) || /^https:[/][/]workspaceupdates[.]googleblog[.]com[/]/.test(t) || /^https:[/][/](www[.])?oaisd[.]org[/]/.test(t) ? t : ''; };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const fmt = iso => { if(!iso) return ''; const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString(); };
 const toLocalInput = iso => { const d = new Date(iso); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,16); };
 
-function toast(msg){ const t = document.createElement('div'); t.className='toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 3200); }
+function toast(msg){
+  let box = document.getElementById('toasts');
+  if (!box){ box = document.createElement('div'); box.id = 'toasts'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
+  while (box.children.length >= 3) box.firstChild.remove();
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; box.appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
 function fail(msg){ toast('Error: ' + msg); }
 
 function renderTools(){
@@ -665,8 +742,10 @@ function renderTools(){
 function renderMeta(){
   renderTools();
   const m = document.getElementById('meta');
-  m.innerHTML = (S.c ? `<span>${esc(S.c.caseId)}</span><a class="btn sm" href="${esc(S.c.sheetUrl)}" target="_blank" rel="noopener">Case record (Sheet)</a>` : '')
+  m.innerHTML = (S.c ? `<span>${esc(S.c.caseId)}</span><a class="btn sm" href="${esc(safeUrl(S.c.sheetUrl) || '#')}" target="_blank" rel="noopener">Case record (Sheet)</a>` + (safeUrl(S.c.folderUrl) ? `<a class="btn sm" href="${esc(safeUrl(S.c.folderUrl))}" target="_blank" rel="noopener">Case folder</a>` : '') : '')
+    + '<a class="btn sm" href="#" id="metaCases" title="See every open case and switch between them">' + (S.c ? 'Switch case' : 'Cases') + '</a>'
     + `<span title="Signed in as ${esc(S.me)}">${esc(S.me)}</span>` + '<a class="btn sm" href="#" data-guide="g-overview">User guide</a>';
+  document.getElementById('metaCases').onclick = e => { e.preventDefault(); S.cases = null; go('cases'); };
 }
 
 function stepState(st){
@@ -692,8 +771,8 @@ function renderNav(){
   let html = '', group = '', i = 0;
   STEPS.forEach(st => {
     if (st.group !== group){ group = st.group; html += `<div class="sect">${esc(group)}</div>`; }
-    const disabled = !S.c && !['case','pcase','help'].includes(st.id);
-    html += `<button ${disabled?'disabled style="opacity:.45;cursor:default"':''} class="${S.step===st.id?'on':''}" data-step="${st.id}"><span class="num">${st.id === 'help' ? '?' : i++}</span><span class="lbl">${esc(st.title)}</span>${stepState(st)}</button>`;
+    const disabled = !S.c && !['cases','dash','case','pcase','help','settings'].includes(st.id);
+    html += `<button ${disabled?'disabled style="opacity:.45;cursor:default"':''} class="${S.step===st.id?'on':''}" data-step="${st.id}"><span class="num">${st.id === 'help' ? '?' : st.id === 'settings' ? '⚙' : st.id === 'cases' ? '☰' : st.id === 'dash' ? '▦' : i++}</span><span class="lbl">${esc(st.title)}</span>${stepState(st)}</button>`;
   });
   const nav = document.getElementById('nav');
   html += S.kind === 'phish'
@@ -709,15 +788,20 @@ function render(){
   renderMeta(); renderNav();
   const st = STEPS.find(s => s.id === S.step);
   const main = document.getElementById('main');
-  if (st.id === 'case'){ main.innerHTML = caseView(); bindCase(); return; }
-  if (st.id === 'pcase'){ main.innerHTML = phishCaseView(); bindPhishCase(); return; }
+  if (st.id === 'dash'){ main.innerHTML = dashView(); bindGo(); bindActs(main); bindDash(main); if (!S.dash && !S.dashLoading) loadDash(); return; }
+  if (st.id === 'cases'){ main.innerHTML = casesView(); bindGo(); bindActs(main); if (!S.cases && !S.casesLoading) loadCases(); return; }
+  if (st.id === 'case'){ main.innerHTML = folderNotice() + caseView(); bindCase(); bindActs(main); return; }
+  if (st.id === 'pcase'){ main.innerHTML = folderNotice() + phishCaseView(); bindPhishCase(); bindActs(main); return; }
   if (st.id === 'help'){ main.innerHTML = helpView(); bindGo(); return; }
+  if (st.id === 'settings'){ main.innerHTML = settingsView(); bindGo(); bindActs(main); bindKip(main);
+    const pf = document.getElementById('setPrefix'); if (pf) pf.oninput = () => { document.getElementById('prefixEx').textContent = 'New case IDs: ' + prefixExample(pf.value); };
+    const sc = document.getElementById('setColor'), sx = document.getElementById('setColorHex');
+    if (sc){ sc.onchange = () => { sx.style.display = sc.value === 'custom' ? '' : 'none'; setHeaderColor(pickedColor()); }; sx.oninput = () => setHeaderColor(pickedColor()); } if (!S.settings && !S.settingsLoading) loadSettings(); return; }
   let h = `<h2>${esc(st.title)}</h2>`;
   if (GUIDE_ANCHOR[st.id]) h += `<p style="margin:0 0 10px">${helpLink(GUIDE_ANCHOR[st.id], 'How to do this step')}</p>`;
   if (st.help) h += `<p class="sub">${esc(st.help)}</p>`;
   if (st.id === 'disclose' && anySensitive()) h += `<div class="warn">A “Sensitive data? Yes” answer was recorded. Complete this review and follow district policy before closing the case.</div>`;
-  if (st.q || st.qs) h += questionView(st);
-  if (st.checks) h += checksView(st);
+  if (st.q || st.qs || st.checks) h += decidingView(st);
   if (st.panel === 'psearch') h += phishSearchView();
   if (st.panel === 'pcalsearch') h += phishCalView();
   if (st.panel === 'pdrive') h += phishDriveView();
@@ -732,6 +816,7 @@ function render(){
   if (st.panel === 'blocked') h += `<h3>Blocked addresses</h3><div class="card">Blocked addresses must be removed from within the user’s own Gmail interface: <a href="https:&#47;&#47;mail.google.com/mail/u/0/#settings/filters" target="_blank" rel="noopener">Gmail Settings → Filters and Blocked Addresses</a>.</div>`;
   if (st.extra === 'scripts') h += scriptsView();
   if (st.panel === 'record') h += recordView();
+  if (st.q || st.qs || st.checks) h += '<div id="answerBox">' + ((st.q || st.qs) ? '<h3>Decision</h3>' + questionView(st) : '') + (st.checks ? checksView(st) : '') + '</div>';
   h += notesView(st);
   h += navButtons(st);
   main.innerHTML = h;
@@ -751,8 +836,9 @@ function caseView(){
     const now = new Date(), wk = new Date(now - 7*864e5), pf = S.prefill || {};
     return `<h2>Open a compromise case</h2>
     <p style="margin:0 0 8px">${helpLink('g-before', 'New here? Read Before an incident')} &nbsp; ${helpLink('g-case', 'What to enter')}</p>
-    <p class="sub">Each case creates a confidential Google Sheet in your Drive that records decisions, actions, evidence, and notes. Do not share it beyond staff who need it.</p>
-    ${pf.fromPhish ? `<div class="okmsg">Filled in from phishing case ${esc(pf.fromPhish)}. Check the IPs and window, then click Open case. Both case logs will record the link.</div>` : ''}
+    <p class="sub">Each case creates a confidential Google Sheet that records decisions, actions, evidence, and notes. ${whereText()} Do not share it beyond staff who need it.</p>
+    ${pf.fromPhish ? `<div class="okmsg">Filled in from phishing case ${esc(pf.fromPhish)}. Check the IPs and window, then click Open case. Both cases will record the link.</div>` : ''}
+    ${pf.prevCase ? `<div class="note" style="margin:0 0 10px">Compromise case ${esc(pf.prevCase)} stays open. Find it on <a href="#" data-go="cases">Cases</a>.</div>` : ''}
     <div class="card">
       <label class="f">Compromised account email</label><input type="email" id="cEmail" autocomplete="off" placeholder="user@district.org" value="${esc(pf.email || '')}">
       <label class="f">Known malicious IP address(es), comma separated (you can add more later)</label><input type="text" id="cIps" placeholder="203.0.113.10, 198.51.100.7" value="${esc((pf.ips || []).join(', '))}">
@@ -761,6 +847,10 @@ function caseView(){
         <div><label class="f">Investigation window end</label><input type="datetime-local" id="cEnd" value="${toLocalInput(now)}"></div>
       </div>
       <label class="f">Ticket or reference number (optional; no student names)</label><input type="text" id="cTicket" value="${esc(pf.ticket || '')}">
+      <div class="grid2">
+        <div><label class="f">First reported (optional, for response times)</label><input type="datetime-local" id="cFirst"></div>
+        <div><label class="f">Account type (optional, for reporting)</label>${acctSelect('cAcct', '')}</div>
+      </div>
       <div class="row" style="margin-top:14px"><button class="btn primary" id="cOpen">Open case</button>${pf.fromPhish ? '<button class="btn" id="cPfClear">Clear filled-in values</button>' : ''}</div>
       <div id="cErr"></div>
     </div>`;
@@ -770,8 +860,10 @@ function caseView(){
   <div class="card stat">
     <div><b>Account</b>${esc(c.email)}</div>
     <div><b>Window</b>${esc(fmt(c.start))} → ${esc(fmt(c.end))}</div>
-    <div><b>Malicious IPs</b>${c.ips.length ? c.ips.map(ip => esc(ip) + ipCell(ip)).join('<div style="height:6px"></div>') + '<div style="margin-top:8px"><button class="btn sm" data-iplookcase="1" title="Sends only the IP addresses to proxycheck.io over HTTPS">Look up these IPs</button></div>' : '<span class="note">none yet</span>'}</div>
+    <div><b>Malicious IPs</b>${c.ips.length ? c.ips.map(ip => esc(ip) + ipCell(ip) + distWarn(ip)).join('<div style="height:6px"></div>') + '<div style="margin-top:8px"><button class="btn sm" data-iplookcase="1" title="Sends only the IP addresses to proxycheck.io over HTTPS">Look up these IPs</button></div>' : '<span class="note">none yet</span>'}</div>
     <div><b>Opened</b>${esc(fmt(c.opened))}</div>
+    ${c.firstReported ? `<div><b>First reported</b>${esc(fmt(c.firstReported))}</div>` : ''}
+    ${c.acctType ? `<div><b>Account type</b>${esc(ACCT_NAME[c.acctType] || c.acctType)}</div>` : ''}
   </div>
   <h3>Adjust window or IPs</h3>
   <div class="card">
@@ -780,14 +872,19 @@ function caseView(){
       <div><label class="f">Window start</label><input type="datetime-local" id="uStart" value="${toLocalInput(c.start)}"></div>
       <div><label class="f">Window end</label><input type="datetime-local" id="uEnd" value="${toLocalInput(c.end)}"></div>
     </div>
+    <div class="grid2">
+      <div><label class="f">First reported (optional)</label><input type="datetime-local" id="uFirst" value="${c.firstReported ? toLocalInput(c.firstReported) : ''}"></div>
+      <div><label class="f">Account type (optional)</label>${acctSelect('uAcct', c.acctType || '')}</div>
+    </div>
     <div class="row" style="margin-top:12px"><button class="btn" id="uSave">Save changes</button>
       <span class="note">Reload each log after changing the window.</span></div>
   </div>
+  ${teamCard(c)}
   <div class="row" style="margin-top:20px;justify-content:space-between">
-    <button class="btn" id="cClose">Close case in tool</button>
+    <button class="btn" id="cClose">Close case</button>
     <button class="btn primary" data-go="detect">Start: Detection →</button>
   </div>
-  <p class="note">Closing only clears the case from this tool. The case Sheet stays in your Drive as the record.</p>`;
+  <p class="note">${CLOSE_NOTE}</p>`;
 }
 
 function parseIps(v){ return v.split(/[\s,]+/).map(s => s.trim()).filter(Boolean); }
@@ -800,7 +897,7 @@ function bindCase(){
     open.disabled = true; open.innerHTML = '<span class="spin"></span> Opening…';
     try {
       S.c = await run('openCase', { email: cEmail.value, ips: parseIps(cIps.value),
-        start: new Date(cStart.value).toISOString(), end: new Date(cEnd.value).toISOString(), ticket: cTicket.value,
+        start: new Date(cStart.value).toISOString(), end: new Date(cEnd.value).toISOString(), ticket: cTicket.value, firstReported: isoOrBlank(cFirst.value), acctType: cAcct.value,
         fromPhish: (S.prefill && S.prefill.fromPhish) || '' });
       S.prefill = null;
       S.logs = {}; S.user = S.tokens = S.asps = S.record = null; S.fields = {}; S.ip = {}; S.ipLoaded = true;
@@ -809,12 +906,12 @@ function bindCase(){
   };
   const save = document.getElementById('uSave');
   if (save) save.onclick = async () => {
-    try { S.c = await run('updateCaseWindow', { ips: parseIps(uIps.value), start: new Date(uStart.value).toISOString(), end: new Date(uEnd.value).toISOString() });
+    try { S.c = await run('updateCaseWindow', { ips: parseIps(uIps.value), start: new Date(uStart.value).toISOString(), end: new Date(uEnd.value).toISOString(), firstReported: isoOrBlank(uFirst.value), ...(window.uAcct ? { acctType: uAcct.value } : {}) });
       S.logs = {}; toast('Saved. Reload logs to apply.'); render(); } catch(e){ fail(e); }
   };
   const close = document.getElementById('cClose');
-  if (close) close.onclick = () => confirmModal({ title:'Close this case?', body:'The case Sheet stays in your Drive. This only clears the case from the tool so you can open another.', btn:'Close case', onOk: async () => {
-    await run('closeCase'); S.c = null; S.logs = {}; S.step = 'case'; render(); } });
+  if (close) close.onclick = () => confirmModal({ title:'Close this case?', body:CLOSE_BODY, btn:'Close case', onOk: async () => {
+    await run('closeCase'); S.c = null; S.logs = {}; S.cases = null; S.step = 'case'; toast('Case closed'); render(); } });
   const pfx = document.getElementById('cPfClear');
   if (pfx) pfx.onclick = () => { S.prefill = null; render(); };
 }
@@ -824,6 +921,28 @@ function visibleQs(st){
   return (st.qs || []).filter(q => !q.when || d[q.when[0]] === q.when[1]);
 }
 function allQs(st){ return (st.qs || (st.q ? [st.q] : [])).concat(st.sens ? [st.sens] : []); }
+function shownQs(st){
+  const d = (S.c && S.c.decisions) || {};
+  if (st.qs) return visibleQs(st);
+  if (!st.q) return [];
+  return [st.q].concat(st.sens && d[st.q.key] === 'yes' ? [st.sens] : []);
+}
+function decidingView(st){
+  const d = S.c.decisions || {}, qs = shownQs(st);
+  const label = a => a === 'unsure' ? 'Not sure yet' : a[0].toUpperCase() + a.slice(1);
+  let h = '<div class="deciding">';
+  qs.forEach(q => {
+    const a = d[q.key], route = a === 'yes' ? (q === st.sens ? 'Complete the Sensitive data review.' : q.yes) : a === 'no' ? (q === st.sens ? '' : q.no) : '';
+    h += '<div class="dline"><span class="dk">Deciding</span><span class="dq">' + esc(q.text) + '</span>' +
+      (a ? '<span class="pill ' + a + '">' + esc(label(a)) + '</span>' : '<span class="pill">not answered</span>') + '</div>' +
+      (route ? '<div class="dnext">→ ' + esc(route) + '</div>' : '');
+  });
+  if (st.checks){ const n = st.checks.filter(c => S.c.checks[c[0]]).length;
+    h += '<div class="dline"><span class="dk">Checklist</span><span class="dq" id="dChk">' + n + ' of ' + st.checks.length + ' done</span></div>'; }
+  return h + '<div class="row" style="margin-top:8px"><button class="btn sm" data-jump="answerBox">↓ ' + (qs.length ? 'Answer and checklist' : 'Checklist') + '</button>' +
+    '<span class="note">Review the evidence and take the actions on this page, then answer at the bottom.</span></div></div>';
+}
+
 function questionView(st){
   const d = S.c.decisions || {};
   const seg = (key, val) => ['yes','no','unsure'].map(a => `<button class="${val===a?'on '+a:''}" data-dec="${key}" data-ans="${a}">${a==='unsure'?'Not sure yet':a[0].toUpperCase()+a.slice(1)}</button>`).join('');
@@ -844,7 +963,7 @@ function questionView(st){
     const s = d[st.sens.key];
     h += `<div class="q" style="margin-top:14px"><div class="text">${esc(st.sens.text)}</div><div class="seg">${seg(st.sens.key, s)}</div></div>`;
     if (s === 'yes') h += `<div class="route yes">→ Sensitive data: complete the <a href="#" data-go="disclose">Sensitive data review</a> (classify data, cyber insurance guidance, disclosures, legal review).</div>`;
-    if (s === 'no' && st.id === 'drive') h += `<div class="route">→ Remove the malicious content with the commands below.</div>`;
+    if (s === 'no' && st.id === 'drive') h += `<div class="route">→ Remove the malicious content with the commands above.</div>`;
   }
   return h + '</div>';
 }
@@ -924,11 +1043,36 @@ function idsFor(r){
   return found;
 }
 
+function ipBits(ip){
+  ip = String(ip || '').trim().toLowerCase();
+  if (/^(\d{1,3}\.){3}\d{1,3}$/.test(ip)){
+    const o = ip.split('.').map(Number);
+    return o.some(n => n > 255) ? null : o.map(n => n.toString(2).padStart(8, '0')).join('');
+  }
+  if (!/^[0-9a-f:]+$/.test(ip) || !ip.includes(':') || (ip.match(/::/g) || []).length > 1) return null;
+  const halves = ip.split('::'), head = halves[0] ? halves[0].split(':') : [], tail = halves.length > 1 && halves[1] ? halves[1].split(':') : [];
+  const fill = halves.length > 1 ? 8 - head.length - tail.length : 0;
+  if (fill < 0 || (halves.length === 1 && head.length !== 8)) return null;
+  const groups = head.concat(Array(fill).fill('0'), tail);
+  if (groups.length !== 8 || groups.some(g => !/^[0-9a-f]{1,4}$/.test(g))) return null;
+  return groups.map(g => parseInt(g, 16).toString(2).padStart(16, '0')).join('');
+}
+function districtLabel(ip){
+  const b = ipBits(ip); if (!b) return '';
+  for (const k of (S.knownIps || [])){
+    const [addr, len] = String(k.ip).split('/'), nb = ipBits(addr); if (!nb || nb.length !== b.length) continue;
+    const n = len ? Number(len) : nb.length;
+    if (b.slice(0, n) === nb.slice(0, n)) return k.label || 'District IP';
+  }
+  return '';
+}
 const IPF_CLASS = { 'VPN':'ipf-bad', 'Proxy':'ipf-bad', 'TOR':'ipf-bad', 'Hosting/datacenter':'ipf-warn', 'US, state unknown':'ipf-warn', 'Location unknown':'ipf-muted', 'Private network':'ipf-muted' };
-function ipFlagged(ip){ const k = S.ip[ip]; return !!(k && k.flags.some(f => f !== 'Private network')); }
+function ipFlagged(ip){ if (districtLabel(ip)) return false; const k = S.ip[ip]; return !!(k && k.flags.some(f => f !== 'Private network')); }
 function homeName(){ return (S.home && S.home.name) || 'Home state'; }
-function ipFlagText(ip){ const k = S.ip[ip]; return k ? (k.flags.length ? k.flags.join(', ') : homeName()) : ''; }
+function ipFlagText(ip){ const d = districtLabel(ip); if (d) return 'District: ' + d; const k = S.ip[ip]; return k ? (k.flags.length ? k.flags.join(', ') : homeName()) : ''; }
 function ipCell(ip){
+  const d = districtLabel(ip);
+  if (d) return '<div><span class="ipf ipf-dist">District: ' + esc(d) + '</span></div>';
   const k = S.ip[ip]; if (!k) return '';
   const badges = k.flags.length ? k.flags.map(f => '<span class="ipf ' + (IPF_CLASS[f] || 'ipf-warn') + '">' + esc(f) + '</span>').join('') : '<span class="ipf ipf-ok">' + esc(homeName()) + '</span>';
   const loc = [k.city, k.region, k.country].filter(Boolean).join(', ');
@@ -971,8 +1115,8 @@ function logsView(key){
   }
   if (L.error) return h + `<div class="err">${esc(L.error)}</div><button class="btn" data-load="${esc(key)}">Try again</button></div>`;
   if (L.loading) return h + '<span class="spin"></span> ' + (K.domain ? 'Searching the domain log… this can take a few minutes.' : 'Loading events…') + '</div>';
-  const only = S.onlyBad[key], onlyF = S.onlyFlag[key], q = (S.filter[key] || '').toLowerCase();
-  const rows = L.rows.filter(r => (!only || r.malicious) && (!onlyF || ipFlagged(r.ip)) && (!q || (JSON.stringify(r) + ' ' + ipFlagText(r.ip)).toLowerCase().includes(q)));
+  const only = S.onlyBad[key], onlyF = S.onlyFlag[key], hideD = S.hideDist[key], q = (S.filter[key] || '').toLowerCase(), distN = L.rows.filter(r => districtLabel(r.ip)).length;
+  const rows = L.rows.filter(r => (!only || r.malicious) && (!onlyF || ipFlagged(r.ip)) && (!hideD || !districtLabel(r.ip)) && (!q || (JSON.stringify(r) + ' ' + ipFlagText(r.ip)).toLowerCase().includes(q)));
   const bad = L.rows.filter(r => r.malicious).length, flaggedN = L.rows.filter(r => ipFlagged(r.ip)).length, lookedUp = L.rows.some(r => S.ip[r.ip]);
   const counts = K.domain
     ? `${L.matched} matching event(s) out of ${L.scanned} read, showing ${rows.length}. Searched ${esc(fmt(L.pulled))}.`
@@ -982,6 +1126,7 @@ function logsView(key){
     ${(S.c.ips || []).length ? `<label class="row" style="gap:6px"><input type="checkbox" data-only="${esc(key)}" ${only?'checked':''}> Only case IPs</label>` : ''}
     <button class="btn sm" data-iplook="${esc(key)}" title="Sends only the IP addresses to proxycheck.io over HTTPS">Look up IP locations</button>
     <label class="row" style="gap:6px"><input type="checkbox" data-onlyflag="${esc(key)}" ${onlyF?'checked':''}> Only flagged IPs</label>
+    ${distN ? `<label class="row" style="gap:6px"><input type="checkbox" data-hidedist="${esc(key)}" ${hideD?'checked':''}> Hide district IPs (${distN})</label>` : ''}
     <input type="text" data-filter="${esc(key)}" value="${esc(S.filter[key]||'')}" placeholder="Filter text…" style="width:200px">
     <button class="btn sm" data-evid="${esc(key)}">Save selected to evidence</button>
     <span class="note">${counts}</span></div>`;
@@ -1001,7 +1146,7 @@ function logsView(key){
       <td>${esc(names)}</td>
       <td>${esc(paramSummary(r))}<details><summary>all parameters</summary><pre>${esc(JSON.stringify(r.events.map(e => ({ event:e.name, ...e.params })), null, 1))}</pre></details></td>
       <td style="white-space:nowrap">${Object.keys(ids).length ? `<button class="btn sm" data-ids="${esc(key)}" data-i="${i}" title="${esc(Object.keys(ids).join(', '))}">Use IDs</button>` : ''}
-        ${app==='login' && r.ip && !r.malicious ? `<button class="btn sm" data-addip="${esc(r.ip)}">Add IP to case</button>` : ''}</td></tr>`;
+        ${app==='login' && r.ip && !r.malicious && !districtLabel(r.ip) ? `<button class="btn sm" data-addip="${esc(r.ip)}">Add IP to case</button>` : ''}</td></tr>`;
   });
   return h + '</table></div></div>';
 }
@@ -1079,6 +1224,7 @@ function scriptsView(){
     gamView('scripts', 'Scripts or Sites');
 }
 
+const COMPLIANCE_HELP_URL = 'https:' + '/' + '/support.google.com/a/answer/1346934';
 const SAFE_BROWSING_URL = 'https:' + '/' + '/safebrowsing.google.com/safebrowsing/report_phish/';
 const ADMIN_URL = 'https:' + '/' + '/admin.google.com/';
 const VAULT_URL = 'https:' + '/' + '/vault.google.com/';
@@ -1090,7 +1236,7 @@ function phishCaseView(){
     const now = new Date(), from = new Date(now - 3*864e5);
     return '<h2>Open a phishing case</h2>' +
       '<p style="margin:0 0 8px">' + helpLink('g-pcase', 'What to enter') + ' &nbsp; ' + helpLink('g-phish', 'About this workflow') + '</p>' +
-      '<p class="sub">Each case creates a confidential Google Sheet in your Drive that records decisions, actions, evidence, users who interacted, and notes. Do not share it beyond staff who need it.</p>' +
+      '<p class="sub">Each case creates a confidential Google Sheet that records decisions, actions, evidence, users who interacted, and notes. ' + whereText() + ' Do not share it beyond staff who need it.</p>' +
       '<div class="card">' +
       '<label class="f">Message-ID (from “Show original”, without &lt; &gt;)</label><input type="text" id="pMsgId" autocomplete="off" placeholder="CAabc123xyz@mail.example.com">' +
       '<div class="grid2"><div><label class="f">Sender address</label><input type="email" id="pSender" autocomplete="off" placeholder="sender@example.com"></div>' +
@@ -1099,6 +1245,7 @@ function phishCaseView(){
       '<div><label class="f">Search window end</label><input type="datetime-local" id="pEnd" value="' + toLocalInput(now) + '"></div></div>' +
       '<p class="note">Keep the window short. The search reads the whole domain’s log for this window.</p>' +
       '<label class="f">Ticket or reference number (optional; no student names)</label><input type="text" id="pTicket">' +
+      '<label class="f">First reported (optional, for response times)</label><input type="datetime-local" id="pFirst" style="max-width:320px">' +
       '<div class="row" style="margin-top:14px"><button class="btn primary" id="pOpen">Open phishing case</button></div><div id="pErr"></div></div>';
   }
   const c = S.c;
@@ -1109,7 +1256,8 @@ function phishCaseView(){
     '<div><b>Subject</b>' + (c.subject ? esc(c.subject) : '<span class="note">not set</span>') + '</div>' +
     '<div><b>Window</b>' + esc(fmt(c.start)) + ' → ' + esc(fmt(c.end)) + '</div>' +
     '<div><b>Users who interacted</b>' + (c.affected || []).length + '</div>' +
-    '<div><b>Suspicious sign-in IPs</b>' + ((c.ips || []).length ? c.ips.map(ip => esc(ip) + ipCell(ip)).join('<div style="height:6px"></div>') +
+    (c.firstReported ? '<div><b>First reported</b>' + esc(fmt(c.firstReported)) + '</div>' : '') +
+    '<div><b>Suspicious sign-in IPs</b>' + ((c.ips || []).length ? c.ips.map(ip => esc(ip) + ipCell(ip) + distWarn(ip)).join('<div style="height:6px"></div>') +
       '<div style="margin-top:8px"><button class="btn sm" data-iplookcase="1" title="Sends only the IP addresses to proxycheck.io over HTTPS">Look up these IPs</button></div>' : '<span class="note">none yet</span>') + '</div>' +
     '</div>' +
     '<h3>Message details</h3><div class="card">' +
@@ -1121,10 +1269,12 @@ function phishCaseView(){
     '<label class="f">Suspicious sign-in IP address(es)</label><input type="text" id="uIps" value="' + esc((c.ips || []).join(', ')) + '">' +
     '<div class="grid2"><div><label class="f">Window start</label><input type="datetime-local" id="uStart" value="' + toLocalInput(c.start) + '"></div>' +
     '<div><label class="f">Window end</label><input type="datetime-local" id="uEnd" value="' + toLocalInput(c.end) + '"></div></div>' +
+    '<label class="f">First reported (optional)</label><input type="datetime-local" id="uFirst" style="max-width:320px" value="' + (c.firstReported ? toLocalInput(c.firstReported) : '') + '">' +
     '<div class="row" style="margin-top:12px"><button class="btn" id="uSave">Save changes</button><span class="note">Search and reload logs after changing the window.</span></div></div>' +
-    '<div class="row" style="margin-top:20px;justify-content:space-between"><button class="btn" id="cClose">Close case in tool</button>' +
+    teamCard(c) +
+    '<div class="row" style="margin-top:20px;justify-content:space-between"><button class="btn" id="cClose">Close case</button>' +
     '<button class="btn primary" data-go="pdetect">Start: Detection →</button></div>' +
-    '<p class="note">Closing only clears the case from this tool. The case Sheet stays in your Drive as the record.</p>';
+    '<p class="note">' + CLOSE_NOTE + '</p>';
 }
 
 function bindPhishCase(){
@@ -1135,7 +1285,7 @@ function bindPhishCase(){
     open.disabled = true; open.innerHTML = '<span class="spin"></span> Opening…';
     try {
       S.c = await run('openPhishCase', { messageId: pMsgId.value, sender: pSender.value, subject: pSubject.value,
-        start: new Date(pStart.value).toISOString(), end: new Date(pEnd.value).toISOString(), ticket: pTicket.value });
+        start: new Date(pStart.value).toISOString(), end: new Date(pEnd.value).toISOString(), ticket: pTicket.value, firstReported: isoOrBlank(pFirst.value) });
       S.logs = {}; S.record = null; S.fields = {}; S.ip = {}; S.ipLoaded = true; S.pUser = null;
       toast('Phishing case opened'); render();
     } catch(e){ box.innerHTML = '<div class="err">' + esc(e) + '</div>'; open.disabled = false; open.textContent = 'Open phishing case'; }
@@ -1147,12 +1297,12 @@ function bindPhishCase(){
   };
   const save = document.getElementById('uSave');
   if (save) save.onclick = async () => {
-    try { S.c = await run('updateCaseWindow', { ips: parseIps(uIps.value), start: new Date(uStart.value).toISOString(), end: new Date(uEnd.value).toISOString() });
+    try { S.c = await run('updateCaseWindow', { ips: parseIps(uIps.value), start: new Date(uStart.value).toISOString(), end: new Date(uEnd.value).toISOString(), firstReported: isoOrBlank(uFirst.value), ...(window.uAcct ? { acctType: uAcct.value } : {}) });
       S.logs = {}; toast('Saved. Search and reload logs to apply.'); render(); } catch(e){ fail(e); }
   };
   const close = document.getElementById('cClose');
-  if (close) close.onclick = () => confirmModal({ title:'Close this phishing case?', body:'The case Sheet stays in your Drive. This only clears the case from the tool so you can open another.', btn:'Close case', onOk: async () => {
-    await run('closeCase'); S.c = null; S.logs = {}; S.step = 'pcase'; render(); } });
+  if (close) close.onclick = () => confirmModal({ title:'Close this phishing case?', body:CLOSE_BODY, btn:'Close case', onOk: async () => {
+    await run('closeCase'); S.c = null; S.logs = {}; S.cases = null; S.step = 'pcase'; toast('Case closed'); render(); } });
 }
 
 function messageCard(){
@@ -1256,19 +1406,74 @@ function phishUsersView(){
   return h;
 }
 
+function ruleInfo(){
+  const c = S.c, sender = (c.sender || '').trim(), domain = sender.split('@')[1] || '';
+  const until = new Date(Date.now() + 7*864e5), d = until.getFullYear() + '-' + String(until.getMonth() + 1).padStart(2, '0') + '-' + String(until.getDate()).padStart(2, '0');
+  return { sender, domain, at: domain ? '@' + domain : '', until,
+    temp: 'Phish block ' + (sender || '[sender]') + ' until ' + d + ' (' + (c.caseId || 'case') + ')',
+    perm: 'Phish block ' + (sender || '[sender]') + ' permanent (' + (c.caseId || 'case') + ')' };
+}
+function copyVal(text, label){
+  if (!text){ toast('Set the sender on Case setup first'); return; }
+  navigator.clipboard.writeText(text).then(() => toast(label + ' copied'),
+    () => infoModal(label, '<pre style="white-space:pre-wrap;user-select:all">' + esc(text) + '</pre>'));
+}
 function phishCommView(){
-  const c = S.c, until = new Date(Date.now() + 7*864e5);
-  return '<h3>Block the sender</h3><div class="card"><div class="kv"><b>Sender</b><span>' + esc(c.sender || '(not set on Case setup)') + '</span>' +
-    '<b>Sender domain</b><span>' + esc((c.sender || '').split('@')[1] || '') + '</span>' +
-    '<b>Temporary rule ends</b><span>' + esc(until.toLocaleDateString()) + ' (7 days from today; set a reminder to remove it)</span></div>' +
+  const r = ruleInfo();
+  return '<h3>Block the sender</h3><div class="card"><div class="kv"><b>Sender</b><span>' + esc(r.sender || '(not set on Case setup)') + '</span>' +
+    '<b>Sender domain</b><span>' + esc(r.domain) + '</span>' +
+    '<b>Temporary rule ends</b><span>' + esc(r.until.toLocaleDateString()) + ' (7 days from today; set a reminder to remove it)</span></div>' +
     '<p>Compliance rules are set in the Admin console under <b>Apps → Google Workspace → Gmail → Compliance</b>. Route matching mail to a quarantine so it stays visible to admins.</p>' +
-    '<div class="row">' + linkBtn(ADMIN_URL, 'Open Admin console') + '<button class="btn sm" data-act="copyNotice">Copy notice for the sender’s IT staff</button></div></div>';
+    '<div class="row">' + linkBtn(ADMIN_URL, 'Open Admin console') + '<button class="btn sm" data-act="copyNotice">Copy notice for the sender’s IT staff</button></div>' +
+    '<details style="margin-top:12px"><summary style="cursor:pointer;color:var(--accent);font-weight:600">How to create the compliance rule</summary>' +
+    '<ol style="margin-bottom:0">' +
+    '<li>In the Admin console, go to <b>Apps → Google Workspace → Gmail → Compliance</b>. Keep the top organizational unit selected so the rule covers everyone.</li>' +
+    '<li>Scroll to <b>Content compliance</b> and click <b>Configure</b> (or <b>Add another rule</b> if rules already exist).</li>' +
+    '<li>Name the rule so it is easy to find later. Put the end date in the name of a temporary rule:<br>' +
+      '<code>' + esc(r.temp) + '</code> <button class="btn sm" data-act="copyRuleTemp">Copy temporary name</button><br>' +
+      '<code>' + esc(r.perm) + '</code> <button class="btn sm" data-act="copyRulePerm">Copy permanent name</button></li>' +
+    '<li>Under <b>Email messages to affect</b>, tick <b>Inbound</b>.</li>' +
+    '<li>Under the expressions section, choose <b>If ANY of the following match the message</b>, click <b>Add</b>, and set:<ul>' +
+      '<li>Expression type: <b>Advanced content match</b></li>' +
+      '<li>Location: <b>Sender header</b></li>' +
+      '<li>Match type: <b>Contains text</b></li>' +
+      '<li>Content: the sender address <code>' + esc(r.sender || '[sender]') + '</code> <button class="btn sm" data-act="copyRuleAddr">Copy address</button>' +
+        (r.at ? ', or <code>' + esc(r.at) + '</code> <button class="btn sm" data-act="copyRuleDomain">Copy @domain</button> to block the whole domain' : '') + '.</li></ul></li>' +
+    '<li>Under <b>If the above expressions match, do the following</b>, change the action to <b>Quarantine message</b> and pick a quarantine (the default quarantine works; a dedicated one such as “Phishing” is easier to review).</li>' +
+    '<li>Click <b>Save</b>. Changes usually apply within minutes but can take up to 24 hours.</li>' +
+    '<li>Temporary rule: add a calendar reminder for <b>' + esc(r.until.toLocaleDateString()) + '</b>, then delete or disable the rule on that day from the same Content compliance list.</li>' +
+    '<li>Paste the rule name into <b>Findings / notes</b> below and click <b>Save note</b>, so the case Sheet records that the rule exists.</li></ol>' +
+    '<p class="note"><b>Tips:</b> Block the whole domain only for a domain the attacker controls, never a shared provider such as a free email service. Include the <code>@</code> when blocking a domain so similar names are not caught. Quarantined messages are reviewed in the Admin console’s email quarantine. Menu names in the Admin console change over time; if a label here does not match, check Google’s help article on content compliance rules.</p>' +
+    '<div class="row">' + linkBtn(COMPLIANCE_HELP_URL, 'Google help: content compliance rules') + '</div></details></div>';
 }
 
+function sbDetails(){
+  const c = S.c, d = new Date(c.opened || Date.now());
+  let t = 'Phishing page linked from an email received by a K-12 school district on ' + d.toLocaleDateString() + '.';
+  if (c.sender) t += ' Sender: ' + c.sender + '.';
+  if (c.subject) t += ' Subject: "' + c.subject.slice(0, 150) + '".';
+  t += ' The page appears designed to collect account credentials. Please review and block it.';
+  return t.slice(0, 800);
+}
 function phishTakedownView(){
-  return '<h3>Report and take down</h3><div class="card">' +
-    '<div class="row">' + linkBtn(SAFE_BROWSING_URL, 'Report to Google Safe Browsing') + '</div>' +
-    '<p>Send takedown requests to the legitimate hosting providers of the malicious links (most hosts list an abuse contact).</p>' +
+  const c = S.c, url = c.portalUrl || '', det = sbDetails();
+  return '<h3>Report to Google Safe Browsing</h3><div class="card">' +
+    '<label class="f">Phishing page URL (the link in the email)</label>' +
+    '<div class="row"><input type="text" id="pUrl" style="flex:1;min-width:260px" spellcheck="false" autocomplete="off" placeholder="https:&#47;&#47;example.com/login" value="' + esc(url) + '">' +
+    '<button class="btn sm" data-act="savePhishUrl">Save to case</button></div>' +
+    '<p class="note">Copy the link from the email without clicking it (in Gmail: right-click the link, then Copy link address). The tool stores it as text only and never opens it.</p>' +
+    '<p style="margin-bottom:4px">Fill in the form like this:</p>' +
+    '<div class="kv">' +
+      '<b>Report Type</b><span>This page is not safe</span>' +
+      '<b>Threat Type</b><span>The social engineering (phishing) option</span>' +
+      '<b>Threat Category</b><span>Phishing, if listed</span>' +
+      '<b>URL to report</b><span>' + (url ? '<code>' + esc(url) + '</code> <button class="btn sm" data-act="copySbUrl">Copy URL</button>' : 'Save the URL above first') + '</span>' +
+      '<b>Additional details</b><span><span style="white-space:pre-wrap">' + esc(det) + '</span> <span class="note">(' + det.length + ' / 800)</span> <button class="btn sm" data-act="copySbDetails">Copy details</button></span>' +
+    '</div>' +
+    '<p class="note">Read the details before submitting. Keep student and staff names and email addresses out of the report; it goes to Google and may be shared with third parties.</p>' +
+    '<div class="row">' + linkBtn(SAFE_BROWSING_URL, 'Open the Safe Browsing report form') + '</div></div>' +
+    '<h3>Take down</h3><div class="card">' +
+    '<p style="margin-top:0">Send takedown requests to the legitimate hosting providers of the malicious links (most hosts list an abuse contact).</p>' +
     '<p class="note">The guide also points to a “Site Takedown Resources” document. No link to it is available in this tool; use the district’s copy. Record each request in Findings / notes.</p></div>';
 }
 
@@ -1279,14 +1484,14 @@ function noticeText(kind){
     'Please do not open the file. In Google Drive, open "Shared with me", right-click the file, and choose Remove.', '',
     'If you already opened it and entered your password or any other information, contact the technology help desk right away.', '', 'Thank you.'].join('\n');
   return ['Subject: Suspicious email sent from your organization’s address', '',
-    'Hello,', '', 'Our district received an email from ' + (c.sender || '[sender address]') + (c.subject ? ' with the subject "' + c.subject + '"' : '') + ' that appears to be phishing. The account may be compromised.', '',
+    'Hello,', '', (S.districtName || 'Our district') + ' received an email from ' + (c.sender || '[sender address]') + (c.subject ? ' with the subject "' + c.subject + '"' : '') + ' that appears to be phishing. The account may be compromised.', '',
     (c.messageId ? 'Message-ID: <' + c.messageId + '>\n\n' : '') + 'Please let us know whether you are aware of this and when it has been resolved. Until then, mail from this address is being held for review.', '', 'Thank you.'].join('\n');
 }
 
 function escalate(email){
   const ph = S.c, other = S.other.c;
-  if (other) return infoModal('A compromise case is already open', '<p>Compromise case <b>' + esc(other.caseId) + '</b> is open. Finish or close it first (Compromised account → Case setup → Close case in tool), then click Open compromise case again.</p>');
-  const prefill = { email: email, ips: (ph.ips || []).slice(), start: ph.start, ticket: ph.ticket || '', fromPhish: ph.caseId };
+  const prefill = { email: email, ips: (ph.ips || []).slice(), start: ph.start, ticket: ph.ticket || '', fromPhish: ph.caseId, prevCase: other ? other.caseId : '' };
+  if (other) S.other = freshKind('compromise');
   switchKind('compromise');
   S.prefill = prefill; S.step = 'case'; render();
 }
@@ -1294,7 +1499,7 @@ function escalate(email){
 function phishSummaryText(){
   const c = S.c, d = c.decisions || {}, R = S.record;
   const lines = ['Phishing remediation ' + c.caseId, 'Message-ID: ' + (c.messageId || 'not recorded'), 'Sender: ' + (c.sender || 'not recorded'),
-    'Subject: ' + (c.subject || 'not recorded'), 'Window: ' + fmt(c.start) + ' to ' + fmt(c.end), '', 'Users who interacted:'];
+    'Subject: ' + (c.subject || 'not recorded'), 'Phishing page URL: ' + (c.portalUrl || 'not recorded'), 'Window: ' + fmt(c.start) + ' to ' + fmt(c.end), '', 'Users who interacted:'];
   (c.affected || []).forEach(a => lines.push('- ' + a.email + (a.entered === true ? ' (entered information)' : a.entered === false ? ' (did not enter information)' : '')));
   if (!(c.affected || []).length) lines.push('- none recorded');
   lines.push('', 'Decisions:');
@@ -1312,7 +1517,7 @@ function recordView(){
   if (!S.record) return h + `<button class="btn" data-act="loadRecord">Load decisions and action log</button></div>`;
   const R = S.record;
   h += `<div class="row"><button class="btn sm" data-act="loadRecord">Refresh</button><button class="btn sm" data-act="copySummary">Copy text summary</button>
-    <a class="btn sm" target="_blank" rel="noopener" href="${esc(S.c.sheetUrl)}">Open case Sheet</a></div>
+    <a class="btn sm" target="_blank" rel="noopener" href="${esc(safeUrl(S.c.sheetUrl) || '#')}">Open case Sheet</a></div>
     <h4>Decisions</h4><div class="tablewrap"><table><tr><th>Time</th><th>Analyst</th><th>Question</th><th>Answer</th></tr>${R.decisions.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</table></div>
     <h4>Action log</h4><div class="tablewrap"><table><tr><th>Time</th><th>Analyst</th><th>Step</th><th>Action</th><th>Detail</th><th>Result</th></tr>${R.log.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td style="word-break:break-all">${esc(r[5])}</td><td>${esc(r[6])}</td></tr>`).join('')}</table></div>`;
   return h + '</div>';
@@ -1328,11 +1533,93 @@ function summaryText(){
   return lines.join('\n');
 }
 
+function distWarn(ip){ return districtLabel(ip) ? '<div class="note" style="color:var(--danger)">This is a known district IP. Check it before treating it as an attacker address.</div>' : ''; }
+const HC = { blue:'#1a73e8', green:'#188038', purple:'#8430ce', orange:'#e8710a', red:'#d93025', teal:'#129eaf', pink:'#d01884', gray:'#5f6368' };
+function colorOf(c){ c = String(c || '').toLowerCase(); return HC[c] || (/^#[0-9a-f]{6}$/.test(c) ? c : ''); }
+function setHeaderColor(c){ const v = colorOf(c); document.querySelector('header').style.borderTop = v ? '5px solid ' + v : ''; }
+function setDomainWarn(d){
+  const el = document.getElementById('domainWarn');
+  if (!d || !d.mismatch){ el.hidden = true; return; }
+  el.hidden = false;
+  el.textContent = 'You are signed in with an account from ' + d.domain + ', but this console manages ' + d.allowed.join(', ') + '. If you work with several districts, check that you opened the right district’s console and are signed in with that district’s account.';
+}
+function setDistrict(name){
+  S.districtName = name || '';
+  const h = document.querySelector('header h1');
+  if (h) h.innerHTML = 'Workspace Incident Remediation' + (S.districtName ? '<span class="dname">' + esc(S.districtName) + '</span>' : '');
+  document.title = 'Workspace Incident Remediation' + (S.districtName ? ' · ' + S.districtName : '');
+}
+function whereText(){
+  const f = S.caseFolder;
+  if (!f) return 'It is saved in your My Drive.';
+  if (!f.ok) return 'A case folder is set, but you cannot open it, so the Sheet will stay in your My Drive. See Settings.';
+  return 'It is filed in the case folder “' + esc(f.name) + '”' + (f.subfolders ? ', in its own subfolder' : '') + '.';
+}
+function folderNotice(){
+  return S.c && S.c.folderWarning ? '<div class="warn">' + esc(S.c.folderWarning) + '</div>' : '';
+}
+async function loadSettings(){
+  S.settingsLoading = true;
+  try { S.settings = await run('getSettings'); } catch(e){ S.settings = { error: String(e) }; }
+  S.settingsLoading = false; if (S.step === 'settings') render();
+}
+function pickedColor(){ const sc = document.getElementById('setColor'); return sc.value === 'custom' ? document.getElementById('setColorHex').value : sc.value; }
+function prefixExample(p){ p = String(p || '').replace(/[\s-]+/g, '').toUpperCase(); return (p ? p + '-' : '') + 'CASE-20261212-0930 and ' + (p ? p + '-' : '') + 'PHISH-20261212-0930'; }
+function kipRow(k, dis){
+  return '<div class="kip row" style="margin-top:6px;flex-wrap:nowrap"><input type="text" class="kipIp" spellcheck="false" autocomplete="off" placeholder="IP address or range" value="' + esc(k.ip || '') + '"' + (dis || '') + ' style="flex:1">' +
+    '<input type="text" class="kipLabel" maxlength="40" autocomplete="off" placeholder="Label, e.g. Main office" value="' + esc(k.label || '') + '"' + (dis || '') + ' style="flex:1">' +
+    (dis ? '' : '<button class="btn sm" data-rmip="1" title="Remove this IP">Remove</button>') + '</div>';
+}
+function bindKip(root){ root.querySelectorAll('[data-rmip]').forEach(b => b.onclick = () => { const r = b.closest('.kip'), list = document.getElementById('kipList'); if (list.children.length > 1) r.remove(); else r.querySelectorAll('input').forEach(i => i.value = ''); }); }
+function settingsView(){
+  const t = S.settings;
+  let h = '<h2>Settings</h2><p style="margin:0 0 10px">' + helpLink('g-settings', 'About these settings') + '</p><p class="sub">These settings apply to everyone who uses this tool. They are stored in the Apps Script project’s Script Properties.</p>';
+  if (!t) return h + '<p><span class="spin"></span> Loading settings…</p>';
+  if (t.error) return h + '<div class="warn">' + esc(t.error) + '</div>';
+  const dis = t.canEdit ? '' : ' disabled';
+  if (!t.canEdit) h += '<div class="warn">You can view these settings but not change them. ' + (t.status.admins ? 'Ask a settings admin to make changes.' : 'To allow changes, add the Script Property <code>SETTINGS_ADMINS</code> with the emails of the staff who may edit settings (Apps Script editor → Project Settings → Script Properties), then reload this page.') + '</div>';
+  const f = t.caseFolder;
+  h += '<h3>Branding</h3><div class="card"><label class="f">District name (shown in the header and in the notice to a sender’s IT staff)</label>' +
+    '<input type="text" id="setName" maxlength="80" autocomplete="off" placeholder="Example Public Schools" value="' + esc(t.districtName || '') + '"' + dis + '>' +
+    '<div class="grid2" style="margin-top:4px"><div><label class="f">Case ID prefix (optional, 2–8 letters or digits)</label>' +
+    '<input type="text" id="setPrefix" maxlength="8" autocomplete="off" spellcheck="false" placeholder="XYZ" style="text-transform:uppercase" value="' + esc(t.casePrefix || '') + '"' + dis + '>' +
+    '<p class="note" id="prefixEx">New case IDs: ' + esc(prefixExample(t.casePrefix)) + '</p></div>' +
+    '<div><label class="f">Header colour (optional)</label><div class="row" style="flex-wrap:nowrap"><select id="setColor"' + dis + ' style="flex:1"><option value="">None</option>' +
+    t.colors.map(c => '<option value="' + c + '"' + (t.headerColor === c ? ' selected' : '') + '>' + c.charAt(0).toUpperCase() + c.slice(1) + '</option>').join('') +
+    '<option value="custom"' + (/^#/.test(t.headerColor || '') ? ' selected' : '') + '>Custom (district colour)…</option></select>' +
+    '<input type="color" id="setColorHex" value="' + esc(/^#/.test(t.headerColor || '') ? t.headerColor : '#1a5c2e') + '"' + dis + ' title="Pick the district colour" style="width:48px;height:36px;padding:2px;' + (/^#/.test(t.headerColor || '') ? '' : 'display:none') + '"></div>' +
+    '<p class="note">A coloured band across the top of the page. Use a school colour for branding; it also helps staff who work in several districts tell the consoles apart.</p></div></div></div>' +
+    '<h3>District network</h3><div class="card">' +
+    '<label class="f">Known district IP addresses (your public / external IPs)</label>' +
+    '<div id="kipList">' + (t.knownIps.length ? t.knownIps : [{ ip:'', label:'' }]).map(k => kipRow(k, dis)).join('') + '</div>' +
+    (t.canEdit ? '<button class="btn sm" data-act="addKnownIp" style="margin-top:6px">+ Add another IP</button>' : '') +
+    '<p class="note">Enter a single address (192.0.2.10) or a range (192.0.2.0/24; IPv6 such as 2001:db8::/48 also works) and a label such as “Main office” or “Secondary site”. Log rows from these IPs get a purple <span class="ipf ipf-dist">District: label</span> tag, which is also saved in the Evidence tab. They are never sent to the IP lookup service, never counted as flagged, and can be hidden in the logs. Use only the district’s own addresses here, not home or personal IPs.</p></div>';
+  h += '<h3>Case storage</h3><div class="card">' +
+    '<label class="f">Google Drive folder for case records (link or folder ID)</label>' +
+    '<input type="text" id="setFolder" spellcheck="false" autocomplete="off" placeholder="Paste a Google Drive folder link" value="' + esc(f ? f.url || f.id : '') + '"' + dis + '>' +
+    (f ? (f.ok ? '<p class="okmsg">Folder: <b>' + esc(f.name) + '</b> ' + linkBtn(f.url, 'Open folder') + '</p>' : '<div class="warn">' + esc(f.error) + '</div>') : '<p class="note">Not set: each case Sheet is saved in the My Drive of the analyst who opens it.</p>') +
+    '<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="setSub"' + (t.subfolders ? ' checked' : '') + dis + ' style="width:auto"> Put each case in its own subfolder (for example “' + esc((t.casePrefix ? t.casePrefix + '-' : '') + 'PHISH-20261212-0930') + ' Phishing email”), so exported evidence such as .eml files can be saved with it</label>' +
+    '<p class="note">Every analyst needs Editor access to this folder (Contributor or higher on a shared drive). A shared drive is recommended: the files belong to the district instead of to the analyst who opened the case. Folder and file names hold only the case ID and type, never a student or staff name. Case Sheets are confidential, so limit who can open this folder. Cases opened before this setting keep their current location.</p></div>';
+  h += '<h3>IP lookup</h3><div class="card"><label class="f">Home state (IPs outside it are flagged)</label><select id="setHome"' + dis + '><option value="">Default (Michigan)</option>' +
+    t.states.map(s => '<option value="' + s[0] + '"' + (t.homeState === s[0] ? ' selected' : '') + '>' + esc(s[1]) + '</option>').join('') + '</select>' +
+    '<p class="note">IP lookup service key: <b>' + (t.status.ipLookup ? 'set' : 'not set') + '</b>. The key is kept only in the Script Property <code>PROXYCHECK_KEY</code> and is never shown here.</p></div>';
+  h += '<h3>User guide</h3><div class="card"><label class="f">Link to the Google Doc copy of the user guide (optional)</label>' +
+    '<input type="text" id="setGuide" spellcheck="false" autocomplete="off" placeholder="Google Docs, Sites or Drive link" value="' + esc(t.guideUrl) + '"' + dis + '></div>';
+  if (t.canEdit) h += '<div class="row" style="margin-top:12px"><button class="btn primary" data-act="saveSettings">Save settings</button></div>';
+  h += '<h3>Access (change in Script Properties)</h3><div class="card"><div class="kv">' +
+    '<b>Analysts</b><span>' + t.status.analysts + ' on <code>ALLOWED_ANALYSTS</code></span>' +
+    '<b>Settings admins</b><span>' + (t.status.admins ? t.status.admins + ' on <code>SETTINGS_ADMINS</code>' : 'none set') + '</span>' +
+    '<b>Allowed domains</b><span>' + (t.status.domains.length ? esc(t.status.domains.join(', ')) : 'not set (the wrong-district warning needs this)') + '</span></div>' +
+    '<p class="note">Access lists are changed only in the Apps Script editor, so a signed-in session cannot grant itself or others access.</p>' +
+    (t.lastChange ? '<p class="note">Last settings change: ' + esc(t.lastChange) + '</p>' : '') + '</div>';
+  return h;
+}
+
 function helpView(){
   const back = S.prevStep && S.prevStep !== 'help' ? STEPS.find(s => s.id === S.prevStep) : null;
   let h = '<h2>User guide</h2>';
   if (back) h += '<p><button class="btn sm" data-go="' + back.id + '">← Back to ' + esc(back.title) + '</button></p>';
-  if (S.guideUrl) h += '<p><a class="btn" target="_blank" rel="noopener" href="' + esc(S.guideUrl) + '">Open the full guide (Google Doc)</a></p>';
+  if (safeUrl(S.guideUrl)) h += '<p><a class="btn" target="_blank" rel="noopener" href="' + esc(safeUrl(S.guideUrl)) + '">Open the full guide (Google Doc)</a></p>';
   h += '<div class="card toc">' + GUIDE_TOC.map(t => '<a href="#" data-guide="' + t[0] + '">' + esc(t[1]) + '</a>').join('') + '</div>';
   return h + '<div class="guide">' + GUIDE_HTML + '</div>';
 }
@@ -1378,7 +1665,226 @@ function infoModal(title, html){
   document.getElementById('mDone').onclick = () => m.innerHTML = '';
 }
 
+const ACCT_NAME = { student:'Student', staff:'Staff', other:'Other' };
+function acctSelect(id, val){ return '<select id="' + id + '"><option value="">Not recorded</option>' + Object.keys(ACCT_NAME).map(k => '<option value="' + k + '"' + (k === val ? ' selected' : '') + '>' + ACCT_NAME[k] + '</option>').join('') + '</select>'; }
+function isoOrBlank(v){ if (!v) return ''; const d = new Date(v); return isNaN(d) ? '' : d.toISOString(); }
+
+const VZ = { compromise:'#257de0', phish:'#f47230' };
+const RAMP = ['#dbe8fa', '#a9cbf3', '#6fa6e8', '#3b7fd6', '#1c56a3'];
+const US_NAMES = { AL:'Alabama', AK:'Alaska', AZ:'Arizona', AR:'Arkansas', CA:'California', CO:'Colorado', CT:'Connecticut', DE:'Delaware', DC:'District of Columbia', FL:'Florida', GA:'Georgia', HI:'Hawaii', ID:'Idaho', IL:'Illinois', IN:'Indiana', IA:'Iowa', KS:'Kansas', KY:'Kentucky', LA:'Louisiana', ME:'Maine', MD:'Maryland', MA:'Massachusetts', MI:'Michigan', MN:'Minnesota', MS:'Mississippi', MO:'Missouri', MT:'Montana', NE:'Nebraska', NV:'Nevada', NH:'New Hampshire', NJ:'New Jersey', NM:'New Mexico', NY:'New York', NC:'North Carolina', ND:'North Dakota', OH:'Ohio', OK:'Oklahoma', OR:'Oregon', PA:'Pennsylvania', RI:'Rhode Island', SC:'South Carolina', SD:'South Dakota', TN:'Tennessee', TX:'Texas', UT:'Utah', VT:'Vermont', VA:'Virginia', WA:'Washington', WV:'West Virginia', WI:'Wisconsin', WY:'Wyoming' };
+const US_TILES = { AK:[0,0], ME:[0,11], WI:[1,6], VT:[1,10], NH:[1,11], WA:[2,0], ID:[2,1], MT:[2,2], ND:[2,3], MN:[2,4], IL:[2,5], MI:[2,7], NY:[2,9], MA:[2,10],
+  OR:[3,0], NV:[3,1], WY:[3,2], SD:[3,3], IA:[3,4], IN:[3,5], OH:[3,6], PA:[3,7], NJ:[3,8], CT:[3,9], RI:[3,10], CA:[4,0], UT:[4,1], CO:[4,2], NE:[4,3], MO:[4,4], KY:[4,5], WV:[4,6], VA:[4,7], MD:[4,8], DE:[4,9],
+  AZ:[5,1], NM:[5,2], KS:[5,3], AR:[5,4], TN:[5,5], NC:[5,6], SC:[5,7], DC:[5,8], OK:[6,3], LA:[6,4], MS:[6,5], AL:[6,6], GA:[6,7], HI:[7,0], TX:[7,3], FL:[7,8] };
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function median(a){ a = a.filter(x => x != null && !isNaN(x)).sort((x, y) => x - y); if (!a.length) return null; const m = Math.floor(a.length / 2); return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
+function hrs(h){ if (h == null) return '–'; return h < 48 ? (Math.round(h * 10) / 10) + ' h' : (Math.round(h / 2.4) / 10) + ' d'; }
+function loadDash(){
+  S.dashLoading = true;
+  run('getDashboard').then(r => { S.dash = r; }).catch(e => { S.dash = { error:String(e) }; }).then(() => { S.dashLoading = false; if (S.step === 'dash') render(); });
+}
+function dashFilter(){
+  const f = S.dashF || (S.dashF = { year: String(new Date().getFullYear()), type:'all' });
+  const rows = (S.dash && S.dash.rows) || [];
+  return rows.filter(r => (f.type === 'all' || r.kind === f.type) && (f.year === 'all' || String(new Date(r.opened).getFullYear()) === f.year));
+}
+function monthBuckets(year){
+  const out = [];
+  if (year === 'all'){ const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 11);
+    for (let i = 0; i < 12; i++){ out.push({ y:d.getFullYear(), m:d.getMonth(), label:MON[d.getMonth()] + (d.getMonth() === 0 || i === 0 ? ' ' + String(d.getFullYear()).slice(2) : '') }); d.setMonth(d.getMonth() + 1); } }
+  else for (let m = 0; m < 12; m++) out.push({ y:Number(year), m, label:MON[m] });
+  return out;
+}
+function inBucket(r, b){ const d = new Date(r.opened); return d.getFullYear() === b.y && d.getMonth() === b.m; }
+function monthChart(rows, year){
+  const B = monthBuckets(year), all = S.dash.rows || [];
+  const src = year === 'all' ? all.filter(r => (S.dashF.type === 'all' || r.kind === S.dashF.type)) : rows;
+  const data = B.map(b => ({ b, c: src.filter(r => r.kind === 'compromise' && inBucket(r, b)).length, p: src.filter(r => r.kind === 'phish' && inBucket(r, b)).length }));
+  const max = Math.max(1, ...data.map(d => d.c + d.p)), step = max <= 5 ? 1 : max <= 10 ? 2 : Math.ceil(max / 5);
+  const top = Math.ceil(max / step) * step, W = 760, H = 230, L = 34, T = 18, Bm = 26, ph = H - T - Bm, bw = (W - L - 10) / 12;
+  const y = v => T + ph - v / top * ph;
+  let g = '';
+  for (let v = 0; v <= top; v += step) g += '<line x1="' + L + '" x2="' + (W - 6) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#e6e9ef"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '</text>';
+  data.forEach((d, i) => {
+    const x = L + i * bw + bw * 0.2, w = bw * 0.6, hc = d.c / top * ph, hp = d.p / top * ph, label = d.b.label;
+    if (d.c) g += '<rect x="' + x + '" y="' + (y(d.c)) + '" width="' + w + '" height="' + Math.max(1, hc) + '" fill="' + VZ.compromise + '" rx="' + (d.p ? 0 : 3) + '"><title>' + esc(label) + ': ' + d.c + ' compromise</title></rect>';
+    if (d.p) g += '<rect x="' + x + '" y="' + (y(d.c + d.p)) + '" width="' + w + '" height="' + Math.max(1, hp - (d.c ? 2 : 0)) + '" fill="' + VZ.phish + '" rx="3"><title>' + esc(label) + ': ' + d.p + ' phishing</title></rect>';
+    if (d.c + d.p) g += '<text x="' + (x + w / 2) + '" y="' + (y(d.c + d.p) - 5) + '" text-anchor="middle" style="fill:#1d2330">' + (d.c + d.p) + '</text>';
+    g += '<text x="' + (x + w / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(label) + '</text>';
+  });
+  const lg = (S.dashF.type === 'all' || S.dashF.type === 'compromise' ? '<span><i style="background:' + VZ.compromise + '"></i>Compromised account</span>' : '') + (S.dashF.type === 'all' || S.dashF.type === 'phish' ? '<span><i style="background:' + VZ.phish + '"></i>Phishing email</span>' : '');
+  return '<div class="legend">' + lg + '</div><svg class="vz" viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Cases opened per month">' + g + '</svg>';
+}
+function hbars(items, color, total){
+  if (!items.length) return '<p class="note">No data yet.</p>';
+  const max = Math.max(...items.map(x => x[1]));
+  return items.map(x => '<div class="hb" title="' + esc(x[0]) + ': ' + x[1] + '"><span>' + esc(x[0]) + '</span><span><span class="bar" style="display:block;width:' + Math.max(1, x[1] / max * 100) + '%;background:' + (color || VZ.compromise) + '"></span></span><span class="n">' + x[1] + (total ? ' <span class="note">' + Math.round(x[1] / total * 100) + '%</span>' : '') + '</span></div>').join('');
+}
+function countBy(rows, fn){ const m = {}; rows.forEach(r => { const k = fn(r); if (k) m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); }
+function geoOf(r){ return String(r.geo || '').split(';').map(x => x.trim()).filter(Boolean).map(x => { const p = x.split('|'); return { country:p[0] || '', region:p[1] || '' }; }); }
+function stateCode(region){ const t = String(region || '').trim(); if (US_NAMES[t.toUpperCase()]) return t.toUpperCase(); const k = Object.keys(US_NAMES).find(c => US_NAMES[c].toLowerCase() === t.toLowerCase()); return k || ''; }
+function isUS(c){ return /^(united states|united states of america|usa|us)$/i.test(String(c).trim()); }
+function usMap(rows){
+  const n = {}; rows.forEach(r => { const seen = {}; geoOf(r).forEach(g => { if (!isUS(g.country)) return; const sc = stateCode(g.region); if (sc && !seen[sc]){ seen[sc] = 1; n[sc] = (n[sc] || 0) + 1; } }); });
+  const max = Math.max(0, ...Object.values(n));
+  const shade = v => !v ? '' : RAMP[Math.min(RAMP.length - 1, Math.floor((v / max) * (RAMP.length - 1) + 0.0001))];
+  let h = '<div class="usmap" role="img" aria-label="Cases by US state of attacker IP">';
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 12; c++){
+    const sc = Object.keys(US_TILES).find(k => US_TILES[k][0] === r && US_TILES[k][1] === c);
+    if (!sc){ h += '<span></span>'; continue; }
+    const v = n[sc] || 0, bg = shade(v), dark = bg && RAMP.indexOf(bg) >= 3;
+    h += '<div' + (dark ? ' class="tdk"' : '') + ' style="' + (bg ? 'background:' + bg : '') + '" title="' + esc(US_NAMES[sc]) + ': ' + v + ' case(s)">' + sc + '</div>';
+  }
+  h += '</div><div class="ramp">Fewer ' + RAMP.map(c => '<i style="background:' + c + '"></i>').join('') + ' More' + (max ? ' (most: ' + max + ')' : '') + '</div>';
+  return h;
+}
+function funnel(rows){
+  const ph = rows.filter(r => r.kind === 'phish');
+  const sum = k => ph.reduce((t, r) => t + (r[k] || 0), 0);
+  const rec = sum('recipients'), steps = [['Recipients found', rec], ['Users who interacted', sum('interacted')], ['Entered information', sum('entered')], ['Escalated to compromise cases', sum('escalated')]];
+  if (!ph.length) return '<p class="note">No phishing cases in this period.</p>';
+  const max = Math.max(1, ...steps.map(x => x[1]));
+  return steps.map(x => '<div class="hb" title="' + esc(x[0]) + ': ' + x[1] + '"><span>' + esc(x[0]) + '</span><span><span class="bar" style="display:block;width:' + Math.max(1, x[1] / max * 100) + '%;background:' + VZ.phish + '"></span></span><span class="n">' + x[1] + (rec && x !== steps[0] ? ' <span class="note">' + Math.round(x[1] / rec * 1000) / 10 + '%</span>' : '') + '</span></div>').join('') +
+    '<p class="note">Totals across ' + ph.length + ' phishing case(s). Recipients are the accounts found in each case’s Gmail log search (counted once the search runs); percentages are of recipients.</p>';
+}
+function dashView(){
+  let h = '<h2>Dashboard</h2><p style="margin:0 0 10px">' + helpLink('g-dash', 'What the numbers mean') + '</p>';
+  const D = S.dash;
+  if (!D) return h + '<div class="card"><span class="spin"></span> Loading the case index…</div>';
+  if (D.error) return h + '<div class="err">' + esc(D.error) + '</div>';
+  const f = S.dashF || (S.dashF = { year: String(new Date().getFullYear()), type:'all' });
+  const years = Array.from(new Set(D.rows.map(r => String(new Date(r.opened).getFullYear())).filter(y => y !== 'NaN'))).sort().reverse();
+  if (!years.includes(String(new Date().getFullYear()))) years.unshift(String(new Date().getFullYear()));
+  const rows = dashFilter(), comp = rows.filter(r => r.kind === 'compromise'), ph = rows.filter(r => r.kind === 'phish');
+  const openAll = D.rows.filter(r => r.status === 'open' && (f.type === 'all' || r.kind === f.type));
+  const old = openAll.filter(r => Date.now() - new Date(r.opened).getTime() > 7 * 864e5).sort((a, b) => String(a.opened).localeCompare(String(b.opened)));
+  const tile = (label, v, sub) => '<div class="tile"><b>' + esc(label) + '</b><div class="v">' + v + '</div>' + (sub ? '<div class="s">' + sub + '</div>' : '') + '</div>';
+  const nOf = (arr, k) => arr.filter(r => r[k] != null).length;
+  h += '<div class="row noprint" style="margin:0 0 12px;gap:10px;align-items:flex-end">' +
+    '<div><label class="f" style="margin-top:0">Year</label><select data-dashf="year"><option value="all"' + (f.year === 'all' ? ' selected' : '') + '>Last 12 months / all years</option>' + years.map(y => '<option' + (y === f.year ? ' selected' : '') + '>' + y + '</option>').join('') + '</select></div>' +
+    '<div><label class="f" style="margin-top:0">Workflow</label><select data-dashf="type">' + [['all','Both workflows'],['compromise','Compromised account'],['phish','Phishing email']].map(o => '<option value="' + o[0] + '"' + (o[0] === f.type ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>' +
+    '<button class="btn" data-act="refreshDash">Refresh</button><button class="btn" data-act="exportCsv">Export CSV</button><button class="btn" data-act="printDash">Print</button>' +
+    (D.canRebuild ? '<button class="btn" data-act="rebuildIndex">Rebuild index</button>' : '') +
+    (safeUrl(D.indexUrl) ? '<a class="btn" href="' + esc(safeUrl(D.indexUrl)) + '" target="_blank" rel="noopener">Case index Sheet</a>' : '') + '</div>';
+  h += '<p class="note" style="margin:0 0 10px">' + (f.year === 'all' ? 'All cases' : 'Cases opened in ' + esc(f.year)) + (f.type === 'all' ? '' : ', ' + (f.type === 'phish' ? 'phishing only' : 'compromise only')) + '. Generated ' + esc(fmt(D.generated)) + '.' + (D.team ? '' : ' Only your own cases (no case folder set).') + '</p>';
+  h += '<div class="dash-tiles">' +
+    tile('Cases', rows.length, comp.length + ' compromise · ' + ph.length + ' phishing') +
+    tile('Open now', openAll.length, old.length ? '<span style="color:var(--danger)">' + old.length + ' open over 7 days</span>' : 'none over 7 days') +
+    tile('Median time to contain', hrs(median(rows.map(r => r.hContain))), nOf(rows, 'hContain') + ' case(s) with a containment action') +
+    tile('Median time to secure', hrs(median(comp.map(r => r.hSecure))), nOf(comp, 'hSecure') + ' compromise case(s) marked secured') +
+    tile('Median time to remove message', hrs(median(ph.map(r => r.hRemove))), nOf(ph, 'hRemove') + ' phishing case(s) with the message removed') + '</div>';
+  h += '<h3>Cases opened per month</h3><div class="card">' + monthChart(rows, f.year) + '</div>';
+  h += '<div class="dgrid"><div><h3>Outcomes</h3><div class="card">' + hbars(countBy(rows, r => r.outcome || 'Not decided yet'), '#6b7385', rows.length) + '</div></div>' +
+    '<div><h3>Compromised accounts by type</h3><div class="card">' + hbars(countBy(comp, r => r.acctType || 'Not recorded'), VZ.compromise, comp.length) + '</div></div></div>';
+  h += '<h3>Response times by month</h3><div class="card"><div class="tablewrap" style="margin-top:0"><table><tr><th>Month</th><th>Cases</th><th>Median to contain</th><th>Median to secure</th><th>Median to remove message</th></tr>' +
+    monthBuckets(f.year).map(b => { const m = (f.year === 'all' ? D.rows.filter(r => f.type === 'all' || r.kind === f.type) : rows).filter(r => inBucket(r, b)); if (!m.length) return '';
+      return '<tr><td>' + esc(MON[b.m] + ' ' + b.y) + '</td><td>' + m.length + '</td><td>' + hrs(median(m.map(r => r.hContain))) + '</td><td>' + hrs(median(m.filter(r => r.kind === 'compromise').map(r => r.hSecure))) + '</td><td>' + hrs(median(m.filter(r => r.kind === 'phish').map(r => r.hRemove))) + '</td></tr>'; }).join('') +
+    '</table></div><p class="note">Measured from <b>First reported</b> when it was entered, otherwise from when the case was opened. Contain = first revoke sessions, password reset or suspend. Secure = “Account secured?” answered Yes. Remove = the “Remove the message from all inboxes” checklist item ticked.</p></div>';
+  const countries = countBy([].concat(...rows.map(r => Array.from(new Set(geoOf(r).map(g => g.country))))).map(c => ({ c })), x => x.c);
+  h += '<div class="dgrid"><div><h3>Attack locations: countries</h3><div class="card">' + hbars(countries.slice(0, 12), VZ.compromise) + '<p class="note">Cases whose looked-up case IPs were in each country. Needs IP lookup; district IPs are never looked up.</p></div></div>' +
+    '<div><h3>Attack locations: US states</h3><div class="card">' + usMap(rows) + '</div></div></div>';
+  h += '<div class="dgrid"><div><h3>Phishing funnel</h3><div class="card">' + funnel(rows) + '</div></div>' +
+    '<div><h3>Cases led per analyst</h3><div class="card">' + hbars(countBy(rows, r => r.lead || ''), '#6a4ce2') + '<p class="note">Supporting roles: ' + esc(countBy([].concat(...rows.map(r => String(r.support || '').split(',').map(x => x.trim()).filter(Boolean))).map(e => ({ e })), x => x.e).map(x => x[0] + ' (' + x[1] + ')').join(', ') || 'none') + '</p></div></div></div>';
+  h += '<h3>Open more than 7 days (' + old.length + ')</h3>' + (old.length ? '<div class="tablewrap"><table><tr><th>Case</th><th>Type</th><th>Opened</th><th>Open for</th><th>Lead analyst</th></tr>' +
+    old.map(r => '<tr><td>' + esc(r.caseId) + '</td><td>' + esc(KIND_NAME[r.kind]) + '</td><td>' + esc(fmt(r.opened)) + '</td><td>' + esc(ageText(r.opened)) + '</td><td>' + esc(r.lead || '') + '</td></tr>').join('') + '</table></div>' : '<div class="card note">None.</div>');
+  h += '<p class="note" style="margin-top:14px">The dashboard reads the Case index Sheet: case IDs, dates, analysts, counts and countries or states only. It never shows account names or IP addresses. Treat printouts and exports as confidential.</p>';
+  return h;
+}
+function bindDash(main){ main.querySelectorAll('[data-dashf]').forEach(sel => sel.onchange = () => { S.dashF[sel.dataset.dashf] = sel.value; render(); }); }
+function csvCell(v){ let t = v == null ? '' : String(v); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }
+function dashCsv(){
+  const head = ['Case ID','Type','Status','Opened','Closed','Lead analyst','Supporting analysts','Account type','First reported','Hours to contain','Hours to secure','Hours to remove','Outcome','Recipients','Users who interacted','Entered information','Escalated to compromise','Attack locations'];
+  const rows = dashFilter().map(r => [r.caseId, KIND_NAME[r.kind], r.status, r.opened, r.closed, r.lead, r.support, r.acctType, r.firstReported, r.hContain, r.hSecure, r.hRemove, r.outcome, r.recipients, r.interacted, r.entered, r.escalated, geoOf(r).map(g => g.country + (g.region ? ' / ' + g.region : '')).join('; ')]);
+  return [head].concat(rows).map(r => r.map(csvCell).join(',')).join('\r\n');
+}
+const CLOSE_NOTE = 'Closing marks the case closed for the whole team and takes it off the open list. The case Sheet stays as the record.';
+const CLOSE_BODY = 'This marks the case closed for everyone and takes it off the open list. The case Sheet stays as the record. Close a case only when its work is finished.';
+const KIND_NAME = { compromise:'Compromised account', phish:'Phishing email' };
+
+function ageText(iso){
+  const d = (Date.now() - new Date(iso).getTime()) / 864e5;
+  if (!(d >= 0)) return '';
+  return d < 1 ? Math.max(1, Math.round(d * 24)) + ' h' : Math.floor(d) + ' d';
+}
+function loadCases(){
+  S.casesLoading = true;
+  run('listCases').then(r => { S.cases = r; S.team = !!r.team; S.analysts = r.analysts || S.analysts || []; })
+    .catch(e => { S.cases = { error: String(e) }; })
+    .then(() => { S.casesLoading = false; if (S.step === 'cases') render(); });
+}
+function casesView(){
+  const L = S.cases;
+  let h = '<h2>Cases</h2><p style="margin:0 0 10px">' + helpLink('g-cases', 'How cases and case teams work') + '</p>' +
+    '<p class="sub">' + (S.team ? 'Every analyst sees these cases. Pick one to work on it; teammates can work the same case at the same time.' : 'These are the cases you opened. To share cases with your team, set a case folder in Settings.') + '</p>' +
+    '<div class="row" style="margin:0 0 6px"><button class="btn primary" data-act="newCase" data-k="compromise">New compromise case</button>' +
+    '<button class="btn primary" data-act="newCase" data-k="phish">New phishing case</button><button class="btn" data-act="refreshCases">Refresh</button></div>';
+  if (!L) return h + '<div class="card"><span class="spin"></span> Loading cases…</div>';
+  if (L.error) return h + '<div class="err">' + esc(L.error) + '</div>';
+  const cur = L.current || {};
+  h += '<h3>Open cases (' + L.open.length + ')</h3>';
+  if (!L.open.length) h += '<div class="card note">No open cases.</div>';
+  else h += '<div class="tablewrap"><table><tr><th>Case</th><th>Type</th><th>Opened</th><th>Lead analyst</th><th>Supporting</th><th>Last update</th><th></th></tr>' +
+    L.open.map(r => {
+      const mine = cur[r.kind] === r.caseId;
+      return '<tr' + (mine ? ' class="mine"' : '') + '><td><b>' + esc(r.caseId) + '</b>' + (r.linked ? '<div class="note">Linked: ' + esc(r.linked) + '</div>' : '') + '</td>' +
+        '<td>' + esc(KIND_NAME[r.kind] || r.kind) + '</td>' +
+        '<td>' + esc(fmt(r.opened)) + '<div class="note">open ' + esc(ageText(r.opened)) + '</div></td>' +
+        '<td>' + esc(r.lead || r.openedBy || '') + '</td><td>' + (r.support ? esc(r.support) : '<span class="note">none</span>') + '</td>' +
+        '<td>' + esc(fmt(r.updated)) + '<div class="note">' + esc(r.updatedBy || '') + '</div></td>' +
+        '<td style="white-space:nowrap">' + (mine ? '<span class="pill">you are on this</span><br>' : '') +
+        '<button class="btn sm' + (mine ? '' : ' primary') + '" style="margin-top:4px" data-act="pickCase" data-id="' + esc(r.caseId) + '" data-k="' + esc(r.kind) + '">' + (mine ? 'Go to case' : 'Work on this case') + '</button></td></tr>';
+    }).join('') + '</table></div>';
+  h += '<h3>Closed in the last 30 days (' + L.closed.length + ')</h3>';
+  if (!L.closed.length) h += '<div class="card note">None.</div>';
+  else h += '<div class="tablewrap"><table><tr><th>Case</th><th>Type</th><th>Opened</th><th>Closed</th><th>Lead analyst</th><th></th></tr>' +
+    L.closed.map(r => '<tr><td>' + esc(r.caseId) + '</td><td>' + esc(KIND_NAME[r.kind] || r.kind) + '</td><td>' + esc(fmt(r.opened)) + '</td><td>' + esc(fmt(r.closed)) + '</td><td>' + esc(r.lead || '') + '</td>' +
+      '<td>' + (safeUrl(r.sheetUrl) ? '<a class="btn sm" href="' + esc(safeUrl(r.sheetUrl)) + '" target="_blank" rel="noopener">Case Sheet</a>' : '') + '</td></tr>').join('') + '</table></div>';
+  return h + '<p class="note">Cases come from the Case index Sheet. Cases opened by an earlier build appear once the analyst who opened them opens the tool.</p>';
+}
+function adoptCase(kind, c){
+  const f = freshKind(kind); f.c = c;
+  if (kind === S.kind){ PER_KIND.forEach(k => S[k] = f[k]); loadIntel(); render(); window.scrollTo(0,0); }
+  else { S.other = f; switchKind(kind); }
+}
+function teamCard(c){
+  const me = S.me, lead = c.lead || c.openedBy || '', sup = c.support || [];
+  const onTeam = lead === me || sup.includes(me);
+  const list = (S.analysts || []).slice();
+  [lead].concat(sup).forEach(e => { if (e && !list.includes(e)) list.push(e); });
+  let h = '<h3>Case team</h3><div class="card"><div class="kv"><b>Lead analyst</b><span>' + esc(lead || 'not set') + (lead === me ? ' (you)' : '') + '</span>' +
+    '<b>Supporting</b><span>' + (sup.length ? esc(sup.join(', ')) : '<span class="note">none</span>') + '</span>' +
+    ((c.worked || []).length ? '<b>Worked on by</b><span>' + esc(c.worked.join(', ')) + '</span>' : '') +
+    (c.updatedBy ? '<b>Last update</b><span>' + esc(fmt(c.updated)) + ' by ' + esc(c.updatedBy) + '</span>' : '') +
+    ((c.linked || []).length ? '<b>Linked cases</b><span>' + esc(c.linked.join(', ')) + '</span>' : '') + '</div>';
+  if (!onTeam) h += '<div class="row" style="margin-top:10px"><button class="btn" data-act="joinCase">Join as supporting analyst</button></div>';
+  if (list.length) h += '<details style="margin-top:10px"><summary>Change the case team</summary>' +
+    '<label class="f">Lead analyst</label><select id="tLead">' + list.map(e => '<option value="' + esc(e) + '"' + (e === lead ? ' selected' : '') + '>' + esc(e) + '</option>').join('') + '</select>' +
+    '<label class="f">Supporting analysts</label><div class="tsup">' + list.map(e => '<label><input type="checkbox" data-sup value="' + esc(e) + '"' + (sup.includes(e) ? ' checked' : '') + '> ' + esc(e) + '</label>').join('') + '</div>' +
+    '<div class="row" style="margin-top:10px"><button class="btn" data-act="saveTeam">Save case team</button><span class="note">Saved to the case Sheet and the Case index for reporting.</span></div></details>';
+  return h + '</div>';
+}
+
 const ACTIONS = {
+  refreshDash(){ S.dash = null; render(); },
+  printDash(){ window.print(); },
+  exportCsv(){ const blob = new Blob(['\ufeff' + dashCsv()], { type:'text/csv;charset=utf-8' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'case-report-' + (S.dashF.year === 'all' ? 'all' : S.dashF.year) + (S.dashF.type === 'all' ? '' : '-' + S.dashF.type) + '.csv';
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast('CSV downloaded. It is confidential: store it with the case records.'); },
+  rebuildIndex(){ confirmModal({ title:'Rebuild the case index?', btn:'Rebuild',
+    body:'This reads every case Sheet ' + (S.team ? 'in the case folder' : 'you own') + ' and re-creates or updates its row in the Case index. Rows you added by hand for Sheets the tool cannot read are left alone. It can take a few minutes.',
+    onOk: async () => { const r = await run('rebuildIndex'); S.dash = null; render(); setTimeout(() => infoModal('Case index rebuilt', '<p>Updated ' + r.updated + ' case(s). Skipped ' + r.skipped + ' other Sheet(s).' + (r.stopped ? ' Stopped early to stay within the time limit: run it again to finish.' : '') + '</p>'), 50); } }); },
+  refreshCases(){ S.cases = null; render(); },
+  newCase(b){ const k = b.dataset.k, f = freshKind(k);
+    if (k === S.kind){ PER_KIND.forEach(x => S[x] = f[x]); render(); window.scrollTo(0,0); } else { S.other = f; switchKind(k); } },
+  async pickCase(b){ const id = b.dataset.id, k = b.dataset.k, have = caseFor(k);
+    const r = await run('selectCase', id); S.cases = null;
+    if (have && have.caseId === id){ const st = k === 'phish' ? 'pcase' : 'case';
+      if (k === S.kind){ S.c = r.c; go(st); } else { S.other.c = r.c; S.other.step = st; switchKind(k); } return; }
+    adoptCase(r.kind, r.c); toast('Now working on ' + id); },
+  async saveTeam(){ const lead = document.getElementById('tLead').value;
+    const support = Array.from(document.querySelectorAll('[data-sup]:checked')).map(x => x.value).filter(e => e !== lead);
+    S.c = await run('setCaseTeam', { lead: lead, support: support }); S.cases = null; toast('Case team saved'); render(); },
+  async joinCase(){ S.c = await run('joinCase'); S.cases = null; toast('You joined this case'); render(); },
   async loadUser(){ S.user = await run('getUserStatus', S.c.email); render(); },
   async loadAsps(){ S.asps = await run('listAsps', S.c.email); render(); },
   async loadTokens(){ S.tokens = await run('listTokens', S.c.email); render(); },
@@ -1388,6 +1894,24 @@ const ACTIONS = {
     const n = await run('saveEvidence', 'token (snapshot)', rows); toast(`Saved ${n} token(s) to evidence`);
   },
   copyNotice(){ copyText(noticeText('sender'), 'Notice for the sender’s IT staff'); },
+  async saveSettings(){
+    const knownIps = [...document.querySelectorAll('#kipList .kip')].map(r => ({ ip: r.querySelector('.kipIp').value, label: r.querySelector('.kipLabel').value }));
+    S.settings = await run('saveSettings', { caseFolder: document.getElementById('setFolder').value, subfolders: document.getElementById('setSub').checked,
+      districtName: document.getElementById('setName').value, knownIps, casePrefix: document.getElementById('setPrefix').value, headerColor: pickedColor(),
+      homeState: document.getElementById('setHome').value, guideUrl: document.getElementById('setGuide').value });
+    const f = S.settings.caseFolder;
+    S.caseFolder = f ? Object.assign({ subfolders: S.settings.subfolders }, f) : null;
+    S.guideUrl = S.settings.guideUrl || ''; S.knownIps = S.settings.knownIps || []; setDistrict(S.settings.districtName || ''); setHeaderColor(S.settings.headerColor || ''); setDomainWarn(S.settings.domainCheck);
+    toast('Settings saved'); render();
+  },
+  addKnownIp(){ const list = document.getElementById('kipList'); list.insertAdjacentHTML('beforeend', kipRow({ ip:'', label:'' }, '')); bindKip(list); list.lastElementChild.querySelector('input').focus(); },
+  async savePhishUrl(){ S.c = await run('setPhishUrl', document.getElementById('pUrl').value); toast(S.c.portalUrl ? 'URL saved to the case' : 'URL cleared'); render(); },
+  copySbUrl(){ copyVal(S.c.portalUrl || '', 'URL'); },
+  copySbDetails(){ copyVal(sbDetails(), 'Details'); },
+  copyRuleTemp(){ copyVal(S.c.sender ? ruleInfo().temp : '', 'Rule name'); },
+  copyRulePerm(){ copyVal(S.c.sender ? ruleInfo().perm : '', 'Rule name'); },
+  copyRuleAddr(){ copyVal(ruleInfo().sender, 'Sender address'); },
+  copyRuleDomain(){ copyVal(ruleInfo().at, 'Sender domain'); },
   copyDriveNotice(){ copyText(noticeText('drive'), 'Notice for affected users'); },
   copySummary(){ navigator.clipboard.writeText(summaryText()).then(() => toast('Summary copied'), () => infoModal('Case summary', `<pre style="white-space:pre-wrap">${esc(summaryText())}</pre>`)); },
   signOut(){ confirmModal({ title:'Revoke all active sessions?', danger:1, typeEmail:1, btn:'Revoke sessions',
@@ -1408,9 +1932,17 @@ const ACTIONS = {
     onOk: async cf => { toast(await run('turnOff2sv', S.c.email, cf)); } }); }
 };
 
+function bindActs(main){
+  main.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
+    const old = b.innerHTML; b.disabled = true; b.innerHTML = '<span class="spin"></span> ' + old;
+    try { await ACTIONS[b.dataset.act](b); } catch(e){ fail(e); }
+    finally { if (document.body.contains(b)){ b.disabled = false; b.innerHTML = old; } }
+  });
+}
 function bindStep(st){
   bindGo();
   const main = document.getElementById('main');
+  main.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { const t = document.getElementById(b.dataset.jump); if (t) t.scrollIntoView({ behavior:'smooth', block:'start' }); });
   main.querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => {
     const key = b.dataset.dec, ans = S.c.decisions[key] === b.dataset.ans ? '' : b.dataset.ans;
     const text = (allQs(st).find(q => q.key === key) || { text:key }).text;
@@ -1418,14 +1950,11 @@ function bindStep(st){
   });
   main.querySelectorAll('[data-chk]').forEach(cb => cb.onchange = async () => {
     const label = cb.nextElementSibling.textContent;
-    try { S.c = await run('recordCheck', cb.dataset.chk, label, cb.checked); renderNav(); cb.nextElementSibling.className = cb.checked ? 'done' : ''; }
+    try { S.c = await run('recordCheck', cb.dataset.chk, label, cb.checked); renderNav(); cb.nextElementSibling.className = cb.checked ? 'done' : '';
+      const dc = document.getElementById('dChk'); if (dc && st.checks) dc.textContent = st.checks.filter(c => S.c.checks[c[0]]).length + ' of ' + st.checks.length + ' done'; }
     catch(e){ cb.checked = !cb.checked; fail(e); }
   });
-  main.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
-    const old = b.innerHTML; b.disabled = true; b.innerHTML = '<span class="spin"></span> ' + old;
-    try { await ACTIONS[b.dataset.act](); } catch(e){ fail(e); }
-    finally { if (document.body.contains(b)){ b.disabled = false; b.innerHTML = old; } }
-  });
+  bindActs(main);
   main.querySelectorAll('[data-load]').forEach(b => b.onclick = async () => {
     const key = b.dataset.load, K = logKey(key), logs = S.logs; logs[key] = { loading:true }; S.sel[key] = {}; render();
     try { logs[key] = K.domain ? await run('searchPhish', K.app) : await run('getActivities', K.app, K.user); } catch(e){ logs[key] = { error: String(e) }; }
@@ -1433,6 +1962,7 @@ function bindStep(st){
   });
   main.querySelectorAll('[data-only]').forEach(cb => cb.onchange = () => { S.onlyBad[cb.dataset.only] = cb.checked; render(); });
   main.querySelectorAll('[data-onlyflag]').forEach(cb => cb.onchange = () => { S.onlyFlag[cb.dataset.onlyflag] = cb.checked; render(); });
+  main.querySelectorAll('[data-hidedist]').forEach(cb => cb.onchange = () => { S.hideDist[cb.dataset.hidedist] = cb.checked; render(); });
   main.querySelectorAll('[data-filter]').forEach(inp => inp.onchange = () => { S.filter[inp.dataset.filter] = inp.value; render(); });
   main.querySelectorAll('[data-sel]').forEach(cb => cb.onchange = () => { (S.sel[cb.dataset.sel] = S.sel[cb.dataset.sel] || {})[cb.dataset.i] = cb.checked; });
   main.querySelectorAll('[data-selall]').forEach(cb => cb.onchange = () => {
@@ -1493,7 +2023,18 @@ function bindStep(st){
 }
 
 const Mock = (() => {
-  const cs = { compromise:null, phish:null }; const logs = { compromise:[], phish:[] }, decs = { compromise:[], phish:[] };
+  const ME = 'demo.analyst@example.org', TEAM = [ME, 'teammate.b@example.org', 'teammate.c@example.org'];
+  const all = {}, cur = { compromise:'', phish:'' }, logs = {}, decs = {};
+  const cs = {
+    get compromise(){ return all[cur.compromise] || null; }, set compromise(v){ if (v) all[v.caseId] = v; cur.compromise = v ? v.caseId : ''; },
+    get phish(){ return all[cur.phish] || null; }, set phish(v){ if (v) all[v.caseId] = v; cur.phish = v ? v.caseId : ''; }
+  };
+  const logOf = id => logs[id] || (logs[id] = []), decOf = id => decs[id] || (decs[id] = []);
+  let seq = 0;
+  const demoId = type => (demoSettings.casePrefix ? demoSettings.casePrefix + '-' : '') + type + '-DEMO-' + String(++seq).padStart(2, '0');
+  const touch = c => { if (!c) return; c.updated = new Date().toISOString(); c.updatedBy = ME; c.worked = c.worked || []; if (!c.worked.includes(ME)) c.worked.push(ME); };
+  const demoSettings = { caseFolder:null, subfolders:true, homeState:'', guideUrl:'', casePrefix:'', headerColor:'', districtName:'Example Public Schools', knownIps:[{ ip:'198.51.100.20', label:'Main office (demo)' }] };
+  const demoFile = (c, label) => { const f = demoSettings.caseFolder; if (f) c.folderUrl = '#'; return c; };
   const K = k => k || 'compromise';
   const now = Date.now(), t = h => new Date(now - h*3600e3).toISOString();
   const bad = '203.0.113.45', good = '198.51.100.20';
@@ -1518,25 +2059,64 @@ const Mock = (() => {
             ev(t(9), '198.51.100.21', 'open', pm, 'staff.c@example.org')],
     calendar: [ev(t(10), '', 'create_event', { event_id:'phishevent789', event_title:'Action required: payroll update', organizer_calendar_id:'payroll-notice@example.net' }, 'staff.a@example.org')]
   };
-  const L = (k, step, action, detail, acct) => { const c = cs[K(k)]; logs[K(k)].push([new Date().toLocaleString(), 'demo.analyst@example.org', step, action, acct || (c && c.email) || '', detail || '', 'OK (demo)']); };
+  const L = (k, step, action, detail, acct) => { const c = cs[K(k)]; if (!c) return; touch(c); logOf(c.caseId).push([new Date().toLocaleString(), ME, step, action, acct || c.email || '', detail || '', 'OK (demo)']); };
+  all['PHISH-DEMO-00'] = { kind:'phish', caseId:'PHISH-DEMO-00', messageId:'CAphish456def@mail.example.net', sender:'payroll-notice@example.net', subject:'Action required: payroll update', ips:[], affected:[],
+    start:t(12), end:t(1), sheetUrl:'#', decisions:{ pMalicious:'yes' }, checks:{ pd1:true }, opened:t(11), openedBy:TEAM[1], lead:TEAM[1], support:[], worked:[TEAM[1]], updated:t(2), updatedBy:TEAM[1], status:'open', linked:[] };
+  all['CASE-DEMO-00'] = { kind:'compromise', caseId:'CASE-DEMO-00', email:'demo.user2@example.org', ips:['192.0.2.77'], start:t(400), end:t(300), sheetUrl:'#', decisions:{ unauthorized:'no' }, checks:{}, opened:t(300), openedBy:TEAM[2], lead:TEAM[2], support:[TEAM[1]], worked:[TEAM[2], TEAM[1]], updated:t(250), updatedBy:TEAM[2], status:'closed', closed:t(250), closedBy:TEAM[2], linked:[] };
+  const teamOf = (c, lead, support) => { lead = String(lead || '').toLowerCase(); if (!TEAM.includes(lead)) throw new Error('The lead analyst must be on the analyst list.');
+    const sup = []; (support || []).forEach(e => { e = String(e || '').toLowerCase(); if (!e || e === lead || sup.includes(e)) return; if (!TEAM.includes(e)) throw new Error(e + ' is not on the analyst list.'); sup.push(e); });
+    c.lead = lead; c.support = sup; touch(c); logOf(c.caseId).push([new Date().toLocaleString(), ME, 'Case', 'Updated case team', '', 'lead ' + lead + '; supporting ' + sup.join(', '), 'OK (demo)']); return c; };
+  const hrsFrom = (c, iso) => { if (!iso) return null; const t0 = new Date(c.firstReported || c.opened).getTime(), t1 = new Date(iso).getTime(); return Math.max(0, Math.round((t1 - t0) / 360000) / 10); };
+  const outcomeOf = c => { const d = c.decisions || {}; if (c.kind === 'phish') return d.pMalicious === 'no' ? 'False positive' : d.pUnauthorized === 'yes' ? 'Accounts compromised' : d.pEntered === 'yes' ? 'Information entered' : d.pAccessed === 'yes' ? 'Users interacted' : d.pMalicious === 'yes' ? 'Malicious' : '';
+    return d.unauthorized === 'no' ? 'Not a compromise' : d.unauthorized === 'yes' ? 'Compromise confirmed' : ''; };
+  const dashRow = c => ({ caseId:c.caseId, kind:c.kind, status:c.status, opened:c.opened, closed:c.closed || '', lead:c.lead, support:(c.support || []).join(', '), acctType:({ student:'Student', staff:'Staff', other:'Other' })[c.acctType] || '',
+    firstReported:c.firstReported || '', hContain:hrsFrom(c, c.containedAt), hSecure:hrsFrom(c, c.securedAt), hRemove:hrsFrom(c, c.removedAt), outcome:outcomeOf(c),
+    recipients:c.kind === 'phish' && c.recipients != null ? c.recipients : null, interacted:c.kind === 'phish' ? (c.affected || []).length : null, entered:c.kind === 'phish' ? (c.affected || []).filter(a => a.entered === true).length : null,
+    escalated:c.kind === 'phish' ? (c.linked || []).length : null, geo:Object.values(c.geo || {}).map(g => g.country + '|' + (g.region || '')).filter((v, i, a) => a.indexOf(v) === i).join('; '), flaggedIps:null, sheetUrl:c.sheetUrl });
+  let rnd = 7; const R = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
+  const GEOS = [['United States','Michigan'],['United States','Ohio'],['United States','Texas'],['United States','California'],['United States','Florida'],['Nigeria',''],['Netherlands','North Holland'],['Germany','Hesse'],['United States','New York']];
+  const sample = [];
+  for (let i = 0; i < 46; i++){
+    const kind = R() < 0.6 ? 'phish' : 'compromise', opened = new Date(now - Math.floor(R() * 400) * 864e5 - Math.floor(R() * 20) * 3600e3);
+    const closed = R() < 0.93 || now - opened.getTime() > 40 * 864e5, h = 0.3 + R() * (R() < 0.15 ? 60 : 9), lead = TEAM[Math.floor(R() * 3)];
+    const g = GEOS[Math.floor(R() * GEOS.length)], rec = Math.floor(5 + R() * 120), inter = Math.floor(R() * Math.min(8, rec)), ent = Math.floor(R() * (inter + 1) * 0.5), esc2 = Math.min(ent, Math.floor(R() * 2));
+    sample.push({ caseId:'SAMPLE-' + String(i + 1).padStart(2, '0'), kind, status: closed ? 'closed' : 'open', opened: opened.toISOString(), closed: closed ? new Date(opened.getTime() + (h + 20) * 3600e3).toISOString() : '',
+      lead, support: R() < 0.4 ? TEAM[(TEAM.indexOf(lead) + 1) % 3] : '', acctType: kind === 'compromise' ? (R() < 0.55 ? 'Student' : R() < 0.85 ? 'Staff' : '') : '',
+      firstReported:'', hContain: Math.round(h * 10) / 10, hSecure: kind === 'compromise' ? Math.round((h + R() * 3) * 10) / 10 : null, hRemove: kind === 'phish' ? Math.round((h * 0.8) * 10) / 10 : null,
+      outcome: kind === 'phish' ? (R() < 0.12 ? 'False positive' : esc2 ? 'Accounts compromised' : ent ? 'Information entered' : inter ? 'Users interacted' : 'Malicious') : (R() < 0.2 ? 'Not a compromise' : 'Compromise confirmed'),
+      recipients: kind === 'phish' ? rec : null, interacted: kind === 'phish' ? inter : null, entered: kind === 'phish' ? ent : null, escalated: kind === 'phish' ? esc2 : null,
+      geo: kind === 'compromise' || R() < 0.3 ? g[0] + '|' + g[1] : '', flaggedIps:null, sheetUrl:'#' });
+  }
+  const row = c => ({ caseId:c.caseId, kind:c.kind, status:c.status, opened:c.opened, openedBy:c.openedBy, lead:c.lead, support:(c.support || []).join(', '), updated:c.updated, updatedBy:c.updatedBy, closed:c.closed || '', linked:(c.linked || []).join(', '), sheetUrl:c.sheetUrl });
   return {
-    getBootstrap: () => ({ me:'demo.analyst@example.org', caseData:cs.compromise, phishCase:cs.phish, homeState:{ code:'XX', name:'Home State' } }),
+    getBootstrap: () => ({ me:ME, team:true, analysts:TEAM, caseData:cs.compromise, phishCase:cs.phish, homeState:{ code:'XX', name:'Home State' }, caseFolder: demoSettings.caseFolder ? Object.assign({ subfolders: demoSettings.subfolders }, demoSettings.caseFolder) : null, districtName: demoSettings.districtName, knownIps: demoSettings.knownIps, headerColor: demoSettings.headerColor, domainCheck: { domain:'example.org', allowed:['example.org'], mismatch:false } }),
+    getSettings: () => Object.assign({ canEdit:true, colors:['blue','green','purple','orange','red','teal','pink','gray'], domainCheck:{ domain:'example.org', allowed:['example.org'], mismatch:false }, states:[['MI','Michigan'],['OH','Ohio'],['IN','Indiana']], lastChange:'', status:{ analysts:3, admins:1, domains:['example.org'], ipLookup:false } }, demoSettings),
+    saveSettings: i => { const raw = String(i.caseFolder||'').trim(); let f = null;
+      if (raw){ const m = raw.match(/folders\/([A-Za-z0-9_-]{10,})/) || raw.match(/^([A-Za-z0-9_-]{10,})$/); if (!m) throw new Error('Paste the link to a Google Drive folder (it contains /folders/) or the folder ID.');
+        f = { id:m[1], name:'Incident cases (demo)', url:'https:' + '/' + '/drive.google.com/drive/folders/' + m[1], ok:true }; }
+      const kips = (i.knownIps || []).filter(k => k.ip || k.label).map(k => { if (!k.ip) throw new Error('Enter the IP address for "' + k.label + '", or clear its label.'); const a = String(k.ip).trim().split('/')[0]; if (!ipBits(a)) throw new Error('Not a valid IP address or range: ' + k.ip); return { ip:String(k.ip).trim(), label:(k.label||'').trim() || 'District IP' }; });
+      const pre = String(i.casePrefix||'').replace(/[\s-]+/g, '').toUpperCase(); if (pre && !/^[A-Z0-9]{2,8}$/.test(pre)) throw new Error('The case ID prefix must be 2 to 8 letters or digits, such as XYZ.');
+      Object.assign(demoSettings, { casePrefix:pre, headerColor:String(i.headerColor||'').toLowerCase(), caseFolder:f, subfolders:!!i.subfolders, homeState:i.homeState||'', guideUrl:i.guideUrl||'', districtName:String(i.districtName||'').trim(), knownIps:kips });
+      return Mock.getSettings(); },
     getIpIntel: () => ({ configured:true, intel:{} }),
     lookupIps: (ips, k) => { const fake = {
         '203.0.113.45': { flags:['Outside Home State','VPN'], city:'Example City', region:'Example Region', country:'Example Country', provider:'Example VPN Hosting / AS64500' },
         '198.51.100.20': { flags:[], city:'Home City', region:'Home State', country:'United States', provider:'Example Cable / AS64501' },
         '198.51.100.21': { flags:[], city:'Second City', region:'Home State', country:'United States', provider:'Example Cable / AS64501' },
         '192.0.2.77': { flags:['Outside Home State','Hosting/datacenter'], city:'Other City', region:'Other State', country:'United States', provider:'Example Cloud / AS64502' } };
-      const out = {}; ips.forEach(ip => out[ip] = Object.assign({ ip, proxy:'', type:'', source:'demo' }, fake[ip] || { flags:['Location unknown'] })); L(k, 'IP lookup', 'Looked up ' + ips.length + ' IP(s)'); return out; },
+      const out = {}; ips.forEach(ip => out[ip] = Object.assign({ ip, proxy:'', type:'', source:'demo' }, fake[ip] || { flags:['Location unknown'] })); L(k, 'IP lookup', 'Looked up ' + ips.length + ' IP(s)');
+      const c = cs[K(k)]; if (c){ c.geo = c.geo || {}; (c.ips || []).forEach(ip => { const f = out[ip]; if (f && f.country && !c.geo[ip]) c.geo[ip] = { country:f.country, region:f.region || '' }; }); } return out; },
     openCase: i => { if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(i.email||'')) throw new Error('Enter a valid account email.');
-      if (cs.compromise) throw new Error('A compromise case is already open.');
-      cs.compromise = { kind:'compromise', caseId:'CASE-DEMO', email:i.email.toLowerCase(), ips:i.ips, start:i.start, end:i.end, sheetUrl:'#', decisions:{}, checks:{}, opened:new Date().toISOString() };
-      L('compromise', 'Case','Opened case');
-      if (i.fromPhish && cs.phish){ L('compromise', 'Case', 'Opened from phishing case', i.fromPhish); L('phish', 'Users who interacted', 'Escalated to compromise case', 'CASE-DEMO', cs.compromise.email); }
+      const ph = i.fromPhish && cs.phish && cs.phish.caseId === i.fromPhish ? cs.phish : null;
+      cs.compromise = { kind:'compromise', caseId:demoId('CASE'), firstReported:i.firstReported || '', acctType:i.acctType || '', email:i.email.toLowerCase(), ips:i.ips, start:i.start, end:i.end, sheetUrl:'#', decisions:{}, checks:{}, opened:new Date().toISOString(), openedBy:ME, lead:ME, support:[], status:'open', linked: ph ? [ph.caseId] : [] };
+      demoFile(cs.compromise); L('compromise', 'Case','Opened case');
+      if (ph){ ph.linked = (ph.linked || []).concat([cs.compromise.caseId]); L('compromise', 'Case', 'Opened from phishing case', ph.caseId); L('phish', 'Users who interacted', 'Escalated to compromise case', cs.compromise.caseId, cs.compromise.email); }
       return cs.compromise; },
     openPhishCase: i => { if (!i.messageId && !i.sender && !i.subject) throw new Error('Enter the Message-ID, or at least the sender or subject, so the logs can be searched.');
-      cs.phish = { kind:'phish', caseId:'PHISH-DEMO', messageId:(i.messageId||'').replace(/^<|>$/g,''), sender:(i.sender||'').toLowerCase(), subject:i.subject||'', ips:[], affected:[], start:i.start, end:i.end, sheetUrl:'#', decisions:{}, checks:{}, opened:new Date().toISOString() };
-      L('phish', 'Case', 'Opened phishing case'); return cs.phish; },
+      cs.phish = { kind:'phish', caseId:demoId('PHISH'), firstReported:i.firstReported || '', openedBy:ME, lead:ME, support:[], status:'open', linked:[], messageId:(i.messageId||'').replace(/^<|>$/g,''), sender:(i.sender||'').toLowerCase(), subject:i.subject||'', ips:[], affected:[], start:i.start, end:i.end, sheetUrl:'#', decisions:{}, checks:{}, opened:new Date().toISOString() };
+      demoFile(cs.phish); L('phish', 'Case', 'Opened phishing case'); return cs.phish; },
+    setPhishUrl: u => { u = String(u||'').trim(); if (u && !/^https?:\/\/\S+$/i.test(u)) throw new Error('Enter the full link, starting with http or https, with no spaces.');
+      cs.phish.portalUrl = u; L('phish', 'Site takedown', u ? 'Saved phishing page URL' : 'Cleared phishing page URL', u); return cs.phish; },
     updatePhishMessage: i => { Object.assign(cs.phish, { messageId:i.messageId, sender:i.sender, subject:i.subject }); return cs.phish; },
     setAffectedUser: (email, op) => { const c = cs.phish; email = String(email||'').toLowerCase();
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) throw new Error('Enter a valid account email.');
@@ -1545,15 +2125,25 @@ const Mock = (() => {
       if (op === 'remove') c.affected = c.affected.filter(a => a.email !== email);
       if (op === 'entered' || op === 'notEntered') cur.entered = op === 'entered';
       L('phish', 'Users who interacted', op, '', email); return c; },
-    searchPhish: app => { const rows = pdom[app].map(r => ({ ...r, malicious:false })); L('phish', 'Determine scope', 'Searched domain ' + app + ' log');
+    searchPhish: app => { const rows = pdom[app].map(r => ({ ...r, malicious:false })); if (app === 'gmail') cs.phish.recipients = new Set(rows.map(r => r.actor)).size; L('phish', 'Determine scope', 'Searched domain ' + app + ' log');
       return { app, rows, matched:rows.length, scanned:4210, truncated:false, stoppedForTime:false, pulled:new Date().toISOString() }; },
     updateCaseWindow: (i, k) => { Object.assign(cs[K(k)], i); return cs[K(k)]; },
-    closeCase: k => { cs[K(k)] = null; return true; },
-    recordDecision: (key, q, a, n, k) => { cs[K(k)].decisions[key] = a; decs[K(k)].push([new Date().toLocaleString(), 'demo.analyst@example.org', q, a]); return cs[K(k)]; },
-    recordCheck: (key, l, d, k) => { cs[K(k)].checks[key] = d; L(k, 'Checklist', d ? 'Completed' : 'Unchecked', l); return cs[K(k)]; },
+    closeCase: k => { const c = cs[K(k)]; L(k, 'Case', 'Closed case'); c.status = 'closed'; c.closed = new Date().toISOString(); c.closedBy = ME; cs[K(k)] = null; return true; },
+    listCases: () => { const rows = Object.keys(all).map(id => row(all[id]));
+      return { team:true, me:ME, current:Object.assign({}, cur), analysts:TEAM,
+        open: rows.filter(r => r.status !== 'closed').sort((a, b) => String(b.opened).localeCompare(String(a.opened))),
+        closed: rows.filter(r => r.status === 'closed').sort((a, b) => String(b.closed).localeCompare(String(a.closed))) }; },
+    selectCase: id => { const c = all[id]; if (!c) throw new Error('That case is not in the case index.'); if (c.status === 'closed') throw new Error('This case is closed. Its Sheet is the record.');
+      cur[c.kind] = id; return { kind:c.kind, c }; },
+    setCaseTeam: (i, k) => teamOf(cs[K(k)], i.lead, i.support),
+    joinCase: k => { const c = cs[K(k)]; if (c.lead === ME || (c.support || []).includes(ME)) return c; return teamOf(c, c.lead, (c.support || []).concat([ME])); },
+    getDashboard: () => ({ rows: Object.keys(all).map(id => dashRow(all[id])).concat(sample), team:true, generated:new Date().toISOString(), canRebuild:true, indexUrl:'#' }),
+    rebuildIndex: () => ({ updated: Object.keys(all).length, skipped: 1, stopped:false }),
+    recordDecision: (key, q, a, n, k) => { const c = cs[K(k)]; c.decisions[key] = a; if (key === 'secured' && a === 'yes' && !c.securedAt) c.securedAt = new Date().toISOString(); touch(c); decOf(c.caseId).push([new Date().toLocaleString(), ME, q, a]); return c; },
+    recordCheck: (key, l, d, k) => { cs[K(k)].checks[key] = d; if (K(k) === 'phish' && key === 'pe2' && d && !cs.phish.removedAt) cs.phish.removedAt = new Date().toISOString(); L(k, 'Checklist', d ? 'Completed' : 'Unchecked', l); return cs[K(k)]; },
     addNote: () => true,
     recordGamCommand: (st, cmd, k) => { L(k, st, 'GAM command copied', cmd); return true; },
-    getCaseRecord: k => ({ caseData:cs[K(k)], log:logs[K(k)], decisions:decs[K(k)], notes:[] }),
+    getCaseRecord: k => { const c = cs[K(k)]; return { caseData:c, log:logOf(c.caseId), decisions:decOf(c.caseId), notes:[] }; },
     getUserStatus: e => ({ primaryEmail:e, suspended:false, isEnrolledIn2Sv:true, isEnforcedIn2Sv:false, lastLoginTime:t(14), orgUnitPath:'/Staff', isAdmin:false }),
     listTokens: () => [{ clientId:'123456789-demo.apps.googleusercontent.com', displayText:'Mail Helper Pro', scopes:['https:/' + '/mail.google.com/','https:/' + '/www.googleapis.com/auth/drive'], nativeApp:false }],
     listAsps: () => [],
@@ -1564,10 +2154,10 @@ const Mock = (() => {
         : data[app];
       return { app, user, rows: src.map(r => ({ ...r, malicious: (c.ips || []).includes(r.ip) })), truncated:false, pulled:new Date().toISOString() }; },
     saveEvidence: (a, rows, k) => { L(k, 'Evidence', `Saved ${rows.length} ${a} event(s)`); return rows.length; },
-    signOutUser: (e, cf, k) => { L(k, 'Disable the threat','Revoked active sessions', '', e); return 'All sessions signed out (demo).'; },
-    suspendUser: () => { L('compromise', 'Disable the threat','Suspended account'); return 'Account suspended (demo).'; },
+    signOutUser: (e, cf, k) => { cs[K(k)].containedAt = cs[K(k)].containedAt || new Date().toISOString(); L(k, 'Disable the threat','Revoked active sessions', '', e); return 'All sessions signed out (demo).'; },
+    suspendUser: () => { cs.compromise.containedAt = cs.compromise.containedAt || new Date().toISOString(); L('compromise', 'Disable the threat','Suspended account'); return 'Account suspended (demo).'; },
     unsuspendUser: () => { L('compromise', 'Restore access','Unsuspended account'); return 'Account unsuspended (demo).'; },
-    resetPassword: (e, cf, k) => { L(k, 'Disable the threat','Reset password', '', e); return { message:'Password reset (demo).', tempPassword:'demo-not-real' }; },
+    resetPassword: (e, cf, k) => { cs[K(k)].containedAt = cs[K(k)].containedAt || new Date().toISOString(); L(k, 'Disable the threat','Reset password', '', e); return { message:'Password reset (demo).', tempPassword:'demo-not-real' }; },
     turnOff2sv: () => { L('compromise', 'New MFA registrations','Turned off 2SV'); return '2SV turned off (demo).'; },
     deleteAsp: () => 'Deleted (demo).',
     revokeToken: (e, id) => { L('compromise', 'New OAuth permissions','Revoked OAuth token', id); return 'Revoked (demo).'; }
@@ -1588,8 +2178,8 @@ const Mock = (() => {
   try {
     const b = await run('getBootstrap');
     clearTimeout(slow);
-    S.me = b.me; S.c = b.caseData; S.guideUrl = b.guideUrl || ''; S.home = b.homeState || null;
-    S.other.c = b.phishCase || null;
+    S.me = b.me; S.c = b.caseData; S.guideUrl = b.guideUrl || ''; S.home = b.homeState || null; S.caseFolder = b.caseFolder || null; S.knownIps = b.knownIps || []; setDistrict(b.districtName || ''); setHeaderColor(b.headerColor || ''); setDomainWarn(b.domainCheck);
+    S.other.c = b.phishCase || null; S.team = !!b.team; S.analysts = b.analysts || [];
     if (S.other.c) S.other.step = 'pdetect';
     if (S.c){ S.step = 'detect'; loadIntel(); }
     if (!S.c && S.other.c) switchKind('phish');

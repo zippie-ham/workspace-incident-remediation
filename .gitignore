@@ -1,0 +1,8 @@
+# Release bundles (attach to GitHub Releases instead)
+*.zip
+# clasp project settings (contain your script ID)
+.clasp.json
+.clasprc.json
+# OS files
+.DS_Store
+Thumbs.db
