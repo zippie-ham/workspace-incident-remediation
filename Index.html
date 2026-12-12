@@ -165,7 +165,7 @@
 <div id="demo" class="demo" hidden>Demo mode: sample data only. This page is not connected to Google Workspace and makes no changes.</div>
 <div class="wrap">
   <nav id="nav"></nav>
-  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-12v)</span></p></main>
+  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-12w)</span></p></main>
 </div>
 <div id="modal"></div>
 
@@ -694,6 +694,18 @@ function switchKind(k){
   STEPS = k === 'phish' ? PHISH_STEPS : COMPROMISE_STEPS;
   if (S.c && !S.ipLoaded) loadIntel();
   render(); window.scrollTo(0,0);
+}
+function stateFor(kind){ return kind === S.kind ? S : S.other; }
+function loadAllIntel(){
+  const want = {};
+  ['compromise','phish'].forEach(k => { const st = stateFor(k); if (st.c && !st.ipLoaded){ st.ipLoaded = true; want[k] = { ip: st.ip, sheetId: st.c.sheetId }; } });
+  if (!Object.keys(want).length) return;
+  run('getIpIntelAll').then(r => {
+    S.ipConfigured = !!r.configured;
+    Object.keys(want).forEach(k => { const got = r[k], st = stateFor(k);
+      if (got && st.c && st.c.sheetId === want[k].sheetId && got.sheetId === want[k].sheetId) Object.assign(want[k].ip, got.intel || {}); });
+    render();
+  }).catch(() => { Object.keys(want).forEach(k => { stateFor(k).ipLoaded = false; }); });
 }
 function loadIntel(){
   S.ipLoaded = true; const ipObj = S.ip;
@@ -2222,6 +2234,7 @@ const Mock = (() => {
       Object.assign(demoSettings, { casePrefix:pre, headerColor:String(i.headerColor||'').toLowerCase(), caseFolder:f, subfolders:!!i.subfolders, homeState:i.homeState||'', guideUrl:i.guideUrl||'', districtName:String(i.districtName||'').trim(), knownIps:kips });
       return Mock.getSettings(); },
     getIpIntel: () => ({ configured:true, intel:{} }),
+    getIpIntelAll: () => ({ configured:true, compromise: cs.compromise ? { sheetId: cs.compromise.sheetId, intel:{} } : null, phish: cs.phish ? { sheetId: cs.phish.sheetId, intel:{} } : null }),
     lookupIps: (ips, k) => { const fake = {
         '203.0.113.45': { flags:['Outside Home State','VPN'], city:'Example City', region:'Example Region', country:'Example Country', provider:'Example VPN Hosting / AS64500' },
         '198.51.100.20': { flags:[], city:'Home City', region:'Home State', country:'United States', provider:'Example Cable / AS64501' },
@@ -2309,7 +2322,8 @@ const Mock = (() => {
     S.me = b.me; S.c = b.caseData; S.guideUrl = b.guideUrl || ''; S.home = b.homeState || null; S.caseFolder = b.caseFolder || null; S.knownIps = b.knownIps || []; setDistrict(b.districtName || ''); setHeaderColor(b.headerColor || ''); setDomainWarn(b.domainCheck);
     S.other.c = b.phishCase || null; S.team = !!b.team; S.analysts = b.analysts || [];
     if (S.other.c) S.other.step = 'pdetect';
-    if (S.c){ S.step = 'detect'; loadIntel(); }
+    if (S.c) S.step = 'detect';
+    loadAllIntel();
     if (!S.c && S.other.c) switchKind('phish');
     else render();
   } catch(e){

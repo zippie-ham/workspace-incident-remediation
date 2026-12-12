@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased (build 2026-12-12v)
+## Unreleased (build 2026-12-12w)
+- The page loads the saved IP lookups for both open cases (compromise and phishing) in one server call when it opens,
+  instead of one call per case type (one on load, another on switching case type).
+
+## Build 2026-12-12v (not released separately)
 - When the file check shows the analyst's own view was not logged, it says the file is almost certainly owned outside
   the district, how to confirm the owner, and what to use instead: the file's Version history (edits, not views),
   Users who interacted, the Security investigation tool and the recipients.
