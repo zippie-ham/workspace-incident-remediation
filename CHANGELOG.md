@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased (build 2026-12-12w)
+## Unreleased (build 2026-12-12x)
+- Gmail log rows show the delivery stage from `message_info.action_type`, for example "delivery · received (1)" or
+  "delivery · reported spam / phishing (69)", using the stage meanings in Google's Gmail log schema.
+- The domain Gmail search summary adds "N message(s) to N recipient(s)", and the Recipients table's **Delivered**
+  column counts messages, not log events. One message makes several delivery events (one per stage), so the counts
+  now line up with the Admin console's Security investigation tool, which lists one row per message.
+
+## Build 2026-12-12w
 - The page loads the saved IP lookups for both open cases (compromise and phishing) in one server call when it opens,
   instead of one call per case type (one on load, another on switching case type).
 
