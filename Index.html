@@ -165,7 +165,7 @@
 <div id="demo" class="demo" hidden>Demo mode: sample data only. This page is not connected to Google Workspace and makes no changes.</div>
 <div class="wrap">
   <nav id="nav"></nav>
-  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-12i)</span></p></main>
+  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-12l)</span></p></main>
 </div>
 <div id="modal"></div>
 
@@ -703,15 +703,39 @@ function loadIntel(){
 const KIND_ARGS = { closeCase:0, setCaseTeam:1, joinCase:0, getIpIntel:0, getCaseRecord:0, lookupIps:1, addNote:2, recordGamCommand:2, saveEvidence:2,
   getActivities:2, updateCaseWindow:1, recordCheck:3, recordDecision:4, signOutUser:2, resetPassword:2 };
 
-function run(fn, ...args){
+function prepArgs(fn, args){
   if (Object.prototype.hasOwnProperty.call(KIND_ARGS, fn)){
     args = args.slice(0, KIND_ARGS[fn]);
     while (args.length < KIND_ARGS[fn]) args.push('');
     args.push(S.kind);
   }
+  return args;
+}
+function callServer(fn, args){
   return new Promise((resolve, reject) => {
     if (LIVE) google.script.run.withSuccessHandler(resolve).withFailureHandler(e => reject(e && e.message ? e.message : String(e)))[fn](...args);
     else setTimeout(() => { try { resolve(Mock[fn](...args)); } catch(e){ reject(e.message || String(e)); } }, 250);
+  });
+}
+let saveQ = Promise.resolve(), pendingSaves = 0;
+function run(fn, ...args){
+  args = prepArgs(fn, args);
+  const go = () => callServer(fn, args);
+  return pendingSaves ? saveQ.then(go) : go();
+}
+function queueSave(fn, args, undo){
+  const a = prepArgs(fn, args), k = S.kind, sid = S.c && S.c.sheetId;
+  pendingSaves++;
+  saveQ = saveQ.then(() => callServer(fn, a)).then(c => {
+    pendingSaves--;
+    if (pendingSaves || !c || typeof c !== 'object') return;
+    const cur = caseFor(k);
+    if (!cur || cur.sheetId !== sid) return;
+    if (k === S.kind) { S.c = c; renderNav(); } else S.other.c = c;
+  }, e => {
+    pendingSaves--;
+    undo(); if (k === S.kind) render();
+    fail(e);
   });
 }
 
@@ -1130,7 +1154,8 @@ function logsView(key){
     <input type="text" data-filter="${esc(key)}" value="${esc(S.filter[key]||'')}" placeholder="Filter text…" style="width:200px">
     <button class="btn sm" data-evid="${esc(key)}">Save selected to evidence</button>
     <span class="note">${counts}</span></div>`;
-  if (K.domain && L.truncated) h += `<div class="warn">The search stopped ${L.stoppedForTime ? 'at the time limit' : 'after 20,000 events'} before reaching the end of the window, so some matches may be missing. Shorten the search window on <a href="#" data-go="pcase">Case setup</a> and search again, or use the Admin console’s Security investigation tool.</div>`;
+  if (K.domain && L.note) h += `<div class="warn">${esc(L.note)}</div>`;
+  if (K.domain && L.truncated) h += `<div class="warn">The search stopped ${L.stoppedForTime ? 'at the time limit' : 'after 20,000 events'} before reaching the end of the window${L.coverage != null ? ' (about ' + esc(L.coverage) + '% of the window was searched)' : ''}, so some matches may be missing. Shorten the search window on <a href="#" data-go="pcase">Case setup</a> and search again, or use the Admin console’s Security investigation tool.</div>`;
   else if (L.truncated) h += `<div class="warn">Only the first 5,000 events were loaded. Narrow the case window to see the rest.</div>`;
   if (K.domain && L.matched > L.rows.length) h += `<div class="warn">Showing the first ${L.rows.length} of ${L.matched} matches.</div>`;
   if (lookedUp) h += '<p class="note" style="margin:6px 0 0">IP locations are approximate. Mobile carrier and school-network IPs can show a neighboring state; confirm before acting on a flag alone.</p>';
@@ -1946,13 +1971,16 @@ function bindStep(st){
   main.querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => {
     const key = b.dataset.dec, ans = S.c.decisions[key] === b.dataset.ans ? '' : b.dataset.ans;
     const text = (allQs(st).find(q => q.key === key) || { text:key }).text;
-    try { S.c = await run('recordDecision', key, text, ans, ''); render(); } catch(e){ fail(e); }
+    const c0 = S.c, prev = c0.decisions[key];
+    c0.decisions[key] = ans; render();
+    queueSave('recordDecision', [key, text, ans, ''], () => { c0.decisions[key] = prev; });
   });
   main.querySelectorAll('[data-chk]').forEach(cb => cb.onchange = async () => {
     const label = cb.nextElementSibling.textContent;
-    try { S.c = await run('recordCheck', cb.dataset.chk, label, cb.checked); renderNav(); cb.nextElementSibling.className = cb.checked ? 'done' : '';
-      const dc = document.getElementById('dChk'); if (dc && st.checks) dc.textContent = st.checks.filter(c => S.c.checks[c[0]]).length + ' of ' + st.checks.length + ' done'; }
-    catch(e){ cb.checked = !cb.checked; fail(e); }
+    const c0 = S.c, key = cb.dataset.chk, on = cb.checked;
+    c0.checks[key] = on; renderNav(); cb.nextElementSibling.className = on ? 'done' : '';
+    const dc = document.getElementById('dChk'); if (dc && st.checks) dc.textContent = st.checks.filter(c => c0.checks[c[0]]).length + ' of ' + st.checks.length + ' done';
+    queueSave('recordCheck', [key, label, on], () => { c0.checks[key] = !on; });
   });
   bindActs(main);
   main.querySelectorAll('[data-load]').forEach(b => b.onclick = async () => {

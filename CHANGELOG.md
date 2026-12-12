@@ -1,6 +1,23 @@
 # Changelog
 
-## Unreleased (build 2026-12-12i)
+## Unreleased (build 2026-12-12l)
+Speed fixes. Replace `Code.gs`, `Index` and `appsscript.json`; no new permission.
+- Domain Gmail and Calendar searches read the window in up to 6 slices at the same time, with the analyst's own
+  sign-in. The manifest allows `https://admin.googleapis.com/` for this. Without it, the search falls back to one
+  page at a time and the page says so. Google's "slow down" answers are retried. Events at slice edges are counted
+  once. A search that stops early now says how much of the window it covered.
+- Checkboxes and Yes / No / Not sure answers update on screen straight away. Saves run in the background, one at a
+  time, so fast clicking never trips the "another analyst just updated this case" check. If a save fails, the box
+  or answer goes back and an error is shown.
+- Each click opens the case Sheet once instead of twice.
+- Opening a case is faster: the Summary tab is written in one step, the case Sheet and Case index are opened once,
+  and the phishing case is only read when escalating from it.
+- A domain Gmail search no longer rewrites the case Sheet and the Case index every time. The recipient count is saved
+  only when it changes, and the index picks it up on its normal refresh (at most 10 minutes) or when the case closes.
+- Saving a case clears only the rows it used on the hidden state tab, not the whole tab.
+- Log pulls write their page count, event count and time to the Apps Script execution log (counts only, no names).
+
+## Build 2026-12-12i
 Security review of the day's changes:
 - Formula injection: text written to case Sheets and the Case index (Summary, Action log, Notes, Decisions, Users who
   interacted, Evidence, IP lookups) that starts with = + - @ is now stored as text. Before, an attacker-written email
