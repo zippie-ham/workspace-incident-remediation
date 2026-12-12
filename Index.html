@@ -165,7 +165,7 @@
 <div id="demo" class="demo" hidden>Demo mode: sample data only. This page is not connected to Google Workspace and makes no changes.</div>
 <div class="wrap">
   <nav id="nav"></nav>
-  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-12w)</span></p></main>
+  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-12x)</span></p></main>
 </div>
 <div id="modal"></div>
 
@@ -1186,7 +1186,10 @@ function logsView(key){
   const rows = L.rows.filter(r => (!only || r.malicious) && (!onlyF || ipFlagged(r.ip)) && (!hideD || !districtLabel(r.ip)) && (!q || (JSON.stringify(r) + ' ' + ipFlagText(r.ip)).toLowerCase().includes(q)));
   const bad = L.rows.filter(r => r.malicious).length, flaggedN = L.rows.filter(r => ipFlagged(r.ip)).length, lookedUp = L.rows.some(r => S.ip[r.ip]);
   const counts = K.domain
-    ? `${L.matched} matching event(s) out of ${L.scanned} read, showing ${rows.length}. Searched ${esc(fmt(L.pulled))}.`
+    ? (() => { const m = msgSummary(L.rows);
+        return `${L.matched} matching event(s) out of ${L.scanned} read, showing ${rows.length}.` +
+          (app === 'gmail' && L.rows.length ? ` <b>${L.matched > L.rows.length ? 'In the events listed: ' : ''}${m.msgs ? m.msgs + ' message(s) to ' : ''}${m.users} recipient(s)</b> (one message makes several log events, one per delivery stage).` : '') +
+          ` Searched ${esc(fmt(L.pulled))}.`; })()
     : `${L.rows.length} event(s), <span class="ipbad">${bad} from case IPs</span>${lookedUp ? ', ' + flaggedN + ' with flagged IPs' : ''}, showing ${rows.length}. Pulled ${esc(fmt(L.pulled))}.`;
   h += `<div class="row">
     <button class="btn sm" data-load="${esc(key)}">${K.domain ? 'Search again' : 'Reload'}</button>
@@ -1206,7 +1209,7 @@ function logsView(key){
   if (!rows.length) return h + '<p class="note">No events match.</p></div>';
   h += `<div class="tablewrap"><table><tr><th><input type="checkbox" data-selall="${esc(key)}"></th><th>Time</th>${K.domain ? '<th>User</th>' : ''}<th>IP</th><th>Event</th><th>Details</th><th></th></tr>`;
   rows.forEach(r => {
-    const i = L.rows.indexOf(r), ids = idsFor(r), names = r.events.map(e => e.name).join(', ');
+    const i = L.rows.indexOf(r), ids = idsFor(r), names = r.events.map(e => eventLabel(app, e)).join(', ');
     const sel = (S.sel[key] || {})[i];
     h += `<tr class="${r.malicious?'mal':''}"><td><input type="checkbox" data-sel="${esc(key)}" data-i="${i}" ${sel?'checked':''}></td>
       <td style="white-space:nowrap">${esc(fmt(r.time))}</td>
@@ -1384,6 +1387,21 @@ function messageCard(){
 }
 
 const INTERACT = [['delivered','Delivered'],['opened','Opened'],['clicked','Clicked link'],['attachment','Attachment'],['replied','Replied / forwarded'],['reported','Reported phishing / spam'],['other','Other']];
+const GMAIL_STAGE = { '1':'received', '2':'prepared for delivery', '3':'passed on for delivery', '10':'sent out', '14':'temporary error, will retry', '18':'bounced', '19':'dropped', '48':'received (relay)', '49':'sent (relay)', '55':'re-inserted by a routing rule', '69':'reported spam / phishing' };
+function paramEnd(e, re){ const k = Object.keys(e.params || {}).find(x => re.test(x)); return k ? String(e.params[k]) : ''; }
+function gmailStage(e){
+  const at = Object.keys(e.params || {}).find(k => /(^|[.])action_type$/.test(k) && !/post_delivery/.test(k));
+  if (!at) return '';
+  const code = String(e.params[at]);
+  return (GMAIL_STAGE[code] || 'stage') + ' (' + code + ')';
+}
+function eventLabel(app, e){ const st = app === 'gmail' ? gmailStage(e) : ''; return (e.name || '') + (st ? ' · ' + st : ''); }
+function msgSummary(rows){
+  const msgs = new Set(), users = new Set();
+  rows.forEach(r => { if (r.actor) users.add(String(r.actor).toLowerCase()); r.events.forEach(e => { const id = paramEnd(e, /(^|[.])rfc2822_message_id$/); if (id) msgs.add(id.toLowerCase()); }); });
+  return { msgs: msgs.size, users: users.size };
+}
+
 function interactionOf(e){
   const n = String(e.name || '').toLowerCase(), keys = Object.keys(e.params || {}).join(' ').toLowerCase();
   const at = Object.keys(e.params || {}).find(k => /(^|[.])action_type$/.test(k) && !/post_delivery/.test(k));
@@ -1400,8 +1418,11 @@ function userSummary(rows){
   rows.forEach(r => {
     const u = String(r.actor || '').toLowerCase(); if (!u) return;
     const x = m[u] = m[u] || { email:u, delivered:0, opened:0, clicked:0, attachment:0, replied:0, reported:0, other:0, names:{} };
-    r.events.forEach(e => { x[interactionOf(e)]++; x.names[e.name] = 1; });
+    x.dmsg = x.dmsg || new Set();
+    r.events.forEach(e => { const kind = interactionOf(e); x[kind]++; x.names[e.name] = 1;
+      if (kind === 'delivered'){ const id = paramEnd(e, /(^|[.])rfc2822_message_id$/); if (id) x.dmsg.add(id.toLowerCase()); } });
   });
+  Object.values(m).forEach(x => { if (x.dmsg.size) x.delivered = x.dmsg.size; delete x.dmsg; });
   const act = x => x.clicked + x.attachment + x.replied;
   return Object.values(m).sort((a, b) => act(b) - act(a) || a.email.localeCompare(b.email));
 }
@@ -1417,7 +1438,7 @@ function phishSearchView(){
     const interacted = us.filter(x => x.email !== sender && x.clicked + x.attachment + x.replied > 0).length;
     h += '<h3>Recipients and interaction</h3><div class="card">' +
       '<p style="margin-top:0"><b>' + us.filter(x => x.email !== sender).length + '</b> user(s) in the results; <b class="ipbad">' + interacted + '</b> with a link click, attachment download, or reply.</p>' +
-      '<p class="note">Columns are sorted from Google’s event names (shown in the Events column). Confirm with “all parameters” in the table above before acting on a count.</p>';
+      '<p class="note">Columns are sorted from Google’s event names (shown in the Events column). “Delivered” counts messages, not log events: one message makes several delivery events, one per stage. Confirm with “all parameters” in the table above before acting on a count.</p>';
     const noClicks = L.rows.length && L.rows.every(r => r.events.every(e => !['opened','clicked','attachment','replied'].includes(interactionOf(e))));
     if (noClicks) h += '<div class="warn"><b>This log shows deliveries, not clicks.</b> Google’s Gmail log, as this tool reads it, lists delivery stages and “Report phishing / spam” but not opens, link clicks or downloads, so an empty column does <b>not</b> mean nobody clicked. If the email linked to a Google file, use <a href="#fvBox">Who opened the linked Google file?</a> below. For other links, check the Admin console’s Security investigation tool and ask the recipients. Put anyone who may have clicked on the <a href="#" data-go="pusers">Users who interacted</a> list.</div>';
     if (us.length){
@@ -2189,7 +2210,8 @@ const Mock = (() => {
   };
   const pm = { 'message_info.rfc2822_message_id':'<CAphish456def@mail.example.net>', 'message_info.subject':'Action required: payroll update', 'message_info.source.address':'payroll-notice@example.net' };
   const pdom = {
-    gmail: [ev(t(10), '', 'delivery', pm, 'staff.a@example.org'), ev(t(10), '', 'delivery', pm, 'staff.b@example.org'), ev(t(10), '', 'delivery', pm, 'staff.c@example.org'),
+    gmail: [ev(t(10.02), '', 'delivery', Object.assign({ 'message_info.action_type':1 }, pm), 'staff.a@example.org'), ev(t(10), '', 'delivery', Object.assign({ 'message_info.action_type':2 }, pm), 'staff.a@example.org'),
+            ev(t(10), '', 'delivery', Object.assign({ 'message_info.action_type':2 }, pm), 'staff.b@example.org'), ev(t(10), '', 'delivery', Object.assign({ 'message_info.action_type':2 }, pm), 'staff.c@example.org'),
             ev(t(9.5), good, 'open', pm, 'staff.b@example.org'), ev(t(9.4), good, 'link_click', Object.assign({ 'message_info.link_domain':'payroll-update.example.com' }, pm), 'staff.b@example.org'),
             ev(t(9), '198.51.100.21', 'open', pm, 'staff.c@example.org'), ev(t(8.5), '', 'delivery', Object.assign({ 'message_info.action_type':69 }, pm), 'staff.a@example.org')],
     calendar: [ev(t(10), '', 'create_event', { event_id:'phishevent789', event_title:'Action required: payroll update', organizer_calendar_id:'payroll-notice@example.net' }, 'staff.a@example.org')]
