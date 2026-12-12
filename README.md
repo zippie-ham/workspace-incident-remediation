@@ -8,7 +8,15 @@ buttons in the header:
 - **Phishing email**: the **Google Workspace Phishing Remediation** guide (updated 09/04/2026)
   and its decision flowchart. See [Phishing email workflow](#phishing-email-workflow).
 
-Each workflow keeps its own open case, so a phishing case and a compromise case can be open at the same time.
+Several cases can be open at once, and a phishing case and a compromise case can be worked side by side.
+
+- **Team cases (optional):** set a shared case folder and every analyst sees every case, with a lead analyst,
+  supporting analysts and a Case index Sheet. See [Team cases](#team-cases-case-teams-and-the-case-index).
+- **One decision at a time:** each step opens with a *Deciding* line that shows the question and what happens next;
+  the evidence and actions follow, and the Yes / No / Not sure answer and checklist sit at the bottom of the page.
+- **Dashboard:** case counts, response times, outcomes, attack locations and a phishing funnel, with CSV export and
+  print. See [Dashboard and reporting](#dashboard-and-reporting).
+- **Every step is recorded** in a confidential Google Sheet for each case. See [Case record](#case-record-documentation-and-ferpa).
 
 Built for K-12 IT and security staff who use Google Workspace and [GAM](https://github.com/GAM-team/GAM).
 Not affiliated with or endorsed by Google.
