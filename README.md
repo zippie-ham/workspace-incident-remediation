@@ -189,7 +189,7 @@ Attack locations, Flagged attack IPs. They are added to an existing index automa
    cases: no new permission, and open cases move to the new storage by themselves. Set a case folder first if you
    want cases shared with the team. Build 2026-12-12g moves each step's decision and checklist to the bottom of the
    page, with a Deciding box at the top. Build 2026-12-12h adds the Dashboard (no new permission). Build 2026-12-12i
-   is a security update: install it. Build 2026-12-12n makes clicks, saving, opening a case and domain Gmail searches faster. Replace the manifest
+   is a security update: install it. Build 2026-12-12p makes clicks, saving, opening a case and domain Gmail searches faster. Replace the manifest
    too: it allows `https://admin.googleapis.com/` for the faster search. No new permission.)
 2. **Project Settings → Show "appsscript.json" manifest file in editor**. Replace the manifest with this folder's `appsscript.json`.
 3. Replace `Code.gs` with this folder's `Code.gs`. Add an HTML file named **`Index`** and paste in `Index.html`.
@@ -333,8 +333,11 @@ fingerprints in `Code.gs` (`INDEX_SHA256`, `INDEX_LENGTH`, `INDEX_LINE_HASHES`) 
   little slower.
 - Up to 5,000 events are loaded per log. Narrow the window if the tool shows a truncation warning.
 - Phishing searches read up to 100,000 domain events per search (20,000 if the faster search is off). The Gmail event and parameter names used for
-  matching (`rfc2822_message_id`, `subject`, `source.address`) and for the interaction counts have not yet been
-  checked against a live district tenant. Verify the first real search against the Security investigation tool.
+  matching were checked in one live tenant: `message_info.rfc2822_message_id` and `message_info.subject` are present,
+  but there was no sender field, so a sender-only search looks for the address anywhere in each event. **Search by
+  Message-ID when you can.** Only `delivery` events appeared in that sample, so the interaction columns (opened,
+  clicked) may stay empty; confirm interactions with the Security investigation tool. If a search finds nothing,
+  open **Why no matches?** under the results.
 
 ## Differences from the guide (please confirm before relying on them)
 1. **Delete delegate:** the guide prints `delete filter [filterID]` under delegates, which looks like
