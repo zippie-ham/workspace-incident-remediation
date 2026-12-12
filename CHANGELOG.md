@@ -1,6 +1,35 @@
 # Changelog
 
-## Unreleased (build 2026-12-12i)
+## Unreleased (build 2026-12-12p)
+- Sender search fixed for Gmail logs with no sender field (seen in a live tenant: only `message_info.*` and
+  `event_info.*` fields). When an event has no sender field, the sender address is looked for in any of its fields.
+  Events that do have a sender field still need an exact match.
+- **Why no matches?** says which details were searched and suggests the Message-ID when the log has it.
+
+## Build 2026-12-12o (not released separately)
+- A domain search that finds nothing shows **Why no matches?**: the field and event names seen in the first 3,000
+  events and how many had a Message-ID field. Names only, never values, addresses or message content.
+- The parallel domain search reads up to 100,000 events (was 20,000); the 4-minute stop still applies. The
+  one-page-at-a-time fallback keeps 20,000.
+Speed fixes. Replace `Code.gs`, `Index` and `appsscript.json`; no new permission.
+- Case setup's **Save changes** saves once: the button is disabled while saving, a Save with nothing changed does
+  nothing, and the Summary tab is updated in one read and one write.
+- Domain Gmail and Calendar searches read the window in up to 6 slices at the same time, with the analyst's own
+  sign-in. The manifest allows `https://admin.googleapis.com/` for this. Without it, the search falls back to one
+  page at a time and the page says so. Google's "slow down" answers are retried. Events at slice edges are counted
+  once. A search that stops early now says how much of the window it covered.
+- Checkboxes and Yes / No / Not sure answers update on screen straight away. Saves run in the background, one at a
+  time, so fast clicking never trips the "another analyst just updated this case" check. If a save fails, the box
+  or answer goes back and an error is shown.
+- Each click opens the case Sheet once instead of twice.
+- Opening a case is faster: the Summary tab is written in one step, the case Sheet and Case index are opened once,
+  and the phishing case is only read when escalating from it.
+- A domain Gmail search no longer rewrites the case Sheet and the Case index every time. The recipient count is saved
+  only when it changes, and the index picks it up on its normal refresh (at most 10 minutes) or when the case closes.
+- Saving a case clears only the rows it used on the hidden state tab, not the whole tab.
+- Log pulls write their page count, event count and time to the Apps Script execution log (counts only, no names).
+
+## Build 2026-12-12i
 Security review of the day's changes:
 - Formula injection: text written to case Sheets and the Case index (Summary, Action log, Notes, Decisions, Users who
   interacted, Evidence, IP lookups) that starts with = + - @ is now stored as text. Before, an attacker-written email

@@ -165,7 +165,7 @@
 <div id="demo" class="demo" hidden>Demo mode: sample data only. This page is not connected to Google Workspace and makes no changes.</div>
 <div class="wrap">
   <nav id="nav"></nav>
-  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-12i)</span></p></main>
+  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-12p)</span></p></main>
 </div>
 <div id="modal"></div>
 
@@ -541,7 +541,7 @@ const GUIDE_HTML = `<h3 id="g-overview">Overview</h3>
 <tr id="g-p-9"><td>9</td><td>Learn something</td><td>What let the email through, and what would improve detection or prevention. Copy the summary for the ticket, then close the case.</td></tr>
 </table>
 <ul>
-<li><b>How the search works:</b> the Reports API cannot search for one message, so the console reads the domain’s Gmail (or Calendar) log for the window, up to 20,000 events or about 4 minutes, and keeps the matching events. If it says it stopped early, shorten the window and search again, or use the Admin console’s Security investigation tool.</li>
+<li><b>How the search works:</b> the Reports API cannot search for one message, so the console reads the domain’s Gmail (or Calendar) log for the window, up to 100,000 events or about 4 minutes (reading several parts of the window at once), and keeps the matching events. If it says it stopped early, shorten the window and search again, or use the Admin console’s Security investigation tool.</li>
 <li><b>Interaction columns</b> are sorted from Google’s event names (for example, names that mention click, attachment, reply, open or delivery). Check <b>all parameters</b> before acting on a count.</li>
 <li><b>Revoke sessions and Reset password</b> work only for users on the Users who interacted list, and ask you to retype that user’s email.</li>
 <li><b>Open compromise case</b> switches to the Compromised account workflow with the user, window and suspicious IPs filled in, and links the two case logs. Close any open compromise case first.</li>
@@ -703,18 +703,53 @@ function loadIntel(){
 const KIND_ARGS = { closeCase:0, setCaseTeam:1, joinCase:0, getIpIntel:0, getCaseRecord:0, lookupIps:1, addNote:2, recordGamCommand:2, saveEvidence:2,
   getActivities:2, updateCaseWindow:1, recordCheck:3, recordDecision:4, signOutUser:2, resetPassword:2 };
 
-function run(fn, ...args){
+function prepArgs(fn, args){
   if (Object.prototype.hasOwnProperty.call(KIND_ARGS, fn)){
     args = args.slice(0, KIND_ARGS[fn]);
     while (args.length < KIND_ARGS[fn]) args.push('');
     args.push(S.kind);
   }
+  return args;
+}
+function callServer(fn, args){
   return new Promise((resolve, reject) => {
     if (LIVE) google.script.run.withSuccessHandler(resolve).withFailureHandler(e => reject(e && e.message ? e.message : String(e)))[fn](...args);
     else setTimeout(() => { try { resolve(Mock[fn](...args)); } catch(e){ reject(e.message || String(e)); } }, 250);
   });
 }
+let saveQ = Promise.resolve(), pendingSaves = 0;
+function run(fn, ...args){
+  args = prepArgs(fn, args);
+  const go = () => callServer(fn, args);
+  return pendingSaves ? saveQ.then(go) : go();
+}
+function queueSave(fn, args, undo){
+  const a = prepArgs(fn, args), k = S.kind, sid = S.c && S.c.sheetId;
+  pendingSaves++;
+  saveQ = saveQ.then(() => callServer(fn, a)).then(c => {
+    pendingSaves--;
+    if (pendingSaves || !c || typeof c !== 'object') return;
+    const cur = caseFor(k);
+    if (!cur || cur.sheetId !== sid) return;
+    if (k === S.kind) { S.c = c; renderNav(); } else S.other.c = c;
+  }, e => {
+    pendingSaves--;
+    undo(); if (k === S.kind) render();
+    fail(e);
+  });
+}
 
+function fieldsHelp(f){
+  const list = a => (a || []).map(x => `<code>${esc(x[0])}</code> (${esc(x[1])})`).join(', ');
+  return `<details class="note" style="margin:8px 0"><summary><b>Why no matches?</b> Field names seen in the log</summary>
+    <p>The search matched by <b>${esc(f.searchedBy)}</b>. In the first ${esc(f.sampled)} events read, <b>${esc(f.withMessageId)}</b> had a Message-ID field.
+    ${f.searchedBy === 'Message-ID'
+      ? (f.withMessageId ? 'Check that the Message-ID on Case setup is copied exactly from “Show original”, without the &lt; &gt; brackets.' : 'The log may name the Message-ID field differently from what the tool expects.')
+      : (f.withMessageId ? 'For an exact search, enter the <b>Message-ID</b> on <a href="#" data-go="pcase">Case setup</a>: this log has it on every event.' : '')}
+    ${f.bySender && !f.withSender ? ' This log has no sender field, so the sender address was looked for anywhere in each event.' : ''}</p>
+    <p>Event names: ${list(f.events)}</p><p>Field names: ${list(f.keys)}</p>
+    <p>These are field names only, with no addresses or message content. Copy them to the tool’s maintainer if the matching needs to change.</p></details>`;
+}
 const safeUrl = u => { const t = String(u || ''); return /^https:[/][/](docs|drive|sites|script|mail|support|admin|safebrowsing|vault)[.]google[.]com[/]/.test(t) || /^https:[/][/]workspaceupdates[.]googleblog[.]com[/]/.test(t) || /^https:[/][/](www[.])?oaisd[.]org[/]/.test(t) ? t : ''; };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const fmt = iso => { if(!iso) return ''; const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString(); };
@@ -906,8 +941,10 @@ function bindCase(){
   };
   const save = document.getElementById('uSave');
   if (save) save.onclick = async () => {
+    if (save.disabled) return;
+    const label = save.textContent; save.disabled = true; save.textContent = 'Saving…';
     try { S.c = await run('updateCaseWindow', { ips: parseIps(uIps.value), start: new Date(uStart.value).toISOString(), end: new Date(uEnd.value).toISOString(), firstReported: isoOrBlank(uFirst.value), ...(window.uAcct ? { acctType: uAcct.value } : {}) });
-      S.logs = {}; toast('Saved. Reload logs to apply.'); render(); } catch(e){ fail(e); }
+      S.logs = {}; toast('Saved. Reload logs to apply.'); render(); } catch(e){ save.disabled = false; save.textContent = label; fail(e); }
   };
   const close = document.getElementById('cClose');
   if (close) close.onclick = () => confirmModal({ title:'Close this case?', body:CLOSE_BODY, btn:'Close case', onOk: async () => {
@@ -1130,10 +1167,12 @@ function logsView(key){
     <input type="text" data-filter="${esc(key)}" value="${esc(S.filter[key]||'')}" placeholder="Filter text…" style="width:200px">
     <button class="btn sm" data-evid="${esc(key)}">Save selected to evidence</button>
     <span class="note">${counts}</span></div>`;
-  if (K.domain && L.truncated) h += `<div class="warn">The search stopped ${L.stoppedForTime ? 'at the time limit' : 'after 20,000 events'} before reaching the end of the window, so some matches may be missing. Shorten the search window on <a href="#" data-go="pcase">Case setup</a> and search again, or use the Admin console’s Security investigation tool.</div>`;
+  if (K.domain && L.note) h += `<div class="warn">${esc(L.note)}</div>`;
+  if (K.domain && L.truncated) h += `<div class="warn">The search stopped ${L.stoppedForTime ? 'at the time limit' : 'after ' + Number(L.cap || 20000).toLocaleString() + ' events'} before reaching the end of the window${L.coverage != null ? ' (about ' + esc(L.coverage) + '% of the window was searched)' : ''}, so some matches may be missing. Shorten the search window on <a href="#" data-go="pcase">Case setup</a> and search again, or use the Admin console’s Security investigation tool.</div>`;
   else if (L.truncated) h += `<div class="warn">Only the first 5,000 events were loaded. Narrow the case window to see the rest.</div>`;
   if (K.domain && L.matched > L.rows.length) h += `<div class="warn">Showing the first ${L.rows.length} of ${L.matched} matches.</div>`;
   if (lookedUp) h += '<p class="note" style="margin:6px 0 0">IP locations are approximate. Mobile carrier and school-network IPs can show a neighboring state; confirm before acting on a flag alone.</p>';
+  if (K.domain && !L.matched && L.fields && L.fields.sampled) h += fieldsHelp(L.fields);
   if (!rows.length) return h + '<p class="note">No events match.</p></div>';
   h += `<div class="tablewrap"><table><tr><th><input type="checkbox" data-selall="${esc(key)}"></th><th>Time</th>${K.domain ? '<th>User</th>' : ''}<th>IP</th><th>Event</th><th>Details</th><th></th></tr>`;
   rows.forEach(r => {
@@ -1297,8 +1336,10 @@ function bindPhishCase(){
   };
   const save = document.getElementById('uSave');
   if (save) save.onclick = async () => {
+    if (save.disabled) return;
+    const label = save.textContent; save.disabled = true; save.textContent = 'Saving…';
     try { S.c = await run('updateCaseWindow', { ips: parseIps(uIps.value), start: new Date(uStart.value).toISOString(), end: new Date(uEnd.value).toISOString(), firstReported: isoOrBlank(uFirst.value), ...(window.uAcct ? { acctType: uAcct.value } : {}) });
-      S.logs = {}; toast('Saved. Search and reload logs to apply.'); render(); } catch(e){ fail(e); }
+      S.logs = {}; toast('Saved. Search and reload logs to apply.'); render(); } catch(e){ save.disabled = false; save.textContent = label; fail(e); }
   };
   const close = document.getElementById('cClose');
   if (close) close.onclick = () => confirmModal({ title:'Close this phishing case?', body:CLOSE_BODY, btn:'Close case', onOk: async () => {
@@ -1946,13 +1987,16 @@ function bindStep(st){
   main.querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => {
     const key = b.dataset.dec, ans = S.c.decisions[key] === b.dataset.ans ? '' : b.dataset.ans;
     const text = (allQs(st).find(q => q.key === key) || { text:key }).text;
-    try { S.c = await run('recordDecision', key, text, ans, ''); render(); } catch(e){ fail(e); }
+    const c0 = S.c, prev = c0.decisions[key];
+    c0.decisions[key] = ans; render();
+    queueSave('recordDecision', [key, text, ans, ''], () => { c0.decisions[key] = prev; });
   });
   main.querySelectorAll('[data-chk]').forEach(cb => cb.onchange = async () => {
     const label = cb.nextElementSibling.textContent;
-    try { S.c = await run('recordCheck', cb.dataset.chk, label, cb.checked); renderNav(); cb.nextElementSibling.className = cb.checked ? 'done' : '';
-      const dc = document.getElementById('dChk'); if (dc && st.checks) dc.textContent = st.checks.filter(c => S.c.checks[c[0]]).length + ' of ' + st.checks.length + ' done'; }
-    catch(e){ cb.checked = !cb.checked; fail(e); }
+    const c0 = S.c, key = cb.dataset.chk, on = cb.checked;
+    c0.checks[key] = on; renderNav(); cb.nextElementSibling.className = on ? 'done' : '';
+    const dc = document.getElementById('dChk'); if (dc && st.checks) dc.textContent = st.checks.filter(c => c0.checks[c[0]]).length + ' of ' + st.checks.length + ' done';
+    queueSave('recordCheck', [key, label, on], () => { c0.checks[key] = !on; });
   });
   bindActs(main);
   main.querySelectorAll('[data-load]').forEach(b => b.onclick = async () => {
