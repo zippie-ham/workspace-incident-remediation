@@ -1,6 +1,40 @@
 # Changelog
 
-## Unreleased (build 2026-12-12p)
+## Unreleased (build 2026-12-12v)
+- When the file check shows the analyst's own view was not logged, it says the file is almost certainly owned outside
+  the district, how to confirm the owner, and what to use instead: the file's Version history (edits, not views),
+  Users who interacted, the Security investigation tool and the recipients.
+
+## Build 2026-12-12u (not released separately)
+- **Who opened the linked Google file?** When the search finds nothing, a **Why no matches?** section checks the
+  analyst's own Drive events (last 3 days, no filter): whether any is for the file, the newest event time, and the 8
+  newest events. That tells a file owned outside the district, a log delay and a filter problem apart. If the analyst's
+  own event for the file is there but the `doc_id` filter returned nothing, every Drive event from the case start is
+  read and matched in the tool instead.
+
+## Build 2026-12-12t (not released separately)
+- **Who opened the linked Google file?** searches from the case start until now, not to the case end, because people
+  often click days after the email arrived. The result shows the time range searched.
+
+## Build 2026-12-12s (not released separately)
+- **Who opened the linked Google file?** on Determine scope: paste the Docs, Sheets, Slides, Forms or Drive link from
+  the email and the tool reads the domain's Drive log (`doc_id` filter) for views, edits and downloads in the case
+  window. Google's Gmail log, as read through the Reports API, has no link-click events, so this is the click evidence
+  for Google-file phishing. District-owned files only. Users can be added to Users who interacted from the table.
+- **Reported phishing / spam** column in Recipients and interaction (Gmail action type 69).
+- The delivery-only warning now says plainly that this log has no clicks and points to the new search.
+
+## Build 2026-12-12r (not released separately)
+- The left menu has its own scroll bar: it stays beside the page while the page scrolls, keeps its place between
+  steps, and scrolls the current step into view. On narrow screens it stays above the page as before.
+
+## Build 2026-12-12q (not released separately)
+- The parallel domain search reads up to 300,000 events (was 100,000); the 4-minute stop still applies. Only events
+  within a second of a slice edge are remembered for duplicate checks, to keep memory low.
+- **Recipients and interaction** warns when only delivery events were found: in some tenants this log has no opens,
+  clicks or downloads, so an empty column does not mean nobody clicked.
+
+## Build 2026-12-12p
 - Sender search fixed for Gmail logs with no sender field (seen in a live tenant: only `message_info.*` and
   `event_info.*` fields). When an event has no sender field, the sender address is looked for in any of its fields.
   Events that do have a sender field still need an exact match.

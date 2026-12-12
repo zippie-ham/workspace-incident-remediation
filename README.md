@@ -86,7 +86,7 @@ such as an event title, from slipping extra commands into your shell.
 | Learn something | Case record, text summary | |
 
 **How the search works:** the Reports API has no "find this message" call, so the tool reads the domain's
-Gmail (or Calendar) audit log for the case window (user key `all`), up to 100,000 events or about 4 minutes, and keeps
+Gmail (or Calendar) audit log for the case window (user key `all`), up to 300,000 events or about 4 minutes, and keeps
 the events that match. To go faster, it cuts the window into up to 6 slices and reads them at the same time, with
 the analyst's own sign-in (it calls `https://admin.googleapis.com/`, allowed in `appsscript.json`). If the manifest
 does not allow that address, it searches one page at a time and says so. Keep the window short (the hours around
@@ -189,7 +189,7 @@ Attack locations, Flagged attack IPs. They are added to an existing index automa
    cases: no new permission, and open cases move to the new storage by themselves. Set a case folder first if you
    want cases shared with the team. Build 2026-12-12g moves each step's decision and checklist to the bottom of the
    page, with a Deciding box at the top. Build 2026-12-12h adds the Dashboard (no new permission). Build 2026-12-12i
-   is a security update: install it. Build 2026-12-12p makes clicks, saving, opening a case and domain Gmail searches faster. Replace the manifest
+   is a security update: install it. Build 2026-12-12v makes clicks, saving, opening a case and domain Gmail searches faster. Replace the manifest
    too: it allows `https://admin.googleapis.com/` for the faster search. No new permission.)
 2. **Project Settings → Show "appsscript.json" manifest file in editor**. Replace the manifest with this folder's `appsscript.json`.
 3. Replace `Code.gs` with this folder's `Code.gs`. Add an HTML file named **`Index`** and paste in `Index.html`.
@@ -332,11 +332,13 @@ fingerprints in `Code.gs` (`INDEX_SHA256`, `INDEX_LENGTH`, `INDEX_LINE_HASHES`) 
   **Go to case** to load the latest. Very large cases (many affected users and notes) skip the fast cache and load a
   little slower.
 - Up to 5,000 events are loaded per log. Narrow the window if the tool shows a truncation warning.
-- Phishing searches read up to 100,000 domain events per search (20,000 if the faster search is off). The Gmail event and parameter names used for
+- Phishing searches read up to 300,000 domain events per search (20,000 if the faster search is off). The Gmail event and parameter names used for
   matching were checked in one live tenant: `message_info.rfc2822_message_id` and `message_info.subject` are present,
   but there was no sender field, so a sender-only search looks for the address anywhere in each event. **Search by
-  Message-ID when you can.** Only `delivery` events appeared in that sample, so the interaction columns (opened,
-  clicked) may stay empty; confirm interactions with the Security investigation tool. If a search finds nothing,
+  Message-ID when you can.** Google's Gmail log schema lists delivery stages and "report phishing / spam" (action type 69), not opens or
+  clicks, and only `delivery` events appeared in that tenant. So the Opened and Clicked columns stay empty and the page
+  says so. For a link to a Google Doc, Sheet, Slides, Form or Drive file, **Who opened the linked Google file?** reads
+  the Drive log for views of that file from the case start until now (district-owned files only); confirm interactions with the Security investigation tool. If a search finds nothing,
   open **Why no matches?** under the results.
 
 ## Differences from the guide (please confirm before relying on them)
