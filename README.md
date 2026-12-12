@@ -8,7 +8,15 @@ buttons in the header:
 - **Phishing email**: the **Google Workspace Phishing Remediation** guide (updated 09/04/2026)
   and its decision flowchart. See [Phishing email workflow](#phishing-email-workflow).
 
-Each workflow keeps its own open case, so a phishing case and a compromise case can be open at the same time.
+Several cases can be open at once, and a phishing case and a compromise case can be worked side by side.
+
+- **Team cases (optional):** set a shared case folder and every analyst sees every case, with a lead analyst,
+  supporting analysts and a Case index Sheet. See [Team cases](#team-cases-case-teams-and-the-case-index).
+- **One decision at a time:** each step opens with a *Deciding* line that shows the question and what happens next;
+  the evidence and actions follow, and the Yes / No / Not sure answer and checklist sit at the bottom of the page.
+- **Dashboard:** case counts, response times, outcomes, attack locations and a phishing funnel, with CSV export and
+  print. See [Dashboard and reporting](#dashboard-and-reporting).
+- **Every step is recorded** in a confidential Google Sheet for each case. See [Case record](#case-record-documentation-and-ferpa).
 
 Built for K-12 IT and security staff who use Google Workspace and [GAM](https://github.com/GAM-team/GAM).
 Not affiliated with or endorsed by Google.
@@ -20,6 +28,10 @@ Not affiliated with or endorsed by Google.
 | Compromised account: detection | Compromised account: account secured? |
 |---|---|
 | ![Detection screen](docs/screenshots/compromise-detection.png) | ![Account secured screen](docs/screenshots/compromise-secure.png) |
+
+| Cases (shared with the team) | Dashboard |
+|---|---|
+| ![Cases screen](docs/screenshots/cases.png) | ![Dashboard screen](docs/screenshots/dashboard.png) |
 
 Screenshots use the built-in demo mode with sample data only.
 
@@ -94,23 +106,93 @@ every checklist change is recorded with a time and the analyst's name. **Tempora
 Audit data can contain student education records. Keep the Sheet restricted, and keep it and
 dispose of it according to board policy and your records retention schedule.
 
+## Team cases, case teams and the case index
+Several cases can be open at once, and the whole team can work them together.
+
+- **Cases page** (top of the left menu, or **Switch case** in the header): every open case with its type, age,
+  lead analyst, supporting analysts and last update, plus cases closed in the last 30 days. **Work on this case**
+  makes a case the one you are working on in its workflow. **New compromise case** / **New phishing case** start
+  another without closing anything. A case stays open until someone clicks **Close case**.
+- **Team cases** turn on when a case folder is set on the Settings page: every analyst sees every case, and several
+  analysts can work the same case at once. Each action is saved straight away and logged with the analyst's name.
+  If two saves of the same case land at the same moment, the second is refused with a message to reopen the case
+  and retry, so nobody silently overwrites a teammate. Without a case folder, each analyst sees only their own cases.
+- **Case team:** each case has a **lead analyst** (the analyst who opens it, by default) and optional **supporting
+  analysts**, both chosen from `ALLOWED_ANALYSTS`. Change them on Case setup, or click **Join as supporting analyst**.
+  The tool also records every analyst who worked the case. Roles go to the case Sheet's Summary tab and the case index.
+- **Escalation:** opening a compromise case from a phishing case links the two both ways (Linked cases).
+- **Case index (CONFIDENTIAL):** a Google Sheet with one row per case: Case ID, Type, Status, Opened, Opened by,
+  Lead analyst, Supporting analysts, Analysts who worked, Last updated, Last updated by, Closed, Closed by,
+  Linked cases, Case Sheet, Case folder and Sheet ID. It holds no account names. It is created when the first case is
+  opened, filed in the case folder in team mode, and found by its ID in the `CASE_INDEX_ID` property. Columns are
+  matched by header, so you may add your own columns to the right. The Dashboard reads it (see below).
+- **Where case state lives:** each case Sheet has a hidden `_case_state` tab that the tool uses to save its working
+  state. Do not edit or delete it. Cases opened with an earlier build are moved there automatically the next time
+  the analyst who opened them opens the tool.
+
+## Dashboard and reporting
+**Dashboard** (top of the left menu) reports on the Case index: pick a year (or the last 12 months) and a workflow.
+It shows case-level facts only (IDs, dates, analysts, counts, countries and US states), never account names or IPs.
+
+- **Totals:** cases by workflow, open now, and cases open more than 7 days (listed with the lead analyst).
+- **Cases opened per month** (stacked compromise and phishing) and **response times by month**.
+- **Response times** are medians measured from the optional **First reported** time (entered when opening a case or
+  later on Case setup), otherwise from when the case was opened:
+  - *Contain*: the first revoke sessions, password reset or suspend done in the tool.
+  - *Secure*: "Account secured?" answered Yes.
+  - *Remove message*: the phishing checklist item "Remove the message from all inboxes" ticked.
+- **Outcomes** (from the Detection and Users who interacted answers) and **compromised accounts by type**
+  (the optional Student / Staff / Other field on compromise cases).
+- **Attack locations:** countries and a US state tile map, counted from each case's own IPs after
+  **Look up these IPs** has been run. Only the country and region are stored; district and private IPs are never looked up.
+- **Phishing funnel:** recipients found by the Gmail log search, users who interacted, users who entered information,
+  and compromise cases opened from those phishing cases.
+- **Cases led per analyst** and supporting roles.
+- **Export CSV** (the filtered case rows) and **Print** (the page without the menu). Both are confidential records.
+  CSV cells that start with `=`, `+`, `-` or `@` are prefixed so spreadsheets do not run them as formulas.
+- **Rebuild index:** re-creates index rows from the case Sheets (the case folder and its subfolders in team mode,
+  settings admins only; otherwise the case Sheets the analyst owns). Rows are matched by Sheet ID, so it is safe to repeat.
+
+New index columns: Account type, First reported, Contained, Hours to contain, Secured, Hours to secure, Message removed,
+Hours to remove, Outcome, Recipients, Users who interacted, Entered information, Escalated to compromise,
+Attack locations, Flagged attack IPs. They are added to an existing index automatically. Cases opened before build
+2026-12-12h have no response times for actions taken before the update.
+
 ## Security model
 - **Execute as: User accessing the web app.** Every API call uses the analyst's own admin
   privileges, and the app holds no stored credentials. A user without the needed admin role gets
   "not authorized" from Google.
 - **Analyst list (fails closed).** Only emails in the Script Property `ALLOWED_ANALYSTS` can use the tool.
+- **Settings admins (fails closed).** Only emails in the Script Property `SETTINGS_ADMINS` can change the Settings page.
+  Access lists (`ALLOWED_ANALYSTS`, `SETTINGS_ADMINS`, `ALLOWED_DOMAINS`) and the `PROXYCHECK_KEY` can only be changed
+  in the Apps Script editor, never from the app.
 - Changes are allowed only on the account in the open compromise case, or on users listed under
   "Users who interacted" in the open phishing case. Each one requires retyping the account email.
+- **Team cases** need access to the case Sheets: analysts work cases through the case folder's sharing.
+  An analyst who cannot open a case's Sheet is told to ask the lead analyst, and nothing is changed.
+- **Case folder sharing is the trust boundary for team cases.** Anyone with edit access to the case folder can edit
+  case Sheets and the Case index, including the hidden `_case_state` tab (it shows a warning before an edit). Give the
+  folder only to staff on `ALLOWED_ANALYSTS`. The tool still checks what it reads: the state must belong to its Sheet,
+  links must be Google Docs/Drive links, accounts must be in `ALLOWED_DOMAINS`, and a case opened from the index must
+  be in the case folder and match its row.
+- **Formula-safe Sheets.** Text written to case Sheets and the index that starts with `=`, `+`, `-` or `@` (for example
+  an attacker-written email subject or file name) is stored as plain text, never run as a formula. CSV exports do the same.
+- The shared cache never lets an analyst read a case Sheet they cannot open: access is re-checked against Drive.
 
 ## Setup (about 15 minutes)
 1. Go to <https://script.google.com>, create a **New project**, and name it *Incident Remediation*.
-   (Updating an existing project? Replace `Code.gs` and `Index` only; the manifest has not changed.)
+   (Updating an existing project? Replace `Code.gs`, `Index` and the manifest. Build 2026-12-12c added the Google Drive
+   scope for filing cases in a folder, so each analyst approves the new permission once. Build 2026-12-12f adds team
+   cases: no new permission, and open cases move to the new storage by themselves. Set a case folder first if you
+   want cases shared with the team. Build 2026-12-12g moves each step's decision and checklist to the bottom of the
+   page, with a Deciding box at the top. Build 2026-12-12h adds the Dashboard (no new permission). Build 2026-12-12i
+   is a security update: install it.)
 2. **Project Settings → Show "appsscript.json" manifest file in editor**. Replace the manifest with this folder's `appsscript.json`.
 3. Replace `Code.gs` with this folder's `Code.gs`. Add an HTML file named **`Index`** and paste in `Index.html`.
 4. **Project Settings → Script Properties**. Add:
    - `ALLOWED_ANALYSTS`: for example, `tech1@yourdistrict.org,tech2@yourdistrict.org`
    - `ALLOWED_DOMAINS` (recommended): for example, `yourdistrict.org,students.yourdistrict.org`
-   - `GUIDE_URL` (optional): link to the Google Doc copy of the user guide. Adds an "Open the full guide" button to the in-app User guide.
+   - `SETTINGS_ADMINS` (recommended): the analysts who may change the in-app **Settings** page. Until it is set, Settings is read-only.
 5. The manifest already turns on the Admin SDK advanced services (`AdminDirectory`, `AdminReports`).
    If you are asked to, turn on the **Admin SDK API** in the project's Google Cloud project.
 6. **Deploy → New deployment → Web app**. Set *Execute as: User accessing the web app* and
@@ -118,12 +200,87 @@ dispose of it according to board policy and your records retention schedule.
 7. **Open the `/exec` URL directly once** and approve the permissions. Approval can fail inside a Sites embed.
 8. In Google Sites, choose **Insert → Embed → By URL**, paste the `/exec` URL, and resize the frame to full width.
    Share the Site page with IT security staff only.
-9. Before a real incident, test with a test account in a test OU.
+9. As a settings admin, open **Settings** (left menu, under Help) and set the case folder, home state and user guide link.
+10. Before a real incident, test with a test account in a test OU.
+
+## Settings page
+**Settings** (left menu, under Help) applies to everyone who uses the tool. Its values are stored as Script Properties.
+Anyone on `ALLOWED_ANALYSTS` can view it; only `SETTINGS_ADMINS` can save it.
+
+| Setting | What it does |
+|---|---|
+| Case folder | A Google Drive folder (link or ID) where each new case Sheet and the case index are filed. Setting it also turns on **team cases** (every analyst sees every case). Not set: Sheets stay in the opening analyst's My Drive and each analyst sees only their own cases. |
+| Each case in its own subfolder | On by default. Creates a subfolder named after the case ID and type (for example `PHISH-20261212-0930 Phishing email`) so exported evidence can be saved with the Sheet. |
+| District name | Shown under the app name in the header and the browser tab, and used in the notice to a phishing sender's IT staff ("[District] received an email from…"). |
+| Known district IPs | The district's own public IPs or ranges (IPv4 or IPv6, for example `192.0.2.10` or `192.0.2.0/24`), each with a label such as "Main office". Log rows from them get a **District: label** tag, also saved to the Evidence tab. They are never sent to the IP lookup service or counted as flagged, the logs can hide them, and a warning appears if one is entered as a case IP. Up to 25. |
+| Case ID prefix | Optional 2–8 letters or digits put in front of case IDs, Sheet names and subfolder names (for example `XYZ-PHISH-20261212-0930`). Useful when staff track cases for several districts. |
+| Header colour | Optional colour band across the top of the page: a preset or a custom district colour. Branding, and a quick way to tell district consoles apart. |
+| Home state | The state used for the IP lookup "Outside [state]" flag (default Michigan). Same as the `HOME_STATE` Script Property. |
+| User guide link | Link to the Google Doc copy of the user guide. Same as the `GUIDE_URL` Script Property. |
+
+About the case folder:
+- Every analyst needs Editor access to the folder (Contributor or higher on a shared drive). A **shared drive** is recommended,
+  so case records belong to the district rather than to the analyst who opened the case.
+- Limit who can open the folder: case Sheets are confidential. Folder and file names hold only the case ID and type.
+- If filing fails (for example, an analyst lacks access), the case still opens, the Sheet stays in that analyst's My Drive,
+  and the app and the case's Action log show a warning.
+- A **Case folder** button appears in the header for cases that were filed.
 
 **Admin roles needed:** user management (read, update, sign out, security settings) and Reports
 (audit logs). A super admin has all of these. A custom role works if it includes those privileges.
 
 **Demo mode:** opening `Index.html` straight in a browser runs it with sample data and no Google connection. Use it for training.
+
+## Running the tool for several districts (ISDs and shared IT staff)
+Run **one copy of the tool per district**, inside that district's own Google Workspace tenant. Each copy acts
+only in the tenant of the person signed in, keeps its case records in that district's Drive (under that district's
+records retention schedule and board policy), and has its own settings and access lists. A mistake or a
+compromised account then affects one district, not all of them. A single console for several tenants would need
+either stored cross-tenant credentials (such as a service account with domain-wide delegation in every district)
+or an app that each district must trust from outside its domain; both add risk this tool is designed to avoid.
+
+Staff who work for several districts need an admin account in each district's tenant, and should open each
+district's console while signed in with that district's account.
+
+### Per-district setup checklist
+1. Signed in with an admin account **in the district's tenant**, create the Apps Script project. Keep it in a
+   shared drive or under a district-owned account, so it does not depend on one person.
+2. Follow **Setup** above: manifest, `Code.gs`, `Index`, Script Properties (`ALLOWED_ANALYSTS`, `ALLOWED_DOMAINS`,
+   `SETTINGS_ADMINS`), Admin SDK, deploy as a web app, approve permissions.
+3. Set `ALLOWED_DOMAINS` to the district's domains. The console then shows a red warning when someone opens it
+   with an account from another domain, for example an ISD account or another district's account.
+4. On **Settings**, set the **district name**, a **case ID prefix** (for example `XYZ`, so case IDs read
+   `XYZ-PHISH-20261212-0930`), a **header colour** (a school colour, or one per district), the **case folder** and
+   the district's **known IPs**.
+5. Open `?diag=1` and confirm every check passes. Practise on a test account.
+6. If the district uses IP lookup, add that district's own `PROXYCHECK_KEY` after its approval.
+
+### A launcher page for staff
+Make one restricted Google Sites page (or a Doc) for the staff who serve several districts, listing each
+district's console link, district name and case ID prefix. Share it only with those staff. Each link opens that
+district's own copy; nothing is shared between them.
+
+### Updating several copies with clasp
+Each copy is updated separately. Google's `clasp` command-line tool can push a new build to each project
+without copy and paste (<https://github.com/google/clasp>). The outline below is a starting point; check the clasp
+documentation for the version you install, because its commands and options change between releases.
+
+1. Install Node.js, then run `npm install -g @google/clasp`.
+2. For each district account, turn on the Apps Script API at <https://script.google.com/home/usersettings>.
+3. Keep the build (`Code.gs`, `Index.html`, `appsscript.json`) in one folder, and make one folder per district
+   holding only a `.clasp.json` file:
+   ```json
+   { "scriptId": "<Script ID from the district project's Project Settings>", "rootDir": "../build" }
+   ```
+4. For each district: sign in to clasp with that district's account (`clasp login`), then in its folder run
+   `clasp push --force` (replaces the project's files and manifest).
+5. Update the existing deployment so the `/exec` link stays the same, either in the editor
+   (**Deploy → Manage deployments → Edit → New version**) or with `clasp deploy --deploymentId <ID>`.
+6. Open each district's `?diag=1` to confirm the update arrived intact. If the manifest added a permission,
+   each analyst approves it once.
+
+GAM can hold one configuration per district as well; the GAM commands the console builds work in any tenant,
+so switch to the district's GAM configuration before running them.
 
 ## IP lookup (location and VPN flags)
 Off until set up. When turned on, **Look up IP locations** (log panels) and **Look up these IPs** (Case setup) send
@@ -136,7 +293,7 @@ To turn it on:
    any student data privacy agreement requirements.
 2. Create a proxycheck.io account and copy its API key. The free tier is reported as 1,000 queries a day with a key.
 3. Add the Script Property `PROXYCHECK_KEY` with that key. Never put the key in the code.
-   Optional: set `HOME_STATE` to a two-letter state code (default `MI`). The flag then reads "Outside [that state]".
+   Optional: choose the home state on the **Settings** page (default Michigan). The flag then reads "Outside [that state]".
 4. Update `appsscript.json`. It adds the `script.external_request` scope and limits outside requests to `https://proxycheck.io/`.
    Each analyst is asked to approve the new permission once.
 
@@ -151,7 +308,7 @@ To put the guide on the Google Site:
 2. Share the Google Doc with IT security staff only (view access).
 3. In Google Sites, add a page named *User guide* → **Insert → Docs** → choose the Doc.
 4. On the console page of the Site, add a link next to the console button: “Read the user guide”.
-5. Optional: put the Google Doc link in the `GUIDE_URL` Script Property so the console links to it too.
+5. Optional: paste the Google Doc link into **User guide link** on the **Settings** page so the console links to it too.
 
 ## Maintenance note
 `Index.html` deliberately contains no code comments and no `//` (web addresses in its script are built as
@@ -166,6 +323,9 @@ fingerprints in `Code.gs` (`INDEX_SHA256`, `INDEX_LENGTH`, `INDEX_LINE_HASHES`) 
 - The Admin SDK can only turn 2SV off as a whole, which removes every method. To remove a single
   attacker-added method, use the Admin console.
 - **Blocked addresses** must be removed from inside the user's own Gmail settings, as the guide says.
+- The screen does not refresh by itself when a teammate changes a case you have open. Go to **Cases** and click
+  **Go to case** to load the latest. Very large cases (many affected users and notes) skip the fast cache and load a
+  little slower.
 - Up to 5,000 events are loaded per log. Narrow the window if the tool shows a truncation warning.
 - Phishing searches read up to 20,000 domain events per search. The Gmail event and parameter names used for
   matching (`rfc2822_message_id`, `subject`, `source.address`) and for the interaction counts have not yet been
