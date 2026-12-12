@@ -165,7 +165,7 @@
 <div id="demo" class="demo" hidden>Demo mode: sample data only. This page is not connected to Google Workspace and makes no changes.</div>
 <div class="wrap">
   <nav id="nav"></nav>
-  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-12l)</span></p></main>
+  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-12n)</span></p></main>
 </div>
 <div id="modal"></div>
 
@@ -541,7 +541,7 @@ const GUIDE_HTML = `<h3 id="g-overview">Overview</h3>
 <tr id="g-p-9"><td>9</td><td>Learn something</td><td>What let the email through, and what would improve detection or prevention. Copy the summary for the ticket, then close the case.</td></tr>
 </table>
 <ul>
-<li><b>How the search works:</b> the Reports API cannot search for one message, so the console reads the domain’s Gmail (or Calendar) log for the window, up to 20,000 events or about 4 minutes, and keeps the matching events. If it says it stopped early, shorten the window and search again, or use the Admin console’s Security investigation tool.</li>
+<li><b>How the search works:</b> the Reports API cannot search for one message, so the console reads the domain’s Gmail (or Calendar) log for the window, up to 100,000 events or about 4 minutes (reading several parts of the window at once), and keeps the matching events. If it says it stopped early, shorten the window and search again, or use the Admin console’s Security investigation tool.</li>
 <li><b>Interaction columns</b> are sorted from Google’s event names (for example, names that mention click, attachment, reply, open or delivery). Check <b>all parameters</b> before acting on a count.</li>
 <li><b>Revoke sessions and Reset password</b> work only for users on the Users who interacted list, and ask you to retype that user’s email.</li>
 <li><b>Open compromise case</b> switches to the Compromised account workflow with the user, window and suspicious IPs filled in, and links the two case logs. Close any open compromise case first.</li>
@@ -930,8 +930,10 @@ function bindCase(){
   };
   const save = document.getElementById('uSave');
   if (save) save.onclick = async () => {
+    if (save.disabled) return;
+    const label = save.textContent; save.disabled = true; save.textContent = 'Saving…';
     try { S.c = await run('updateCaseWindow', { ips: parseIps(uIps.value), start: new Date(uStart.value).toISOString(), end: new Date(uEnd.value).toISOString(), firstReported: isoOrBlank(uFirst.value), ...(window.uAcct ? { acctType: uAcct.value } : {}) });
-      S.logs = {}; toast('Saved. Reload logs to apply.'); render(); } catch(e){ fail(e); }
+      S.logs = {}; toast('Saved. Reload logs to apply.'); render(); } catch(e){ save.disabled = false; save.textContent = label; fail(e); }
   };
   const close = document.getElementById('cClose');
   if (close) close.onclick = () => confirmModal({ title:'Close this case?', body:CLOSE_BODY, btn:'Close case', onOk: async () => {
@@ -1155,7 +1157,7 @@ function logsView(key){
     <button class="btn sm" data-evid="${esc(key)}">Save selected to evidence</button>
     <span class="note">${counts}</span></div>`;
   if (K.domain && L.note) h += `<div class="warn">${esc(L.note)}</div>`;
-  if (K.domain && L.truncated) h += `<div class="warn">The search stopped ${L.stoppedForTime ? 'at the time limit' : 'after 20,000 events'} before reaching the end of the window${L.coverage != null ? ' (about ' + esc(L.coverage) + '% of the window was searched)' : ''}, so some matches may be missing. Shorten the search window on <a href="#" data-go="pcase">Case setup</a> and search again, or use the Admin console’s Security investigation tool.</div>`;
+  if (K.domain && L.truncated) h += `<div class="warn">The search stopped ${L.stoppedForTime ? 'at the time limit' : 'after ' + Number(L.cap || 20000).toLocaleString() + ' events'} before reaching the end of the window${L.coverage != null ? ' (about ' + esc(L.coverage) + '% of the window was searched)' : ''}, so some matches may be missing. Shorten the search window on <a href="#" data-go="pcase">Case setup</a> and search again, or use the Admin console’s Security investigation tool.</div>`;
   else if (L.truncated) h += `<div class="warn">Only the first 5,000 events were loaded. Narrow the case window to see the rest.</div>`;
   if (K.domain && L.matched > L.rows.length) h += `<div class="warn">Showing the first ${L.rows.length} of ${L.matched} matches.</div>`;
   if (lookedUp) h += '<p class="note" style="margin:6px 0 0">IP locations are approximate. Mobile carrier and school-network IPs can show a neighboring state; confirm before acting on a flag alone.</p>';
@@ -1322,8 +1324,10 @@ function bindPhishCase(){
   };
   const save = document.getElementById('uSave');
   if (save) save.onclick = async () => {
+    if (save.disabled) return;
+    const label = save.textContent; save.disabled = true; save.textContent = 'Saving…';
     try { S.c = await run('updateCaseWindow', { ips: parseIps(uIps.value), start: new Date(uStart.value).toISOString(), end: new Date(uEnd.value).toISOString(), firstReported: isoOrBlank(uFirst.value), ...(window.uAcct ? { acctType: uAcct.value } : {}) });
-      S.logs = {}; toast('Saved. Search and reload logs to apply.'); render(); } catch(e){ fail(e); }
+      S.logs = {}; toast('Saved. Search and reload logs to apply.'); render(); } catch(e){ save.disabled = false; save.textContent = label; fail(e); }
   };
   const close = document.getElementById('cClose');
   if (close) close.onclick = () => confirmModal({ title:'Close this phishing case?', body:CLOSE_BODY, btn:'Close case', onOk: async () => {

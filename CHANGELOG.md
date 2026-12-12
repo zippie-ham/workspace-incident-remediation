@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased (build 2026-12-12l)
+## Unreleased (build 2026-12-12n)
+- The parallel domain search reads up to 100,000 events (was 20,000); the 4-minute stop still applies. The
+  one-page-at-a-time fallback keeps 20,000.
 Speed fixes. Replace `Code.gs`, `Index` and `appsscript.json`; no new permission.
+- Case setup's **Save changes** saves once: the button is disabled while saving, a Save with nothing changed does
+  nothing, and the Summary tab is updated in one read and one write.
 - Domain Gmail and Calendar searches read the window in up to 6 slices at the same time, with the analyst's own
   sign-in. The manifest allows `https://admin.googleapis.com/` for this. Without it, the search falls back to one
   page at a time and the page says so. Google's "slow down" answers are retried. Events at slice edges are counted
