@@ -21,6 +21,13 @@ Several cases can be open at once, and a phishing case and a compromise case can
 Built for K-12 IT and security staff who use Google Workspace and [GAM](https://github.com/GAM-team/GAM).
 Not affiliated with or endorsed by Google.
 
+### Intro video (about 3 minutes)
+
+[![Intro video: Workspace Incident Remediation](docs/video/intro-poster.png)](docs/video/intro.mp4)
+
+A tour of both workflows, team cases and the dashboard, recorded in demo mode with sample data only. It has captions
+and no sound. Click the picture to open the video ([`docs/video/intro.mp4`](docs/video/intro.mp4)).
+
 | Phishing: recipients and interaction | Phishing: users who interacted |
 |---|---|
 | ![Determine scope screen](docs/screenshots/phishing-scope.png) | ![Users who interacted screen](docs/screenshots/phishing-users.png) |
