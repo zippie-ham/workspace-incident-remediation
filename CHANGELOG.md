@@ -1,0 +1,83 @@
+# Changelog
+
+## Unreleased (build 2026-12-12i)
+Security review of the day's changes:
+- Formula injection: text written to case Sheets and the Case index (Summary, Action log, Notes, Decisions, Users who
+  interacted, Evidence, IP lookups) that starts with = + - @ is now stored as text. Before, an attacker-written email
+  subject or file name saved to a case could run as a Sheets formula (for example IMPORTXML) when the Sheet was opened.
+- Case state from the shared `_case_state` tab is validated on every read (must match its Sheet, Google-only links,
+  district accounts only, valid IPs). Links shown in the page are allowed only to Google addresses, so an
+  edited index or state cannot plant a javascript: link.
+- Opening a case from the index now checks that its Sheet is in the case folder and matches the row.
+- The shared script cache re-checks each analyst's Drive access, so it cannot be used to read a case Sheet the
+  analyst cannot open.
+- Rebuild index (no case folder) only reads case Sheets the analyst owns, not Sheets shared with them.
+- The `_case_state` tab is protected with a warning before edits.
+
+## Build 2026-12-12h
+- New **Dashboard** (left menu): totals, open cases and cases open over 7 days, cases per month, median response
+  times (contain, secure, remove message) overall and by month, outcomes, compromised accounts by type, attack
+  locations (countries and a US state tile map), phishing funnel, and cases led per analyst. Year and workflow filters.
+- **Export CSV** (formula-safe) and **Print** for the dashboard; **Rebuild index** re-creates index rows from the
+  case Sheets (settings admins in team mode).
+- Optional **First reported** time and **Account type** (Student / Staff / Other) when opening a case or on Case setup.
+- The tool now records the first containment action, "Account secured? Yes", message removal, phishing recipient
+  counts and the country/region of looked-up case IPs, and adds 15 reporting columns to the Case index.
+- Notifications stack instead of overlapping (at most three at a time).
+
+## Build 2026-12-12g
+- Step pages: decision questions and the checklist moved to the bottom of each step, just above Findings / notes
+  and the Next button, so you review evidence and take actions first, then answer without scrolling back up.
+- New **Deciding** box at the top of each step: the question(s) the step settles, your answer, what to do next and
+  checklist progress, with a **↓ Answer and checklist** jump button. Answer hints now say "above" where they
+  point to action panels.
+
+## Build 2026-12-12f
+- Team cases: several cases can be open at once. New **Cases** page (left menu and **Switch case** in the header)
+  lists open cases and cases closed in the last 30 days; **Work on this case** switches to one. When a case folder
+  is set, every analyst sees every case and several analysts can work one case at the same time.
+- Case team: lead analyst and supporting analysts (from ALLOWED_ANALYSTS), set on Case setup or with
+  **Join as supporting analyst**. Every analyst who worked a case is recorded. Written to the case Sheet Summary.
+- New **Case index (CONFIDENTIAL)** Sheet with one row per case (status, dates, analysts, linked cases, links;
+  no account names), for reporting. Filed in the case folder in team mode.
+- Case working state moves from each analyst's user properties into a hidden `_case_state` tab in the case Sheet.
+  Saves use a lock and a revision check so two analysts never overwrite each other. Open cases from earlier
+  builds move over automatically.
+- **Close case** now marks the case closed for the whole team (Closed / Closed by in the Summary and index).
+- Escalating a phishing user no longer requires closing your current compromise case; both cases record the link.
+- Case IDs opened in the same minute get -2, -3, … so they stay unique across the team.
+
+## Build 2026-12-12e
+- Settings, Branding: optional case ID prefix (XYZ-CASE-…, XYZ-PHISH-…, also in Sheet and subfolder names) and
+  header colour (preset or custom district colour).
+- Red banner when the signed-in account's domain is not on ALLOWED_DOMAINS (wrong district's console or account).
+- README: running one copy per district, per-district checklist, launcher page and updating copies with clasp.
+- Settings: district name (header, browser tab and the notice to a sender's IT staff) and known district IPs
+  (IPv4/IPv6 addresses or ranges with labels). District IPs are tagged in every log and in Evidence, never sent
+  to the IP lookup service, never counted as flagged, can be hidden, and are warned about if entered as case IPs.
+- New Settings page (left menu, under Help): case folder in Google Drive with an optional subfolder per case,
+  home state for IP flags, and user guide link. Viewable by all analysts; only SETTINGS_ADMINS can save.
+  Access lists and the IP lookup key stay in Script Properties only.
+- New case Sheets are filed in the case folder (each in its own subfolder by default). If filing fails, the case
+  still opens in the analyst's My Drive with a warning. Filed cases get a Case folder button in the header.
+- appsscript.json adds the Google Drive scope (each analyst approves once). Diagnostics check the case folder.
+- Phishing step 8 (Site takedown): save the phishing page URL to the case (stored as text, never opened) and
+  get the Google Safe Browsing report form values to copy: report type, threat type, URL and an
+  "Additional details" text under 800 characters. The URL is added to the case Sheet Summary and case summary.
+- Phishing step 7 (Communicate & block sender): new "How to create the compliance rule" section with Admin
+  console steps for a content compliance rule that quarantines the sender, plus copy buttons for the sender,
+  @domain and suggested temporary and permanent rule names. Matching section added to the user guide.
+- Name changed to "Workspace Incident Remediation" in the user guide, READMEs, LICENSE and Code.gs header.
+
+## v1.0.0 (2026-12-11)
+First public release (build 2026-12-11h).
+
+- Compromised account workflow: login, user, OAuth, Drive, Gmail, Calendar, Chat and Takeout audit logs;
+  revoke sessions, reset password, suspend and unsuspend; app passwords, 2-Step Verification and OAuth tokens;
+  GAM command builder with safety checks; sensitive data review.
+- Phishing email workflow: domain-wide Gmail and Calendar log search by Message-ID or sender and subject;
+  recipients and interaction table; users who interacted with revoke and reset; one-click escalation to a
+  linked compromise case; GAM commands for message, calendar and Drive clean-up; sender and takedown steps.
+- IP lookup (optional): VPN, proxy, TOR, hosting and outside-home-state flags through proxycheck.io.
+- Case record in a confidential Google Sheet per case; in-app user guide; demo mode.
+- Diagnostics page (`?diag=1`) that confirms the files were pasted intact and names damaged lines.
