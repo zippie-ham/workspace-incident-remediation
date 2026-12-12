@@ -21,6 +21,10 @@ Not affiliated with or endorsed by Google.
 |---|---|
 | ![Detection screen](docs/screenshots/compromise-detection.png) | ![Account secured screen](docs/screenshots/compromise-secure.png) |
 
+| Cases (shared with the team) | Dashboard |
+|---|---|
+| ![Cases screen](docs/screenshots/cases.png) | ![Dashboard screen](docs/screenshots/dashboard.png) |
+
 Screenshots use the built-in demo mode with sample data only.
 
 ## Files
