@@ -48,7 +48,7 @@
   nav .foot{padding:16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px}
   .demo{background:var(--warn-bg);color:var(--warn);padding:6px 20px;font-size:13px;border-bottom:1px solid #f0dca8}
   .wrap{display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 54px)}
-  nav{border-right:1px solid var(--line);background:var(--panel);padding:10px 0;overflow:auto}
+  nav{border-right:1px solid var(--line);background:var(--panel);padding:10px 0;overflow-y:auto;overscroll-behavior:contain;position:sticky;top:var(--hdr,54px);align-self:start;height:calc(100vh - var(--hdr,54px))}
   nav button{display:flex;width:100%;text-align:left;gap:8px;align-items:center;border:0;background:none;padding:8px 16px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
   nav button:hover{background:#eef2f8}
   nav button.on{background:#e3ecfa;font-weight:600}
@@ -152,7 +152,7 @@
   .spin{display:inline-block;width:14px;height:14px;border:2px solid #c6cfdd;border-top-color:var(--accent);border-radius:50%;animation:s 0.8s linear infinite;vertical-align:-2px}
   @keyframes s{to{transform:rotate(360deg)}}
   .pw{font:18px ui-monospace,Consolas,monospace;background:#f3f5f8;padding:10px;border-radius:6px;text-align:center;letter-spacing:.05em;user-select:all}
-  @media (max-width:820px){.wrap{grid-template-columns:1fr}nav{border-right:0;border-bottom:1px solid var(--line);max-height:220px}.grid2{grid-template-columns:1fr}}
+  @media (max-width:820px){.wrap{grid-template-columns:1fr}nav{border-right:0;border-bottom:1px solid var(--line);max-height:220px;position:static;height:auto}.grid2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -165,7 +165,7 @@
 <div id="demo" class="demo" hidden>Demo mode: sample data only. This page is not connected to Google Workspace and makes no changes.</div>
 <div class="wrap">
   <nav id="nav"></nav>
-  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-12p)</span></p></main>
+  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-12v)</span></p></main>
 </div>
 <div id="modal"></div>
 
@@ -541,7 +541,7 @@ const GUIDE_HTML = `<h3 id="g-overview">Overview</h3>
 <tr id="g-p-9"><td>9</td><td>Learn something</td><td>What let the email through, and what would improve detection or prevention. Copy the summary for the ticket, then close the case.</td></tr>
 </table>
 <ul>
-<li><b>How the search works:</b> the Reports API cannot search for one message, so the console reads the domain’s Gmail (or Calendar) log for the window, up to 100,000 events or about 4 minutes (reading several parts of the window at once), and keeps the matching events. If it says it stopped early, shorten the window and search again, or use the Admin console’s Security investigation tool.</li>
+<li><b>How the search works:</b> the Reports API cannot search for one message, so the console reads the domain’s Gmail (or Calendar) log for the window, up to 300,000 events or about 4 minutes (reading several parts of the window at once), and keeps the matching events. This log records deliveries and “Report phishing / spam”, not opens or link clicks. For a link to a Google file, use <b>Who opened the linked Google file?</b>, which reads the Drive log for views of that file; for other links, use the Security investigation tool. If it says it stopped early, shorten the window and search again, or use the Admin console’s Security investigation tool.</li>
 <li><b>Interaction columns</b> are sorted from Google’s event names (for example, names that mention click, attachment, reply, open or delivery). Check <b>all parameters</b> before acting on a count.</li>
 <li><b>Revoke sessions and Reset password</b> work only for users on the Users who interacted list, and ask you to retype that user’s email.</li>
 <li><b>Open compromise case</b> switches to the Compromised account workflow with the user, window and suspicious IPs filled in, and links the two case logs. Close any open compromise case first.</li>
@@ -813,11 +813,29 @@ function renderNav(){
   html += S.kind === 'phish'
     ? `<div class="foot">Workflow: Google Workspace Phishing Remediation guide, updated ${PHISH_GUIDE_DATE}<br><br>${helpLink('g-psteps', 'Phishing steps')} &nbsp; ${helpLink('g-quick', 'Quick reference')}</div>`
     : `<div class="foot">Workflow: Google Workspace User Compromise Remediation guide, updated ${GUIDE_DATE}<br><br>${helpLink('g-quick', 'Quick reference')}</div>`;
+  const keep = nav.scrollTop;
   nav.innerHTML = html;
+  nav.scrollTop = keep;
   nav.querySelectorAll('button[data-step]').forEach(b => b.onclick = () => { if (!b.disabled) go(b.dataset.step); });
+  const on = nav.querySelector('button.on');
+  if (on){
+    if (on.offsetTop < nav.scrollTop) nav.scrollTop = on.offsetTop - 8;
+    else if (on.offsetTop + on.offsetHeight > nav.scrollTop + nav.clientHeight) nav.scrollTop = on.offsetTop + on.offsetHeight - nav.clientHeight + 8;
+  }
 }
+function fitNav(){
+  const hd = document.querySelector('header'), nav = document.getElementById('nav'); if (!hd || !nav) return;
+  document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px');
+  if (getComputedStyle(nav).position !== 'sticky'){ nav.style.height = ''; return; }
+  const top = Math.max(nav.getBoundingClientRect().top, hd.offsetHeight);
+  nav.style.height = Math.max(200, window.innerHeight - top) + 'px';
+}
+if (window.ResizeObserver) new ResizeObserver(fitNav).observe(document.querySelector('header'));
+window.addEventListener('resize', fitNav);
+window.addEventListener('scroll', fitNav, { passive:true });
+fitNav();
 
-function go(id){ S.step = id; render(); window.scrollTo(0,0); }
+function go(id){ S.step = id; render(); window.scrollTo(0,0); fitNav(); }
 
 function render(){
   renderMeta(); renderNav();
@@ -1353,9 +1371,11 @@ function messageCard(){
     '<b>Window</b><span>' + esc(fmt(c.start)) + ' → ' + esc(fmt(c.end)) + '</span></div>';
 }
 
-const INTERACT = [['delivered','Delivered'],['opened','Opened'],['clicked','Clicked link'],['attachment','Attachment'],['replied','Replied / forwarded'],['other','Other']];
+const INTERACT = [['delivered','Delivered'],['opened','Opened'],['clicked','Clicked link'],['attachment','Attachment'],['replied','Replied / forwarded'],['reported','Reported phishing / spam'],['other','Other']];
 function interactionOf(e){
   const n = String(e.name || '').toLowerCase(), keys = Object.keys(e.params || {}).join(' ').toLowerCase();
+  const at = Object.keys(e.params || {}).find(k => /(^|[.])action_type$/.test(k) && !/post_delivery/.test(k));
+  if (at && String(e.params[at]) === '69') return 'reported';
   if (/click/.test(n) || /link_click/.test(keys)) return 'clicked';
   if (/attach|download/.test(n)) return 'attachment';
   if (/repl|forward/.test(n)) return 'replied';
@@ -1367,7 +1387,7 @@ function userSummary(rows){
   const m = {};
   rows.forEach(r => {
     const u = String(r.actor || '').toLowerCase(); if (!u) return;
-    const x = m[u] = m[u] || { email:u, delivered:0, opened:0, clicked:0, attachment:0, replied:0, other:0, names:{} };
+    const x = m[u] = m[u] || { email:u, delivered:0, opened:0, clicked:0, attachment:0, replied:0, reported:0, other:0, names:{} };
     r.events.forEach(e => { x[interactionOf(e)]++; x.names[e.name] = 1; });
   });
   const act = x => x.clicked + x.attachment + x.replied;
@@ -1386,6 +1406,8 @@ function phishSearchView(){
     h += '<h3>Recipients and interaction</h3><div class="card">' +
       '<p style="margin-top:0"><b>' + us.filter(x => x.email !== sender).length + '</b> user(s) in the results; <b class="ipbad">' + interacted + '</b> with a link click, attachment download, or reply.</p>' +
       '<p class="note">Columns are sorted from Google’s event names (shown in the Events column). Confirm with “all parameters” in the table above before acting on a count.</p>';
+    const noClicks = L.rows.length && L.rows.every(r => r.events.every(e => !['opened','clicked','attachment','replied'].includes(interactionOf(e))));
+    if (noClicks) h += '<div class="warn"><b>This log shows deliveries, not clicks.</b> Google’s Gmail log, as this tool reads it, lists delivery stages and “Report phishing / spam” but not opens, link clicks or downloads, so an empty column does <b>not</b> mean nobody clicked. If the email linked to a Google file, use <a href="#fvBox">Who opened the linked Google file?</a> below. For other links, check the Admin console’s Security investigation tool and ask the recipients. Put anyone who may have clicked on the <a href="#" data-go="pusers">Users who interacted</a> list.</div>';
     if (us.length){
       h += '<div class="tablewrap"><table class="ux"><tr><th>User</th>' + INTERACT.map(p => '<th>' + esc(p[1]) + '</th>').join('') + '<th>Events</th><th></th></tr>' +
         us.map(x => {
@@ -1399,7 +1421,56 @@ function phishSearchView(){
     }
     h += '<p class="note">“Add” puts the user on the <a href="#" data-go="pusers">Users who interacted</a> list (district domains only).</p></div>';
   }
+  return h + fileViewsView();
+}
+
+function fileViewsView(){
+  const F = S.logs.fv, pu = S.c.portalUrl || '';
+  const dflt = S.c.fileLink || (/^https:[/][/](docs|drive)[.]google[.]com[/]/.test(pu) ? pu : '');
+  let h = '<h3 id="fvBox">Who opened the linked Google file?</h3><div class="card"><p style="margin-top:0">If the email linked to a Google Doc, Sheet, Slides, Form or Drive file, paste the link. ' +
+    'The Drive log shows who viewed, edited or downloaded that file from the case start until now: evidence of a click that the Gmail log does not record.</p>' +
+    '<div class="row"><input type="text" id="fvLink" value="' + esc(dflt) + '" placeholder="https:&#47;&#47;docs.google.com/document/d/…" style="flex:1;min-width:260px">' +
+    '<button class="btn sm" id="fvGo">' + (F && F.rows ? 'Search again' : 'Search Drive log') + '</button></div>' +
+    '<p class="note">Works for files owned by the district. Activity on a file owned by an outside account is not in the district’s Drive log; use the Security investigation tool and ask the recipients.</p>';
+  if (!F) return h + '</div>';
+  if (F.loading) return h + '<span class="spin"></span> Searching the Drive log…</div>';
+  if (F.error) return h + '<div class="err">' + esc(F.error) + '</div></div>';
+  const recips = new Set(((S.logs['gmail*'] || {}).rows || []).map(r => String(r.actor || '').toLowerCase()));
+  const m = {};
+  F.rows.forEach(r => {
+    const u = String(r.actor || '').toLowerCase(); if (!u) return;
+    const x = m[u] = m[u] || { email:u, view:0, edit:0, download:0, other:0, first:r.time, names:{} };
+    r.events.forEach(e => { const n = String(e.name || '').toLowerCase(); x.names[n] = 1;
+      if (/view|preview/.test(n)) x.view++; else if (/edit|change|create|upload/.test(n)) x.edit++; else if (/download|print|copy/.test(n)) x.download++; else x.other++; });
+    if (String(r.time) < String(x.first)) x.first = r.time;
+  });
+  const us = Object.values(m).sort((a, b) => String(a.first).localeCompare(String(b.first)));
+  h += '<p class="note">' + (F.title ? 'File: <b>' + esc(F.title) + '</b>. ' : '') + esc(F.count) + ' Drive event(s) for file ID <code>' + esc(F.fileId) + '</code>, ' + us.length + ' user(s), from ' + esc(fmt(F.from || S.c.start)) + ' to ' + esc(fmt(F.until || F.pulled)) + '.</p>';
+  if (F.truncated) h += '<div class="warn">Only the first 10,000 Drive events were read. Shorten the window on <a href="#" data-go="pcase">Case setup</a>.</div>';
+  if (F.mode === 'scan') h += '<div class="warn">Google’s file filter returned nothing, but your own Drive events include this file, so every Drive event from the case start was read and matched here' + (F.check && F.check.scanComplete === false ? ' (the scan stopped early, so the list may be incomplete)' : '') + '.</div>';
+  if (F.check) h += fvCheckHelp(F.check, us.length);
+  if (!us.length) return h + '<p class="note">No Drive activity on this file in that time. Check that the link is the one in the email, that the case start on <a href="#" data-go="pcase">Case setup</a> is before the email arrived, and whether the file is owned outside the district. Very recent views can take a while to reach Google’s Drive log; search again later.</p></div>';
+  h += '<div class="tablewrap"><table class="ux"><tr><th>User</th><th>First seen</th><th>Viewed</th><th>Edited</th><th>Downloaded / printed / copied</th><th>Other</th><th>Events</th><th></th></tr>' +
+    us.map(x => {
+      const own = x.email === F.owner, opened = !own && (x.view + x.download) > 0;
+      return '<tr class="' + (opened ? 'mal' : '') + '"><td style="word-break:break-all">' + esc(x.email) + (own ? ' <span class="pill">owner</span>' : '') + (recips.has(x.email) ? ' <span class="pill">got the email</span>' : '') + '</td>' +
+        '<td style="white-space:nowrap">' + esc(fmt(x.first)) + '</td><td' + (opened && x.view ? ' class="ipbad"' : '') + '>' + (x.view || '') + '</td><td>' + (x.edit || '') + '</td><td' + (x.download && !own ? ' class="ipbad"' : '') + '>' + (x.download || '') + '</td><td>' + (x.other || '') + '</td>' +
+        '<td class="note">' + esc(Object.keys(x.names).join(', ')) + '</td>' +
+        '<td><div class="acts">' + (own ? '' : onAffected(x.email) ? '<span class="pill">on list</span>' : '<button class="btn sm" data-paff="' + esc(x.email) + '">Add</button>') + '</div></td></tr>';
+    }).join('') + '</table></div><p class="note">A view means the user opened the file, usually by clicking the link. “Got the email” marks users found in the Gmail search above. “Add” puts the user on the <a href="#" data-go="pusers">Users who interacted</a> list.</p></div>';
   return h;
+}
+
+function fvCheckHelp(k, found){
+  let why;
+  if (k.error) why = 'Your own Drive events could not be read: ' + esc(k.error);
+  else if (k.matched && found) why = 'Your own Drive events include this file, and the full scan found it.';
+  else if (k.matched) why = 'Your own Drive events include this file, but the full scan did not finish' + (k.scanError ? ': ' + esc(k.scanError) : '') + '.';
+  else if (!k.count) why = 'You have no Drive events at all since ' + esc(fmt(k.from)) + '. Google has not logged any of your recent Drive activity yet, so this is most likely a delay. Search again later.';
+  else why = 'Your own Drive log has ' + esc(k.count) + ' event(s) since ' + esc(fmt(k.from)) + ', the newest at ' + esc(fmt(k.newest)) + ', and none is for this file. If you opened the file before that newest event, Google did not log your view, so the file is almost certainly owned outside the district (check <b>Share</b> or <b>File → Details → Owner</b> in the file). The district’s logs cannot show who opened an outside file. Instead: open the file’s <b>File → Version history</b> to see who edited it (it lists edits, not views; “anonymous users” are people the owner cannot identify), add any district users you find to <a href="#" data-go="pusers">Users who interacted</a>, check the Admin console’s Security investigation tool, and ask the recipients. If you opened the file after that newest event, the log may not have caught up yet.';
+  const rec = (k.recent || []).map(r => '<tr><td style="white-space:nowrap">' + esc(fmt(r.time)) + '</td><td>' + esc(r.name) + '</td><td style="word-break:break-all">' + esc(r.title) + '</td><td>' + (r.match ? 'yes' : '') + '</td></tr>').join('');
+  return '<details class="card" style="margin:8px 0"><summary><b>Why no matches?</b> Check of your own Drive events</summary><p class="note">' + why + '</p>' +
+    (rec ? '<div class="tablewrap"><table class="ux"><tr><th>Time</th><th>Event</th><th>File</th><th>This file?</th></tr>' + rec + '</table></div><p class="note">Your 8 newest Drive events. Only your own activity is checked.</p>' : '') + '</details>';
 }
 
 function phishCalView(){
@@ -2004,6 +2075,14 @@ function bindStep(st){
     try { logs[key] = K.domain ? await run('searchPhish', K.app) : await run('getActivities', K.app, K.user); } catch(e){ logs[key] = { error: String(e) }; }
     render();
   });
+  const fvGo = document.getElementById('fvGo');
+  if (fvGo) fvGo.onclick = async () => {
+    const link = document.getElementById('fvLink').value.trim();
+    if (!link) return toast('Paste the Google file link from the email first.');
+    S.logs.fv = { loading:true }; render();
+    try { S.logs.fv = await run('searchFileViews', link); S.c.fileLink = link; S.c.fileId = S.logs.fv.fileId; } catch(e){ S.logs.fv = { error: String(e) }; }
+    render();
+  };
   main.querySelectorAll('[data-only]').forEach(cb => cb.onchange = () => { S.onlyBad[cb.dataset.only] = cb.checked; render(); });
   main.querySelectorAll('[data-onlyflag]').forEach(cb => cb.onchange = () => { S.onlyFlag[cb.dataset.onlyflag] = cb.checked; render(); });
   main.querySelectorAll('[data-hidedist]').forEach(cb => cb.onchange = () => { S.hideDist[cb.dataset.hidedist] = cb.checked; render(); });
@@ -2100,7 +2179,7 @@ const Mock = (() => {
   const pdom = {
     gmail: [ev(t(10), '', 'delivery', pm, 'staff.a@example.org'), ev(t(10), '', 'delivery', pm, 'staff.b@example.org'), ev(t(10), '', 'delivery', pm, 'staff.c@example.org'),
             ev(t(9.5), good, 'open', pm, 'staff.b@example.org'), ev(t(9.4), good, 'link_click', Object.assign({ 'message_info.link_domain':'payroll-update.example.com' }, pm), 'staff.b@example.org'),
-            ev(t(9), '198.51.100.21', 'open', pm, 'staff.c@example.org')],
+            ev(t(9), '198.51.100.21', 'open', pm, 'staff.c@example.org'), ev(t(8.5), '', 'delivery', Object.assign({ 'message_info.action_type':69 }, pm), 'staff.a@example.org')],
     calendar: [ev(t(10), '', 'create_event', { event_id:'phishevent789', event_title:'Action required: payroll update', organizer_calendar_id:'payroll-notice@example.net' }, 'staff.a@example.org')]
   };
   const L = (k, step, action, detail, acct) => { const c = cs[K(k)]; if (!c) return; touch(c); logOf(c.caseId).push([new Date().toLocaleString(), ME, step, action, acct || c.email || '', detail || '', 'OK (demo)']); };
@@ -2169,6 +2248,11 @@ const Mock = (() => {
       if (op === 'remove') c.affected = c.affected.filter(a => a.email !== email);
       if (op === 'entered' || op === 'notEntered') cur.entered = op === 'entered';
       L('phish', 'Users who interacted', op, '', email); return c; },
+    searchFileViews: link => { const m = String(link).match(/[/]d[/]([A-Za-z0-9_-]{10,})/) || String(link).match(/^([A-Za-z0-9_-]{10,})$/); if (!m) throw new Error('Paste the Google Docs, Sheets, Slides, Forms or Drive link from the email. It contains /d/ followed by the file ID.');
+      cs.phish.fileId = m[1]; cs.phish.fileLink = link; L('phish', 'Determine scope', 'Searched Drive log for the linked file', 'File ID ' + m[1]);
+      const dv = (h, n, u) => ev(t(h), '', n, { doc_id:m[1], doc_title:'Payroll update form', owner:'compromised.staff@example.org' }, u);
+      const rows = [dv(10.5, 'create', 'compromised.staff@example.org'), dv(9.4, 'view', 'staff.b@example.org'), dv(9.3, 'view', 'staff.b@example.org'), dv(9.2, 'download', 'staff.b@example.org'), dv(8, 'view', 'staff.d@example.org')];
+      return { fileId:m[1], title:'Payroll update form', owner:'compromised.staff@example.org', rows, count:rows.length, truncated:false, from:cs.phish.start, until:new Date().toISOString(), pulled:new Date().toISOString() }; },
     searchPhish: app => { const rows = pdom[app].map(r => ({ ...r, malicious:false })); if (app === 'gmail') cs.phish.recipients = new Set(rows.map(r => r.actor)).size; L('phish', 'Determine scope', 'Searched domain ' + app + ' log');
       return { app, rows, matched:rows.length, scanned:4210, truncated:false, stoppedForTime:false, pulled:new Date().toISOString() }; },
     updateCaseWindow: (i, k) => { Object.assign(cs[K(k)], i); return cs[K(k)]; },
