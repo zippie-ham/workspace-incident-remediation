@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased (build 2026-12-12n)
+## Unreleased (build 2026-12-12p)
+- Sender search fixed for Gmail logs with no sender field (seen in a live tenant: only `message_info.*` and
+  `event_info.*` fields). When an event has no sender field, the sender address is looked for in any of its fields.
+  Events that do have a sender field still need an exact match.
+- **Why no matches?** says which details were searched and suggests the Message-ID when the log has it.
+
+## Build 2026-12-12o (not released separately)
+- A domain search that finds nothing shows **Why no matches?**: the field and event names seen in the first 3,000
+  events and how many had a Message-ID field. Names only, never values, addresses or message content.
 - The parallel domain search reads up to 100,000 events (was 20,000); the 4-minute stop still applies. The
   one-page-at-a-time fallback keeps 20,000.
 Speed fixes. Replace `Code.gs`, `Index` and `appsscript.json`; no new permission.

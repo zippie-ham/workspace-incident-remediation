@@ -165,7 +165,7 @@
 <div id="demo" class="demo" hidden>Demo mode: sample data only. This page is not connected to Google Workspace and makes no changes.</div>
 <div class="wrap">
   <nav id="nav"></nav>
-  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-12n)</span></p></main>
+  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-12p)</span></p></main>
 </div>
 <div id="modal"></div>
 
@@ -739,6 +739,17 @@ function queueSave(fn, args, undo){
   });
 }
 
+function fieldsHelp(f){
+  const list = a => (a || []).map(x => `<code>${esc(x[0])}</code> (${esc(x[1])})`).join(', ');
+  return `<details class="note" style="margin:8px 0"><summary><b>Why no matches?</b> Field names seen in the log</summary>
+    <p>The search matched by <b>${esc(f.searchedBy)}</b>. In the first ${esc(f.sampled)} events read, <b>${esc(f.withMessageId)}</b> had a Message-ID field.
+    ${f.searchedBy === 'Message-ID'
+      ? (f.withMessageId ? 'Check that the Message-ID on Case setup is copied exactly from “Show original”, without the &lt; &gt; brackets.' : 'The log may name the Message-ID field differently from what the tool expects.')
+      : (f.withMessageId ? 'For an exact search, enter the <b>Message-ID</b> on <a href="#" data-go="pcase">Case setup</a>: this log has it on every event.' : '')}
+    ${f.bySender && !f.withSender ? ' This log has no sender field, so the sender address was looked for anywhere in each event.' : ''}</p>
+    <p>Event names: ${list(f.events)}</p><p>Field names: ${list(f.keys)}</p>
+    <p>These are field names only, with no addresses or message content. Copy them to the tool’s maintainer if the matching needs to change.</p></details>`;
+}
 const safeUrl = u => { const t = String(u || ''); return /^https:[/][/](docs|drive|sites|script|mail|support|admin|safebrowsing|vault)[.]google[.]com[/]/.test(t) || /^https:[/][/]workspaceupdates[.]googleblog[.]com[/]/.test(t) ? t : ''; };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const fmt = iso => { if(!iso) return ''; const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString(); };
@@ -1161,6 +1172,7 @@ function logsView(key){
   else if (L.truncated) h += `<div class="warn">Only the first 5,000 events were loaded. Narrow the case window to see the rest.</div>`;
   if (K.domain && L.matched > L.rows.length) h += `<div class="warn">Showing the first ${L.rows.length} of ${L.matched} matches.</div>`;
   if (lookedUp) h += '<p class="note" style="margin:6px 0 0">IP locations are approximate. Mobile carrier and school-network IPs can show a neighboring state; confirm before acting on a flag alone.</p>';
+  if (K.domain && !L.matched && L.fields && L.fields.sampled) h += fieldsHelp(L.fields);
   if (!rows.length) return h + '<p class="note">No events match.</p></div>';
   h += `<div class="tablewrap"><table><tr><th><input type="checkbox" data-selall="${esc(key)}"></th><th>Time</th>${K.domain ? '<th>User</th>' : ''}<th>IP</th><th>Event</th><th>Details</th><th></th></tr>`;
   rows.forEach(r => {
