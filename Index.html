@@ -1393,7 +1393,7 @@ function gmailStage(e){
   const at = Object.keys(e.params || {}).find(k => /(^|[.])action_type$/.test(k) && !/post_delivery/.test(k));
   if (!at) return '';
   const code = String(e.params[at]);
-  return (GMAIL_STAGE[code] || 'stage') + ' (' + code + ')';
+  return (GMAIL_STAGE[code] || 'stage not in Google’s schema') + ' (' + code + ')';
 }
 function eventLabel(app, e){ const st = app === 'gmail' ? gmailStage(e) : ''; return (e.name || '') + (st ? ' · ' + st : ''); }
 function msgSummary(rows){
