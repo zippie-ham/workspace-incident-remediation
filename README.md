@@ -16,6 +16,7 @@ Several cases can be open at once, and a phishing case and a compromise case can
   the evidence and actions follow, and the Yes / No / Not sure answer and checklist sit at the bottom of the page.
 - **Dashboard:** case counts, response times, outcomes, attack locations and a phishing funnel, with CSV export and
   print. See [Dashboard and reporting](#dashboard-and-reporting).
+- **Themes:** Match my device, Light, Dark or High contrast, chosen in the header and saved for each analyst.
 - **Every step is recorded** in a confidential Google Sheet for each case. See [Case record](#case-record-documentation-and-ferpa).
 
 Built for K-12 IT and security staff who use Google Workspace and [GAM](https://github.com/GAM-team/GAM).
@@ -189,7 +190,7 @@ Attack locations, Flagged attack IPs. They are added to an existing index automa
    cases: no new permission, and open cases move to the new storage by themselves. Set a case folder first if you
    want cases shared with the team. Build 2026-12-12g moves each step's decision and checklist to the bottom of the
    page, with a Deciding box at the top. Build 2026-12-12h adds the Dashboard (no new permission). Build 2026-12-12i
-   is a security update: install it. Build 2026-12-12x makes clicks, saving, opening a case and domain Gmail searches faster. Replace the manifest
+   is a security update: install it. Build 2026-12-12y makes clicks, saving, opening a case and domain Gmail searches faster. Replace the manifest
    too: it allows `https://admin.googleapis.com/` for the faster search. No new permission.)
 2. **Project Settings → Show "appsscript.json" manifest file in editor**. Replace the manifest with this folder's `appsscript.json`.
 3. Replace `Code.gs` with this folder's `Code.gs`. Add an HTML file named **`Index`** and paste in `Index.html`.
