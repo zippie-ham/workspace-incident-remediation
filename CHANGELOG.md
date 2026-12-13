@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased (build 2026-12-12x)
+## Unreleased (build 2026-12-12y)
+- **Themes:** a picker in the header offers **Match my device** (the default: follows the computer's light or dark
+  setting), **Light**, **Dark** and **High contrast**. Each analyst's choice is saved on their own Google account
+  (User Properties) and loaded with the page; the browser also remembers it so the page opens in the right theme.
+- Dark theme colours were contrast-checked: body text about 13.7:1, muted text 7.4:1, warnings and error text above 7:1.
+  Dashboard chart colours were checked against the dark background, and the US-state map uses a dark-mode colour ramp.
+- High contrast: black text and borders, thicker borders on buttons, fields and cards, underlined links and a strong
+  focus outline.
+- Printing always uses the light theme. The district colour band is the same in every theme.
+
+## Build 2026-12-12x
 - Gmail log rows show the delivery stage from `message_info.action_type`, for example "delivery · received (1)" or
   "delivery · reported spam / phishing (69)", using the stage meanings in Google's Gmail log schema. A code that is not in the schema shows as "stage not in Google's schema (code)" (a live
   test showed code 71).
