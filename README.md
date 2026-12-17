@@ -18,6 +18,7 @@ Several cases can be open at once, and a phishing case and a compromise case can
   print. See [Dashboard and reporting](#dashboard-and-reporting).
 - **Themes:** Match my device, Light, Dark or High contrast, chosen in the header and saved for each analyst.
 - **First-time tour:** help bubbles show new analysts where things are; replay it with **Take the tour** in the left menu.
+- **Step guide:** an "On this step" to-do list on each step, the next button to press outlined, a reminder before moving on with work undone, and a short first-time tour of a step.
 - **Sign-in alerts:** Google's suspicious sign-in alerts for every account, with one click to open a compromise case filled in from the alert; the Dashboard shows the 30-day counts.
 - **Every step is recorded** in a confidential Google Sheet for each case. See [Case record](#case-record-documentation-and-ferpa).
 
@@ -143,7 +144,8 @@ turned off). It needs no open case. Filter by period, type, account, IP or place
 **Open compromise case** fills in Case setup with the account, the alert IP (unless it is a district or private IP),
 a window starting a day before the alert and First reported set to the alert time; the case log records that it came
 from the alert. Accounts with an open compromise case show **Go to case**. **Look up IPs** sends only IP addresses and
-never district or private ones. An alert is not proof of a compromise: decide on the Detection step.
+never district or private ones. A settings admin can turn on **Look up IPs automatically on the Sign-in alerts
+page** (Settings → IP lookup, off by default), which looks up up to 100 alert IPs when the page opens. An alert is not proof of a compromise: decide on the Detection step.
 
 ## Dashboard and reporting
 **Dashboard** (top of the left menu) reports on the Case index: pick a year (or the last 12 months) and a workflow.

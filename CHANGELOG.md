@@ -1,6 +1,27 @@
 # Changelog
 
-## Unreleased (build 2026-12-17a)
+## Unreleased (build 2026-12-17d)
+- **Step guide:** each compromise step with a log shows an "On this step" to-do list: load the log, look up IP locations,
+  save evidence, answer the question, checklist. Items turn green when done; the next one, and its button on the page,
+  is outlined and marked **Next**. Click an item to jump to it.
+- **Reminder before moving on:** the Next button at the bottom lists anything not done. **Stay on this step** goes back to
+  it; **Continue anyway** moves on and stops the reminder for that step.
+- **Select case IP and flagged rows** ticks the rows worth saving; **Nothing to save** records in the Action log that a log
+  was reviewed with nothing to keep. Evidence saved (or "nothing to save") is remembered in the case.
+- **First-time step tour:** opens the first time an analyst works a step (after the main tour); replay it with
+  **How this works**. Saved on the analyst's account (User Properties).
+- The page now knows IP lookup is set up even when no case was open when it loaded.
+
+## Build 2026-12-17c
+- Turning on automatic IP lookup now takes effect on Sign-in alerts straight away, without clicking Refresh.
+
+## Build 2026-12-17b
+- **Automatic IP lookup on Sign-in alerts** (Settings → IP lookup, off by default, settings admins only): when on,
+  opening Sign-in alerts looks up the alert IPs (up to 100 per load) without a click. Only IP addresses are sent;
+  district and private IPs never are, and lookups are reused for 6 hours. Case IP lookups still need the button.
+  Turning it on or off is recorded in Last settings change, and the setup check shows whether it is on.
+
+## Build 2026-12-17a
 - **Sign-in alerts:** a new page under Dashboard lists Google's own sign-in alerts for every account from the Login
   audit log: suspicious sign-ins (including less secure app and programmatic), government-backed attack warnings,
   accounts Google disabled (hijacked, password leak, spamming) and 2-Step Verification turned off. Pick a period
