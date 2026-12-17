@@ -189,6 +189,11 @@
   .tile b{display:block;font-size:12px;color:var(--muted);font-weight:500}
   .tile .v{font-size:26px;font-weight:600;line-height:1.2}
   .tile .s{font-size:12px;color:var(--muted)}
+  .dash-tiles .tile.t-neutral{background:var(--muted-bg)}
+  .dash-tiles .tile.t-bad{background:var(--bad-bg);border-color:var(--bad-line)} .dash-tiles .tile.t-bad .v{color:var(--danger)}
+  .dash-tiles .tile.t-warn{background:var(--warn-bg);border-color:var(--warn-line)} .dash-tiles .tile.t-warn .v{color:var(--warn)}
+  .dash-tiles .tile.t-ok{background:var(--ok-bg);border-color:var(--ok-line)} .dash-tiles .tile.t-ok .v{color:var(--ok)}
+  :root[data-theme=contrast] .dash-tiles .tile.t-bad,:root[data-theme=contrast] .dash-tiles .tile.t-warn,:root[data-theme=contrast] .dash-tiles .tile.t-ok{border-width:2px}
   .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
   .hb{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
   .hb>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -220,7 +225,7 @@
 <div id="demo" class="demo" hidden>Demo mode: sample data only. This page is not connected to Google Workspace and makes no changes. <a href="#" id="demoTour">Take the tour</a></div>
 <div class="wrap">
   <nav id="nav"></nav>
-  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-17d)</span></p></main>
+  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-17e)</span></p></main>
 </div>
 <div id="modal"></div>
 
@@ -481,6 +486,7 @@ const GUIDE_HTML = `<h3 id="g-overview">Overview</h3>
 <h3 id="g-dash">Dashboard</h3>
 <p><b>Dashboard</b> (top of the left menu) reports on the cases in the Case index. Pick a year (or the last 12 months) and a workflow. It shows only case-level facts: IDs, dates, analysts, counts, and countries or US states. It never shows account names or IP addresses.</p>
 <ul><li><b>Open now</b> and <b>Open more than 7 days</b>: cases still open, oldest first, with the lead analyst.</li>
+<li><b>Tile colours</b>: red means it needs action (cases open more than 7 days, alerted accounts without an open compromise case, accounts disabled by Google); amber means check it (cases open, none over 7 days); green means none. Gray tiles are information only. The text on each tile says why.</li>
 <li><b>Response times</b> are medians, in hours or days, measured from <b>First reported</b> when you entered it on Case setup, otherwise from when the case was opened. <b>Contain</b> = the first revoke sessions, password reset or suspend. <b>Secure</b> = “Account secured?” answered Yes. <b>Remove message</b> = the “Remove the message from all inboxes” item ticked. Cases opened before build 2026-12-12i have no response times.</li>
 <li><b>Outcomes</b> come from the Detection and Users who interacted answers. <b>Compromised accounts by type</b> uses the optional Account type (Student, Staff, Other) on compromise cases.</li>
 <li><b>Attack locations</b> count cases by the country and US state of their own case IPs, after <b>Look up these IPs</b> has been run. District IPs and private addresses are never looked up.</li>
@@ -2143,9 +2149,10 @@ function dashAlertsSection(){
   if (!R) return h + '<div class="card"><span class="spin"></span> Loading sign-in alerts…</div>';
   if (R.error) return h + '<div class="card note">Sign-in alerts could not be loaded: ' + esc(R.error) + '</div>';
   const A = R.alerts, accts = new Set(A.map(a => a.email)), withCase = [...accts].filter(e => R.cases[e]).length;
-  const tile = (label, v, sub) => '<div class="tile"><b>' + esc(label) + '</b><div class="v">' + v + '</div>' + (sub ? '<div class="s">' + sub + '</div>' : '') + '</div>';
-  h += '<div class="dash-tiles">' + tile('Sign-in alerts', A.length, 'from Google’s Login audit log') + tile('Accounts affected', accts.size, 'with at least one alert') +
-    tile('With an open compromise case', withCase, (accts.size - withCase) + ' account(s) without one') + tile('Disabled by Google', A.filter(a => /^account_disabled/.test(a.event)).length, 'alerts') + '</div>';
+  const tile = (label, v, sub, st) => '<div class="tile t-' + (st || 'neutral') + '"><b>' + esc(label) + '</b><div class="v">' + v + '</div>' + (sub ? '<div class="s">' + sub + '</div>' : '') + '</div>';
+  const without = accts.size - withCase, disabledN = A.filter(a => /^account_disabled/.test(a.event)).length;
+  h += '<div class="dash-tiles">' + tile('Sign-in alerts', A.length, 'from Google’s Login audit log', !A.length ? 'ok' : without ? 'bad' : 'warn') + tile('Accounts affected', accts.size, 'with at least one alert') +
+    tile('With an open compromise case', withCase, without + ' account(s) without one', without ? 'bad' : 'ok') + tile('Disabled by Google', disabledN, 'alerts', disabledN ? 'bad' : 'ok') + '</div>';
   const wk = []; for (let i = 4; i >= 0; i--){ const end = Date.now() - i * 7 * 864e5, st = end - 7 * 864e5; wk.push([i ? fmtDay(st) + ' to ' + fmtDay(end) : 'Last 7 days', A.filter(a => { const t = new Date(a.time).getTime(); return t > st && t <= end; }).length]); }
   h += '<div class="dgrid"><div><h3>Sign-in alerts by type</h3><div class="card">' + hbars(countBy(A, a => a.label), VZ.compromise, A.length) + '</div></div>' +
     '<div><h3>Sign-in alerts by week</h3><div class="card">' + (A.length ? hbars(wk, VZ.compromise) : '<p class="note">No data yet.</p>') + '</div></div></div>';
@@ -2235,7 +2242,7 @@ function dashView(){
   const rows = dashFilter(), comp = rows.filter(r => r.kind === 'compromise'), ph = rows.filter(r => r.kind === 'phish');
   const openAll = D.rows.filter(r => r.status === 'open' && (f.type === 'all' || r.kind === f.type));
   const old = openAll.filter(r => Date.now() - new Date(r.opened).getTime() > 7 * 864e5).sort((a, b) => String(a.opened).localeCompare(String(b.opened)));
-  const tile = (label, v, sub) => '<div class="tile"><b>' + esc(label) + '</b><div class="v">' + v + '</div>' + (sub ? '<div class="s">' + sub + '</div>' : '') + '</div>';
+  const tile = (label, v, sub, st) => '<div class="tile t-' + (st || 'neutral') + '"><b>' + esc(label) + '</b><div class="v">' + v + '</div>' + (sub ? '<div class="s">' + sub + '</div>' : '') + '</div>';
   const nOf = (arr, k) => arr.filter(r => r[k] != null).length;
   h += '<div class="row noprint" style="margin:0 0 12px;gap:10px;align-items:flex-end">' +
     '<div><label class="f" style="margin-top:0">Year</label><select data-dashf="year"><option value="all"' + (f.year === 'all' ? ' selected' : '') + '>Last 12 months / all years</option>' + years.map(y => '<option' + (y === f.year ? ' selected' : '') + '>' + y + '</option>').join('') + '</select></div>' +
@@ -2246,7 +2253,7 @@ function dashView(){
   h += '<p class="note" style="margin:0 0 10px">' + (f.year === 'all' ? 'All cases' : 'Cases opened in ' + esc(f.year)) + (f.type === 'all' ? '' : ', ' + (f.type === 'phish' ? 'phishing only' : 'compromise only')) + '. Generated ' + esc(fmt(D.generated)) + '.' + (D.team ? '' : ' Only your own cases (no case folder set).') + '</p>';
   h += '<div class="dash-tiles">' +
     tile('Cases', rows.length, comp.length + ' compromise · ' + ph.length + ' phishing') +
-    tile('Open now', openAll.length, old.length ? '<span style="color:var(--danger)">' + old.length + ' open over 7 days</span>' : 'none over 7 days') +
+    tile('Open now', openAll.length, old.length ? '<span style="color:var(--danger)">' + old.length + ' open over 7 days</span>' : 'none over 7 days', old.length ? 'bad' : openAll.length ? 'warn' : 'ok') +
     tile('Median time to contain', hrs(median(rows.map(r => r.hContain))), nOf(rows, 'hContain') + ' case(s) with a containment action') +
     tile('Median time to secure', hrs(median(comp.map(r => r.hSecure))), nOf(comp, 'hSecure') + ' compromise case(s) marked secured') +
     tile('Median time to remove message', hrs(median(ph.map(r => r.hRemove))), nOf(ph, 'hRemove') + ' phishing case(s) with the message removed') + '</div>';
