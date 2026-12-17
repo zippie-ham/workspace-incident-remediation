@@ -1,6 +1,51 @@
 # Changelog
 
-## Unreleased (build 2026-12-12y)
+## Unreleased (build 2026-12-17d)
+- **Step guide:** each compromise step with a log shows an "On this step" to-do list: load the log, look up IP locations,
+  save evidence, answer the question, checklist. Items turn green when done; the next one, and its button on the page,
+  is outlined and marked **Next**. Click an item to jump to it.
+- **Reminder before moving on:** the Next button at the bottom lists anything not done. **Stay on this step** goes back to
+  it; **Continue anyway** moves on and stops the reminder for that step.
+- **Select case IP and flagged rows** ticks the rows worth saving; **Nothing to save** records in the Action log that a log
+  was reviewed with nothing to keep. Evidence saved (or "nothing to save") is remembered in the case.
+- **First-time step tour:** opens the first time an analyst works a step (after the main tour); replay it with
+  **How this works**. Saved on the analyst's account (User Properties).
+- The page now knows IP lookup is set up even when no case was open when it loaded.
+
+## Build 2026-12-17c
+- Turning on automatic IP lookup now takes effect on Sign-in alerts straight away, without clicking Refresh.
+
+## Build 2026-12-17b
+- **Automatic IP lookup on Sign-in alerts** (Settings → IP lookup, off by default, settings admins only): when on,
+  opening Sign-in alerts looks up the alert IPs (up to 100 per load) without a click. Only IP addresses are sent;
+  district and private IPs never are, and lookups are reused for 6 hours. Case IP lookups still need the button.
+  Turning it on or off is recorded in Last settings change, and the setup check shows whether it is on.
+
+## Build 2026-12-17a
+- **Sign-in alerts:** a new page under Dashboard lists Google's own sign-in alerts for every account from the Login
+  audit log: suspicious sign-ins (including less secure app and programmatic), government-backed attack warnings,
+  accounts Google disabled (hijacked, password leak, spamming) and 2-Step Verification turned off. Pick a period
+  (24 hours to 180 days) and an alert type, filter by account, IP or place, show only accounts without a case, and
+  hide names when sharing a screen. Up to 500 alerts of each type are read; a type that cannot be read is named.
+- **Open compromise case** on an alert fills in Case setup with the account, the alert IP (left out when it is a district or
+  private IP), a window starting a day before the alert, and First reported set to the alert time. The case's Action log
+  records "Opened from sign-in alert". Accounts that already have an open compromise case show **Go to case** instead.
+- **Look up IPs** on Sign-in alerts uses the same IP lookup as cases, without needing a case: only IP addresses are sent,
+  district and private IPs never are. Lookups are cached for 6 hours (IP facts only), so opening a case from an alert
+  does not send the same IP again.
+- **Dashboard:** a "Suspicious sign-ins, last 30 days" section shows alert counts, accounts affected, accounts with an
+  open compromise case and accounts disabled by Google, with charts by alert type and by week. Counts only: no names or IPs.
+- The tour has a stop for Sign-in alerts. Wide tables now scroll inside their box instead of widening the page.
+
+## Unreleased (build 2026-12-12z)
+- **First-time tour:** help bubbles walk a new analyst through the workflows, Cases (taking the lead), starting a case,
+  the step menu, the Dashboard, help and themes (9 short stops). It starts automatically the first time an analyst opens
+  the tool; finishing or skipping it is saved on their account (User Properties) so it does not appear again.
+  **Take the tour** at the bottom of the left menu replays it, and the demo-mode banner has a link to it.
+- The tour works with the keyboard (Next, Back, arrow keys, Esc), moves focus to its buttons, fits narrow screens and
+  follows the chosen theme. It is hidden when printing.
+
+## Build 2026-12-12y
 - **Themes:** a picker in the header offers **Match my device** (the default: follows the computer's light or dark
   setting), **Light**, **Dark** and **High contrast**. Each analyst's choice is saved on their own Google account
   (User Properties) and loaded with the page; the browser also remembers it so the page opens in the right theme.
