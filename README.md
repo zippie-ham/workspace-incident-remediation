@@ -17,6 +17,9 @@ Several cases can be open at once, and a phishing case and a compromise case can
 - **Dashboard:** case counts, response times, outcomes, attack locations and a phishing funnel, with CSV export and
   print. See [Dashboard and reporting](#dashboard-and-reporting).
 - **Themes:** Match my device, Light, Dark or High contrast, chosen in the header and saved for each analyst.
+- **First-time tour:** help bubbles show new analysts where things are; replay it with **Take the tour** in the left menu.
+- **Step guide:** an "On this step" to-do list on each step, the next button to press outlined, a reminder before moving on with work undone, and a short first-time tour of a step.
+- **Sign-in alerts:** Google's suspicious sign-in alerts for every account, with one click to open a compromise case filled in from the alert; the Dashboard shows the 30-day counts.
 - **Every step is recorded** in a confidential Google Sheet for each case. See [Case record](#case-record-documentation-and-ferpa).
 
 Built for K-12 IT and security staff who use Google Workspace and [GAM](https://github.com/GAM-team/GAM).
@@ -134,6 +137,16 @@ Several cases can be open at once, and the whole team can work them together.
   state. Do not edit or delete it. Cases opened with an earlier build are moved there automatically the next time
   the analyst who opened them opens the tool.
 
+## Sign-in alerts
+**Sign-in alerts** (left menu, under Dashboard) lists Google's own sign-in alerts for every account, read from the
+Login audit log (suspicious sign-ins, government-backed attack warnings, accounts Google disabled, 2-Step Verification
+turned off). It needs no open case. Filter by period, type, account, IP or place; **Hide names** shortens account names.
+**Open compromise case** fills in Case setup with the account, the alert IP (unless it is a district or private IP),
+a window starting a day before the alert and First reported set to the alert time; the case log records that it came
+from the alert. Accounts with an open compromise case show **Go to case**. **Look up IPs** sends only IP addresses and
+never district or private ones. A settings admin can turn on **Look up IPs automatically on the Sign-in alerts
+page** (Settings → IP lookup, off by default), which looks up up to 100 alert IPs when the page opens. An alert is not proof of a compromise: decide on the Detection step.
+
 ## Dashboard and reporting
 **Dashboard** (top of the left menu) reports on the Case index: pick a year (or the last 12 months) and a workflow.
 It shows case-level facts only (IDs, dates, analysts, counts, countries and US states), never account names or IPs.
@@ -152,6 +165,8 @@ It shows case-level facts only (IDs, dates, analysts, counts, countries and US s
 - **Phishing funnel:** recipients found by the Gmail log search, users who interacted, users who entered information,
   and compromise cases opened from those phishing cases.
 - **Cases led per analyst** and supporting roles.
+- **Suspicious sign-ins, last 30 days:** alert counts, accounts affected, accounts with an open compromise case and
+  accounts disabled by Google, by alert type and by week. Counts only.
 - **Export CSV** (the filtered case rows) and **Print** (the page without the menu). Both are confidential records.
   CSV cells that start with `=`, `+`, `-` or `@` are prefixed so spreadsheets do not run them as formulas.
 - **Rebuild index:** re-creates index rows from the case Sheets (the case folder and its subfolders in team mode,
@@ -190,7 +205,7 @@ Attack locations, Flagged attack IPs. They are added to an existing index automa
    cases: no new permission, and open cases move to the new storage by themselves. Set a case folder first if you
    want cases shared with the team. Build 2026-12-12g moves each step's decision and checklist to the bottom of the
    page, with a Deciding box at the top. Build 2026-12-12h adds the Dashboard (no new permission). Build 2026-12-12i
-   is a security update: install it. Build 2026-12-12y makes clicks, saving, opening a case and domain Gmail searches faster. Replace the manifest
+   is a security update: install it. Build 2026-12-12z makes clicks, saving, opening a case and domain Gmail searches faster. Replace the manifest
    too: it allows `https://admin.googleapis.com/` for the faster search. No new permission.)
 2. **Project Settings → Show "appsscript.json" manifest file in editor**. Replace the manifest with this folder's `appsscript.json`.
 3. Replace `Code.gs` with this folder's `Code.gs`. Add an HTML file named **`Index`** and paste in `Index.html`.
