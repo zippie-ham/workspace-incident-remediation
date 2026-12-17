@@ -1,6 +1,30 @@
 # Changelog
 
-## Unreleased (build 2026-12-12y)
+## Unreleased (build 2026-12-17a)
+- **Sign-in alerts:** a new page under Dashboard lists Google's own sign-in alerts for every account from the Login
+  audit log: suspicious sign-ins (including less secure app and programmatic), government-backed attack warnings,
+  accounts Google disabled (hijacked, password leak, spamming) and 2-Step Verification turned off. Pick a period
+  (24 hours to 180 days) and an alert type, filter by account, IP or place, show only accounts without a case, and
+  hide names when sharing a screen. Up to 500 alerts of each type are read; a type that cannot be read is named.
+- **Open compromise case** on an alert fills in Case setup with the account, the alert IP (left out when it is a district or
+  private IP), a window starting a day before the alert, and First reported set to the alert time. The case's Action log
+  records "Opened from sign-in alert". Accounts that already have an open compromise case show **Go to case** instead.
+- **Look up IPs** on Sign-in alerts uses the same IP lookup as cases, without needing a case: only IP addresses are sent,
+  district and private IPs never are. Lookups are cached for 6 hours (IP facts only), so opening a case from an alert
+  does not send the same IP again.
+- **Dashboard:** a "Suspicious sign-ins, last 30 days" section shows alert counts, accounts affected, accounts with an
+  open compromise case and accounts disabled by Google, with charts by alert type and by week. Counts only: no names or IPs.
+- The tour has a stop for Sign-in alerts. Wide tables now scroll inside their box instead of widening the page.
+
+## Unreleased (build 2026-12-12z)
+- **First-time tour:** help bubbles walk a new analyst through the workflows, Cases (taking the lead), starting a case,
+  the step menu, the Dashboard, help and themes (9 short stops). It starts automatically the first time an analyst opens
+  the tool; finishing or skipping it is saved on their account (User Properties) so it does not appear again.
+  **Take the tour** at the bottom of the left menu replays it, and the demo-mode banner has a link to it.
+- The tour works with the keyboard (Next, Back, arrow keys, Esc), moves focus to its buttons, fits narrow screens and
+  follows the chosen theme. It is hidden when printing.
+
+## Build 2026-12-12y
 - **Themes:** a picker in the header offers **Match my device** (the default: follows the computer's light or dark
   setting), **Light**, **Dark** and **High contrast**. Each analyst's choice is saved on their own Google account
   (User Properties) and loaded with the page; the browser also remembers it so the page opens in the right theme.

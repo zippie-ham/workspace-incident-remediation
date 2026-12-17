@@ -95,7 +95,7 @@
   .pill.no{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-line)}
   .pill.unsure{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
   .pill.flag{background:var(--danger);color:var(--on-solid);border-color:var(--danger)}
-  main{padding:22px 28px 60px;max-width:1150px}
+  main{padding:22px 28px 60px;max-width:1150px;min-width:0}
   h2{margin:0 0 4px;font-size:22px}
   h3{margin:26px 0 8px;font-size:16px}
   .sub{color:var(--muted);margin:0 0 16px}
@@ -163,6 +163,14 @@
   .modal{background:var(--panel);color:var(--ink);border-radius:10px;max-width:520px;width:92%;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
   .modal h3{margin-top:0}
   #toasts{position:fixed;bottom:20px;right:20px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+  #tourRing{position:fixed;z-index:60;border:3px solid var(--accent);border-radius:8px;box-shadow:0 0 0 4000px rgba(0,0,0,.28);pointer-events:none}
+  #tourTip{position:fixed;z-index:61;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:14px 16px;width:340px;max-width:calc(100vw - 24px);font-size:14px}
+  #tourTip h4{margin:0 0 6px;font-size:16px} #tourTip p{margin:0 0 10px;line-height:1.45}
+  #tourTip .tbar{display:flex;align-items:center;gap:8px;justify-content:flex-end} #tourTip .tcount{margin-right:auto;color:var(--muted);font-size:12px}
+  #tourTip::before{content:'';position:absolute;width:12px;height:12px;background:var(--panel);border-left:1px solid var(--line);border-top:1px solid var(--line)}
+  #tourTip.a-left::before{left:-7px;top:22px;transform:rotate(-45deg)} #tourTip.a-top::before{top:-7px;left:28px;transform:rotate(45deg)}
+  #tourTip.a-bottom::before{bottom:-7px;left:28px;transform:rotate(225deg)} #tourTip.a-none::before{display:none}
+  @media print{ #tourRing,#tourTip{display:none !important} }
   .toast{background:var(--code);color:#fff;padding:10px 14px;border-radius:6px;font-size:14px;max-width:420px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
   .dash-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
   .tile{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
@@ -197,10 +205,10 @@
   <div class="meta" id="meta"></div>
 </header>
 <div id="domainWarn" class="demo" hidden style="background:var(--bad-bg);color:var(--danger);border-color:var(--bad-line)"></div>
-<div id="demo" class="demo" hidden>Demo mode: sample data only. This page is not connected to Google Workspace and makes no changes.</div>
+<div id="demo" class="demo" hidden>Demo mode: sample data only. This page is not connected to Google Workspace and makes no changes. <a href="#" id="demoTour">Take the tour</a></div>
 <div class="wrap">
   <nav id="nav"></nav>
-  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-12y)</span></p></main>
+  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-17a)</span></p></main>
 </div>
 <div id="modal"></div>
 
@@ -224,6 +232,7 @@ const GUIDE_DATE = '09/03/2026';
 const COMPROMISE_STEPS = [
   { id:'cases', title:'Cases', group:'Start' },
   { id:'dash', title:'Dashboard', group:'Start' },
+  { id:'alerts', title:'Sign-in alerts', group:'Start' },
   { id:'case', title:'Case setup', group:'Start' },
   { id:'detect', title:'Detection', group:'Start',
     q:{ key:'unauthorized', text:'Is the suspicious sign-in confirmed as unauthorized access?',
@@ -335,6 +344,7 @@ const PHISH_GUIDE_DATE = '09/04/2026';
 const PHISH_STEPS = [
   { id:'cases', title:'Cases', group:'Start' },
   { id:'dash', title:'Dashboard', group:'Start' },
+  { id:'alerts', title:'Sign-in alerts', group:'Start' },
   { id:'pcase', title:'Case setup', group:'Start' },
   { id:'pdetect', title:'Detection', group:'Start',
     qs:[{ key:'pMalicious', text:'Is the email malicious (not a false positive)?',
@@ -410,7 +420,7 @@ const PHISH_STEPS = [
 ];
 let STEPS = COMPROMISE_STEPS;
 
-const GUIDE_ANCHOR = { cases:'g-cases', dash:'g-dash', case:'g-case', detect:'g-step-1', secure:'g-step-2', mfa:'g-step-3', rules:'g-step-4', drive:'g-step-5', phish:'g-step-6', gmailAccess:'g-step-7', oauth:'g-step-8', calendar:'g-step-9', invites:'g-step-10', chat:'g-step-11', takeout:'g-step-12', disclose:'g-sensitive', learn:'g-learn',
+const GUIDE_ANCHOR = { cases:'g-cases', dash:'g-dash', alerts:'g-alerts', case:'g-case', detect:'g-step-1', secure:'g-step-2', mfa:'g-step-3', rules:'g-step-4', drive:'g-step-5', phish:'g-step-6', gmailAccess:'g-step-7', oauth:'g-step-8', calendar:'g-step-9', invites:'g-step-10', chat:'g-step-11', takeout:'g-step-12', disclose:'g-sensitive', learn:'g-learn',
   pcase:'g-pcase', pdetect:'g-p-1', pscope:'g-p-2', pemail:'g-p-3', pcal:'g-p-4', pdrive:'g-p-5', pusers:'g-p-6', pcomm:'g-p-7', ptakedown:'g-p-8', plearn:'g-p-9' };
 
 const GUIDE_HTML = `<h3 id="g-overview">Overview</h3>
@@ -465,6 +475,15 @@ const GUIDE_HTML = `<h3 id="g-overview">Overview</h3>
 <li><b>Cases led per analyst</b> and supporting roles, from the case team.</li>
 <li><b>Export CSV</b> downloads the filtered case rows; <b>Print</b> prints the page without the menu. Both are confidential records: store and dispose of them under board policy.</li>
 <li><b>Rebuild index</b> re-creates rows from the case Sheets (in team mode, settings admins only). Use it if rows were deleted or the index was replaced. Running it twice is safe.</li></ul>
+
+<h3 id="g-alerts">Sign-in alerts</h3>
+<p><b>Sign-in alerts</b> (left menu, under Dashboard) lists Google’s own sign-in alerts for every account, read from the Login audit log: suspicious sign-ins, government-backed attack warnings, accounts Google disabled (hijacked, password leak, spamming) and 2-Step Verification turned off. It needs no open case.</p>
+<ul><li>Pick a <b>Period</b> (24 hours to 180 days) and an <b>Alert type</b>, or type in <b>Filter</b> to find an account, IP or place. <b>Without a case</b> hides accounts that already have an open compromise case. <b>Hide names</b> shortens account names when you share your screen.</li>
+<li><b>Look up IPs</b> sends only the IP addresses to the IP lookup service, as on a case. District and private IPs are never sent. Results are kept for 6 hours and are not written to any case.</li>
+<li><b>Open compromise case</b> fills in Case setup: the account, the alert IP as a malicious IP (unless it is a district or private IP), a window starting a day before the alert and ending now, and First reported set to the alert time. Check the values, then click <b>Open case</b>. The case’s Action log records “Opened from sign-in alert”.</li>
+<li>If the account already has an open compromise case, the row is highlighted and shows <b>Go to case</b> instead.</li>
+<li>An alert is not proof of a compromise. Travel, a new device or a VPN can trigger one. Decide on the Detection step, and close the case with a note if the sign-in was legitimate.</li>
+<li>The <b>Dashboard</b> shows the counts for the last 30 days (alerts, accounts affected, accounts with an open case, accounts disabled by Google, by type and by week), with no names or IPs.</li></ul>
 
 <h3 id="g-case">Opening a case</h3>
 <table><tr><th>Field</th><th>What to enter</th></tr>
@@ -714,7 +733,7 @@ const ID_KEYS = [
 
 const LOG_NAMES = { login:'Login', user_accounts:'User accounts', token:'OAuth token', drive:'Drive', gmail:'Gmail', calendar:'Calendar', chat:'Chat', takeout:'Takeout' };
 
-const S = { me:'', kind:'compromise', c:null, step:'case', logs:{}, onlyBad:{}, onlyFlag:{}, hideDist:{}, ip:{}, ipConfigured:false, filter:{}, sel:{}, fields:{}, user:null, tokens:null, asps:null, record:null, busy:{} };
+const S = { alertRes:{}, alertLoad:{}, alertDays:30, alertType:'all', alertQ:'', alertHide:false, alertNoCase:false, alertIp:{}, me:'', kind:'compromise', c:null, step:'case', logs:{}, onlyBad:{}, onlyFlag:{}, hideDist:{}, ip:{}, ipConfigured:false, filter:{}, sel:{}, fields:{}, user:null, tokens:null, asps:null, record:null, busy:{} };
 const LIVE = !!(window.google && google.script && google.script.run);
 
 const PER_KIND = ['c','step','logs','onlyBad','onlyFlag','hideDist','filter','sel','fields','user','tokens','asps','record','ip','ipLoaded','prevStep','pUser'];
@@ -730,6 +749,82 @@ function switchKind(k){
   if (S.c && !S.ipLoaded) loadIntel();
   render(); window.scrollTo(0,0);
 }
+function tourSteps(){
+  const team = S.team, kindName = S.kind === 'phish' ? 'Phishing email' : 'Compromised account';
+  return [
+    { t:'Welcome', b:'This short tour shows where things are. It takes about a minute. Use Next, or the arrow keys; Esc closes it.' },
+    { sel:'#tools', t:'Two workflows', b:'Switch between <b>Compromised account</b> and <b>Phishing email</b>. A red dot means you have a case open in that workflow. You are on ' + esc(kindName) + '.' },
+    { sel:'nav [data-step=cases]', t:'Cases', b: team ? 'Every open case for the team. Click <b>Work on this case</b> to take the lead, or join a case as a supporting analyst. Everyone sees who is on each case.' : 'Your open and recently closed cases. Switch between them here.' },
+    { sel:'nav [data-step=' + (S.kind === 'phish' ? 'pcase' : 'case') + ']', t:'Start a case', b: S.kind === 'phish' ? 'Open a phishing case with the email’s Message-ID (from “Show original”), or its sender and subject.' : 'Open a case with the account, the time window and any suspicious IP addresses.' + ' A confidential case Sheet records every decision and action.' },
+    { sel:'nav', t:'Follow the steps', b:'Work down the menu in order. Each step starts with the question being decided; review the evidence, then answer <b>Yes</b>, <b>No</b> or <b>Not sure yet</b> at the bottom. Badges here show your answers.' },
+    { sel:'nav [data-step=dash]', t:'Dashboard', b:'Case counts, response times, outcomes and trends, with CSV export and print, plus suspicious sign-in numbers for the last 30 days.' },
+    { sel:'nav [data-step=alerts]', t:'Sign-in alerts', b:'Google’s suspicious sign-in alerts for every account. Click <b>Open compromise case</b> on an alert to start a case already filled in with the account, IP and time.' },
+    { sel:'[data-guide="g-overview"]', t:'Help', b:'The <b>User guide</b> explains every step. Look for <b>? How to do this step</b> on each page too.' },
+    { sel:'#themePick', t:'Themes', b:'Choose Match my device, Light, Dark or High contrast. Your choice is saved to your account.' },
+    { t:'You’re ready', b:'Replay this tour any time with <b>Take the tour</b> at the bottom of the left menu.' }
+  ];
+}
+const T = { on:false, i:0, steps:[] };
+function tourVisible(el){ if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
+function tourStart(){
+  T.steps = tourSteps().filter(st => !st.sel || tourVisible(document.querySelector(st.sel)));
+  T.on = true; T.prev = document.activeElement; tourShow(0);
+}
+function tourEnd(){
+  T.on = false;
+  ['tourRing','tourTip'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); });
+  try { localStorage.setItem('wir-tour', 'done'); } catch(e){}
+  if (LIVE && !S.tourDone){ S.tourDone = true; run('setTourDone').catch(() => {}); }
+  if (T.prev && T.prev.focus) T.prev.focus();
+}
+function tourShow(i){
+  T.i = Math.max(0, Math.min(T.steps.length - 1, i));
+  const st = T.steps[T.i], el = st.sel ? document.querySelector(st.sel) : null;
+  let ring = document.getElementById('tourRing'), tip = document.getElementById('tourTip');
+  if (!ring){ ring = document.createElement('div'); ring.id = 'tourRing'; document.body.appendChild(ring); }
+  if (!tip){ tip = document.createElement('div'); tip.id = 'tourTip'; tip.setAttribute('role', 'dialog'); tip.setAttribute('aria-labelledby', 'tourT'); document.body.appendChild(tip); }
+  const last = T.i === T.steps.length - 1;
+  tip.innerHTML = '<h4 id="tourT">' + esc(st.t) + '</h4><p>' + st.b + '</p><div class="tbar"><span class="tcount">' + (T.i + 1) + ' of ' + T.steps.length + '</span>' +
+    (last ? '' : '<button class="btn sm" id="tourSkip">Skip tour</button>') + (T.i ? '<button class="btn sm" id="tourBack">Back</button>' : '') +
+    '<button class="btn sm primary" id="tourNext">' + (last ? 'Done' : 'Next') + '</button></div>';
+  tip.querySelector('#tourNext').onclick = () => last ? tourEnd() : tourShow(T.i + 1);
+  const bk = tip.querySelector('#tourBack'); if (bk) bk.onclick = () => tourShow(T.i - 1);
+  const sk = tip.querySelector('#tourSkip'); if (sk) sk.onclick = tourEnd;
+  if (el && st.sel !== 'nav' && el.scrollIntoView) el.scrollIntoView({ block:'nearest' });
+  tourPlace();
+  tip.querySelector('#tourNext').focus();
+}
+function tourPlace(){
+  if (!T.on) return;
+  const st = T.steps[T.i], el = st.sel ? document.querySelector(st.sel) : null, ring = document.getElementById('tourRing'), tip = document.getElementById('tourTip');
+  if (!ring || !tip) return;
+  const vw = window.innerWidth, vh = window.innerHeight, tw = tip.offsetWidth, th = tip.offsetHeight, pad = 12;
+  if (!el){
+    Object.assign(ring.style, { left:'50%', top:'50%', width:'0px', height:'0px', borderWidth:'0px' });
+    tip.className = 'a-none'; tip.style.left = Math.max(pad, (vw - tw) / 2) + 'px'; tip.style.top = Math.max(pad, (vh - th) / 3) + 'px'; return;
+  }
+  const r = el.getBoundingClientRect(), top = Math.max(4, r.top - 4), bottom = Math.min(vh - 4, r.bottom + 4);
+  Object.assign(ring.style, { left:(r.left - 4) + 'px', top:top + 'px', width:(r.width + 8) + 'px', height:Math.max(0, bottom - top) + 'px', borderWidth:'3px' });
+  let x, y, cls;
+  if (vw - r.right > tw + 24){ x = r.right + 14; y = Math.max(pad, Math.min(vh - th - pad, (st.sel === 'nav' ? vh / 3 : r.top - 10))); cls = 'a-left'; }
+  else if (vh - r.bottom > th + 24){ x = Math.max(pad, Math.min(vw - tw - pad, r.left)); y = r.bottom + 14; cls = 'a-top'; }
+  else if (r.top > th + 24){ x = Math.max(pad, Math.min(vw - tw - pad, r.left)); y = r.top - th - 14; cls = 'a-bottom'; }
+  else { x = Math.max(pad, (vw - tw) / 2); y = Math.max(pad, vh - th - pad); cls = 'a-none'; }
+  tip.className = cls; tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+window.addEventListener('resize', tourPlace);
+window.addEventListener('scroll', tourPlace, true);
+document.addEventListener('keydown', e => {
+  if (!T.on) return;
+  if (e.key === 'Escape'){ e.preventDefault(); tourEnd(); }
+  else if (e.key === 'ArrowRight'){ e.preventDefault(); if (T.i < T.steps.length - 1) tourShow(T.i + 1); }
+  else if (e.key === 'ArrowLeft'){ e.preventDefault(); tourShow(T.i - 1); }
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('[data-tour],#demoTour');
+  if (a){ e.preventDefault(); tourStart(); }
+});
+function tourSeen(){ try { return localStorage.getItem('wir-tour') === 'done'; } catch(e){ return false; } }
 function stateFor(kind){ return kind === S.kind ? S : S.other; }
 function loadAllIntel(){
   const want = {};
@@ -854,13 +949,14 @@ function renderNav(){
   let html = '', group = '', i = 0;
   STEPS.forEach(st => {
     if (st.group !== group){ group = st.group; html += `<div class="sect">${esc(group)}</div>`; }
-    const disabled = !S.c && !['cases','dash','case','pcase','help','settings'].includes(st.id);
-    html += `<button ${disabled?'disabled style="opacity:.45;cursor:default"':''} class="${S.step===st.id?'on':''}" data-step="${st.id}"><span class="num">${st.id === 'help' ? '?' : st.id === 'settings' ? '⚙' : st.id === 'cases' ? '☰' : st.id === 'dash' ? '▦' : i++}</span><span class="lbl">${esc(st.title)}</span>${stepState(st)}</button>`;
+    const disabled = !S.c && !['cases','dash','alerts','case','pcase','help','settings'].includes(st.id);
+    html += `<button ${disabled?'disabled style="opacity:.45;cursor:default"':''} class="${S.step===st.id?'on':''}" data-step="${st.id}"><span class="num">${st.id === 'help' ? '?' : st.id === 'settings' ? '⚙' : st.id === 'cases' ? '☰' : st.id === 'dash' ? '▦' : st.id === 'alerts' ? '⚠' : i++}</span><span class="lbl">${esc(st.title)}</span>${stepState(st)}</button>`;
   });
   const nav = document.getElementById('nav');
   html += S.kind === 'phish'
     ? `<div class="foot">Workflow: Google Workspace Phishing Remediation guide, updated ${PHISH_GUIDE_DATE}<br><br>${helpLink('g-psteps', 'Phishing steps')} &nbsp; ${helpLink('g-quick', 'Quick reference')}</div>`
     : `<div class="foot">Workflow: Google Workspace User Compromise Remediation guide, updated ${GUIDE_DATE}<br><br>${helpLink('g-quick', 'Quick reference')}</div>`;
+  html += '<div class="foot" style="padding-top:0"><a href="#" data-tour="1">Take the tour</a></div>';
   const keep = nav.scrollTop;
   nav.innerHTML = html;
   nav.scrollTop = keep;
@@ -889,7 +985,8 @@ function render(){
   renderMeta(); renderNav();
   const st = STEPS.find(s => s.id === S.step);
   const main = document.getElementById('main');
-  if (st.id === 'dash'){ main.innerHTML = dashView(); bindGo(); bindActs(main); bindDash(main); if (!S.dash && !S.dashLoading) loadDash(); return; }
+  if (st.id === 'dash'){ main.innerHTML = dashView(); bindGo(); bindActs(main); bindDash(main); if (!S.dash && !S.dashLoading) loadDash(); if (!dashAlerts() && !S.alertLoad[30] && dashShowAlerts()) loadAlerts(30); return; }
+  if (st.id === 'alerts'){ main.innerHTML = alertsView(); bindGo(); bindActs(main); bindAlerts(main); if (!alertsData() && !S.alertLoad[S.alertDays]) loadAlerts(S.alertDays); return; }
   if (st.id === 'cases'){ main.innerHTML = casesView(); bindGo(); bindActs(main); if (!S.cases && !S.casesLoading) loadCases(); return; }
   if (st.id === 'case'){ main.innerHTML = folderNotice() + caseView(); bindCase(); bindActs(main); return; }
   if (st.id === 'pcase'){ main.innerHTML = folderNotice() + phishCaseView(); bindPhishCase(); bindActs(main); return; }
@@ -939,6 +1036,7 @@ function caseView(){
     <p style="margin:0 0 8px">${helpLink('g-before', 'New here? Read Before an incident')} &nbsp; ${helpLink('g-case', 'What to enter')}</p>
     <p class="sub">Each case creates a confidential Google Sheet that records decisions, actions, evidence, and notes. ${whereText()} Do not share it beyond staff who need it.</p>
     ${pf.fromPhish ? `<div class="okmsg">Filled in from phishing case ${esc(pf.fromPhish)}. Check the IPs and window, then click Open case. Both cases will record the link.</div>` : ''}
+    ${pf.fromAlert ? `<div class="okmsg">Filled in from a sign-in alert: ${esc(pf.fromAlert.label)} on ${esc(fmt(pf.fromAlert.time))}${pf.fromAlert.ip ? ' from ' + esc(pf.fromAlert.ip) : ''}. The window starts a day before the alert, and First reported is the alert time. Check them, then click Open case. The case records that it came from this alert.</div>${pf.ipNote ? `<div class="note" style="margin:0 0 10px">${esc(pf.ipNote)}</div>` : ''}` : ''}
     ${pf.prevCase ? `<div class="note" style="margin:0 0 10px">Compromise case ${esc(pf.prevCase)} stays open. Find it on <a href="#" data-go="cases">Cases</a>.</div>` : ''}
     <div class="card">
       <label class="f">Compromised account email</label><input type="email" id="cEmail" autocomplete="off" placeholder="user@district.org" value="${esc(pf.email || '')}">
@@ -949,10 +1047,10 @@ function caseView(){
       </div>
       <label class="f">Ticket or reference number (optional; no student names)</label><input type="text" id="cTicket" value="${esc(pf.ticket || '')}">
       <div class="grid2">
-        <div><label class="f">First reported (optional, for response times)</label><input type="datetime-local" id="cFirst"></div>
+        <div><label class="f">First reported (optional, for response times)</label><input type="datetime-local" id="cFirst" value="${pf.firstReported ? toLocalInput(pf.firstReported) : ''}"></div>
         <div><label class="f">Account type (optional, for reporting)</label>${acctSelect('cAcct', '')}</div>
       </div>
-      <div class="row" style="margin-top:14px"><button class="btn primary" id="cOpen">Open case</button>${pf.fromPhish ? '<button class="btn" id="cPfClear">Clear filled-in values</button>' : ''}</div>
+      <div class="row" style="margin-top:14px"><button class="btn primary" id="cOpen">Open case</button>${pf.fromPhish || pf.fromAlert ? '<button class="btn" id="cPfClear">Clear filled-in values</button>' : ''}</div>
       <div id="cErr"></div>
     </div>`;
   }
@@ -999,7 +1097,8 @@ function bindCase(){
     try {
       S.c = await run('openCase', { email: cEmail.value, ips: parseIps(cIps.value),
         start: new Date(cStart.value).toISOString(), end: new Date(cEnd.value).toISOString(), ticket: cTicket.value, firstReported: isoOrBlank(cFirst.value), acctType: cAcct.value,
-        fromPhish: (S.prefill && S.prefill.fromPhish) || '' });
+        fromPhish: (S.prefill && S.prefill.fromPhish) || '', fromAlert: (S.prefill && S.prefill.fromAlert) || null });
+      Object.values(S.alertRes).forEach(R => { if (R && R.cases) R.cases[S.c.email] = S.c.caseId; });
       S.prefill = null;
       S.logs = {}; S.user = S.tokens = S.asps = S.record = null; S.fields = {}; S.ip = {}; S.ipLoaded = true;
       toast('Case opened'); render();
@@ -1173,10 +1272,10 @@ const IPF_CLASS = { 'VPN':'ipf-bad', 'Proxy':'ipf-bad', 'TOR':'ipf-bad', 'Hostin
 function ipFlagged(ip){ if (districtLabel(ip)) return false; const k = S.ip[ip]; return !!(k && k.flags.some(f => f !== 'Private network')); }
 function homeName(){ return (S.home && S.home.name) || 'Home state'; }
 function ipFlagText(ip){ const d = districtLabel(ip); if (d) return 'District: ' + d; const k = S.ip[ip]; return k ? (k.flags.length ? k.flags.join(', ') : homeName()) : ''; }
-function ipCell(ip){
+function ipCell(ip, M){
   const d = districtLabel(ip);
   if (d) return '<div><span class="ipf ipf-dist">District: ' + esc(d) + '</span></div>';
-  const k = S.ip[ip]; if (!k) return '';
+  const k = (M || S.ip)[ip]; if (!k) return '';
   const badges = k.flags.length ? k.flags.map(f => '<span class="ipf ' + (IPF_CLASS[f] || 'ipf-warn') + '">' + esc(f) + '</span>').join('') : '<span class="ipf ipf-ok">' + esc(homeName()) + '</span>';
   const loc = [k.city, k.region, k.country].filter(Boolean).join(', ');
   return '<div title="' + esc(k.provider || '') + '">' + badges + (loc ? '<span class="loc">' + esc(loc) + '</span>' : '') + (k.provider ? '<span class="loc">' + esc(k.provider) + '</span>' : '') + '</div>';
@@ -1878,6 +1977,94 @@ const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','
 
 function median(a){ a = a.filter(x => x != null && !isNaN(x)).sort((x, y) => x - y); if (!a.length) return null; const m = Math.floor(a.length / 2); return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
 function hrs(h){ if (h == null) return '–'; return h < 48 ? (Math.round(h * 10) / 10) + ' h' : (Math.round(h / 2.4) / 10) + ' d'; }
+function alertsData(){ return S.alertRes[S.alertDays]; }
+function dashAlerts(){ return S.alertRes[30]; }
+function dashShowAlerts(){ const f = S.dashF || {}; return f.type !== 'phish'; }
+function loadAlerts(days){
+  S.alertLoad[days] = true;
+  run('getSignInAlerts', days).then(r => { (r.alerts || []).forEach((a, i) => a.i = i); S.alertRes[days] = r; })
+    .catch(e => { S.alertRes[days] = { error:String(e) }; })
+    .then(() => { S.alertLoad[days] = false; if (S.step === 'alerts' || S.step === 'dash') render(); });
+}
+function privIp(ip){
+  if (String(ip).includes(':')) return /^(::1$|fe80:|fc|fd)/i.test(ip);
+  const o = String(ip).split('.').map(Number);
+  return o[0] === 10 || o[0] === 127 || (o[0] === 172 && o[1] >= 16 && o[1] <= 31) || (o[0] === 192 && o[1] === 168) || (o[0] === 169 && o[1] === 254) || (o[0] === 100 && o[1] >= 64 && o[1] <= 127);
+}
+function maskEmail(e){ if (!S.alertHide) return e; const p = String(e).split('@'); return (p[0] || '').slice(0, 1) + '•••' + (p[1] ? '@' + p[1] : ''); }
+const ALERT_SEVERE = /^(account_disabled|gov_attack|2sv_disable)/;
+function alertRows(R){
+  const q = S.alertQ.trim().toLowerCase();
+  return R.alerts.filter(a => (S.alertType === 'all' || a.event === S.alertType) && (!S.alertNoCase || !R.cases[a.email]) &&
+    (!q || [a.email, a.ip, a.label, a.loginType, ipFlagText2(a.ip)].join(' ').toLowerCase().includes(q)));
+}
+function ipFlagText2(ip){ const k = S.alertIp[ip]; return k ? [k.flags.join(' '), k.city, k.region, k.country, k.provider].join(' ') : ''; }
+function alertsView(){
+  let h = '<h2>Sign-in alerts</h2><p style="margin:0 0 10px">' + helpLink('g-alerts', 'How to use sign-in alerts') + '</p>' +
+    '<p class="sub">Google’s own sign-in alerts for every account, from the Login audit log. Review each one; if it looks like someone else signed in, click <b>Open compromise case</b>. The case is filled in with the account, the IP address and the alert time.</p>';
+  const R = alertsData();
+  const types = [['all','All alert types']].concat(Object.entries(ALERT_LABEL_UI));
+  h += '<div class="row noprint" style="margin:0 0 12px;gap:10px;align-items:flex-end">' +
+    '<div><label class="f" style="margin-top:0">Period</label><select id="alDays">' + [[1,'Last 24 hours'],[7,'Last 7 days'],[30,'Last 30 days'],[90,'Last 90 days'],[180,'Last 180 days']].map(o => '<option value="' + o[0] + '"' + (o[0] === S.alertDays ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>' +
+    '<div><label class="f" style="margin-top:0">Alert type</label><select id="alType">' + types.map(o => '<option value="' + esc(o[0]) + '"' + (o[0] === S.alertType ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select></div>' +
+    '<div><label class="f" style="margin-top:0">Filter</label><input type="text" id="alQ" placeholder="account, IP, place" value="' + esc(S.alertQ) + '" style="min-width:200px"></div>' +
+    '<label style="display:flex;gap:6px;align-items:center;padding-bottom:8px"><input type="checkbox" id="alNoCase"' + (S.alertNoCase ? ' checked' : '') + '> Without a case</label>' +
+    '<label style="display:flex;gap:6px;align-items:center;padding-bottom:8px"><input type="checkbox" id="alHide"' + (S.alertHide ? ' checked' : '') + '> Hide names</label>' +
+    '<button class="btn" data-act="refreshAlerts">Refresh</button></div>';
+  if (!R) return h + '<div class="card"><span class="spin"></span> Reading the Login audit log for every account. This can take up to a minute…</div>';
+  if (R.error) return h + '<div class="err">' + esc(R.error) + '</div>';
+  const rows = alertRows(R), accts = new Set(R.alerts.map(a => a.email)), withCase = [...accts].filter(e => R.cases[e]).length;
+  const tile = (label, v, sub) => '<div class="tile"><b>' + esc(label) + '</b><div class="v">' + v + '</div>' + (sub ? '<div class="s">' + sub + '</div>' : '') + '</div>';
+  h += '<div class="dash-tiles" style="margin-bottom:12px">' + tile('Alerts', R.alerts.length, esc(periodText(R.days))) + tile('Accounts', accts.size, 'with at least one alert') +
+    tile('Open compromise case', withCase, (accts.size - withCase) + ' account(s) without one') + tile('Disabled by Google', R.alerts.filter(a => /^account_disabled/.test(a.event)).length, 'hijacked, password leak, spamming') + '</div>';
+  if (R.skipped && R.skipped.length) h += '<div class="warn">Some alert types could not be read: ' + esc(R.skipped.join('; ')) + '</div>';
+  if (R.capped && R.capped.length) h += '<div class="note" style="margin:0 0 8px">Showing the newest 500 of each of: ' + esc(R.capped.join(', ')) + '. Pick a shorter period to see the rest.</div>';
+  const pub = [...new Set(rows.map(a => a.ip).filter(ip => ip && !districtLabel(ip) && !privIp(ip) && !S.alertIp[ip]))];
+  h += '<div class="row noprint" style="margin:0 0 8px;justify-content:space-between"><span class="note">' + rows.length + ' of ' + R.alerts.length + ' alert(s) shown. Checked ' + esc(fmt(R.checkedAt)) + '.</span>' +
+    (pub.length ? '<button class="btn sm" data-act="alertLook" title="Sends only the IP addresses to proxycheck.io over HTTPS. District and private IPs are never sent.">Look up ' + Math.min(100, pub.length) + ' IP(s)</button>' : '') + '</div>';
+  if (!rows.length) return h + '<div class="card note">' + (R.alerts.length ? 'No alerts match the filter.' : 'No sign-in alerts in this period.') + '</div>' + alertFoot();
+  h += '<div class="tablewrap"><table><tr><th>Time</th><th>Account</th><th>Alert</th><th>IP address</th><th>Sign-in</th><th></th></tr>' +
+    rows.slice(0, 500).map(a => {
+      const cid = R.cases[a.email];
+      return '<tr' + (cid ? ' class="mine"' : '') + '><td style="white-space:nowrap">' + esc(fmt(a.time)) + '<div class="note">' + esc(ageText(a.time)) + ' ago</div></td>' +
+        '<td>' + esc(maskEmail(a.email)) + '</td>' +
+        '<td><span class="pill ' + (ALERT_SEVERE.test(a.event) ? 'flag' : 'yes') + '">' + esc(a.label) + '</span></td>' +
+        '<td>' + (a.ip ? esc(a.ip) + ipCell(a.ip, S.alertIp) + (privIp(a.ip) && !districtLabel(a.ip) ? '<div><span class="ipf ipf-muted">Private network</span></div>' : '') : '<span class="note">none</span>') + '</td>' +
+        '<td>' + esc(a.loginType || '') + (a.challenge ? '<div class="note">Challenge: ' + esc(a.challenge) + '</div>' : '') + '</td>' +
+        '<td style="white-space:nowrap">' + (cid ? '<div class="note">Case ' + esc(cid) + '</div><button class="btn sm" data-act="pickCase" data-id="' + esc(cid) + '" data-k="compromise">Go to case</button>'
+          : '<button class="btn sm primary" data-act="alertCase" data-i="' + a.i + '">Open compromise case</button>') + '</td></tr>';
+    }).join('') + '</table></div>' + (rows.length > 500 ? '<p class="note">Showing the first 500 rows. Narrow the filter to see the rest.</p>' : '');
+  return h + alertFoot();
+}
+function periodText(d){ return d === 1 ? 'last 24 hours' : 'last ' + d + ' days'; }
+function alertFoot(){ return '<p class="note" style="margin-top:14px">Alerts come from Google, not from this tool. A district IP or a known travel sign-in can still be legitimate: check before acting. Accounts with an open compromise case are highlighted. Names and IPs on this page are confidential; use Hide names when sharing your screen.</p>'; }
+function bindAlerts(main){
+  const d = main.querySelector('#alDays'), t = main.querySelector('#alType'), q = main.querySelector('#alQ'), n = main.querySelector('#alNoCase'), hd = main.querySelector('#alHide');
+  d.onchange = () => { S.alertDays = Number(d.value); render(); };
+  t.onchange = () => { S.alertType = t.value; render(); };
+  n.onchange = () => { S.alertNoCase = n.checked; render(); };
+  hd.onchange = () => { S.alertHide = hd.checked; render(); };
+  let tm; q.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { S.alertQ = q.value; render(); const x = document.getElementById('alQ'); if (x){ x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 250); };
+}
+function dashAlertsSection(){
+  if (!dashShowAlerts()) return '';
+  let h = '<h3>Suspicious sign-ins, last 30 days</h3>';
+  const R = dashAlerts();
+  if (!R) return h + '<div class="card"><span class="spin"></span> Loading sign-in alerts…</div>';
+  if (R.error) return h + '<div class="card note">Sign-in alerts could not be loaded: ' + esc(R.error) + '</div>';
+  const A = R.alerts, accts = new Set(A.map(a => a.email)), withCase = [...accts].filter(e => R.cases[e]).length;
+  const tile = (label, v, sub) => '<div class="tile"><b>' + esc(label) + '</b><div class="v">' + v + '</div>' + (sub ? '<div class="s">' + sub + '</div>' : '') + '</div>';
+  h += '<div class="dash-tiles">' + tile('Sign-in alerts', A.length, 'from Google’s Login audit log') + tile('Accounts affected', accts.size, 'with at least one alert') +
+    tile('With an open compromise case', withCase, (accts.size - withCase) + ' account(s) without one') + tile('Disabled by Google', A.filter(a => /^account_disabled/.test(a.event)).length, 'alerts') + '</div>';
+  const wk = []; for (let i = 4; i >= 0; i--){ const end = Date.now() - i * 7 * 864e5, st = end - 7 * 864e5; wk.push([i ? fmtDay(st) + ' to ' + fmtDay(end) : 'Last 7 days', A.filter(a => { const t = new Date(a.time).getTime(); return t > st && t <= end; }).length]); }
+  h += '<div class="dgrid"><div><h3>Sign-in alerts by type</h3><div class="card">' + hbars(countBy(A, a => a.label), VZ.compromise, A.length) + '</div></div>' +
+    '<div><h3>Sign-in alerts by week</h3><div class="card">' + (A.length ? hbars(wk, VZ.compromise) : '<p class="note">No data yet.</p>') + '</div></div></div>';
+  return h + '<p class="note">Counts only. This section always covers the last 30 days, whatever year is picked. See each alert, and open a case from it, on <a href="#" data-go="alerts">Sign-in alerts</a>.</p>';
+}
+function fmtDay(ms){ const d = new Date(ms); return MON[d.getMonth()] + ' ' + d.getDate(); }
+const ALERT_LABEL_UI = { suspicious_login:'Suspicious sign-in', suspicious_login_less_secure_app:'Suspicious sign-in (less secure app)', suspicious_programmatic_login:'Suspicious programmatic sign-in',
+  gov_attack_warning:'Government-backed attack warning', account_disabled_hijacked:'Account disabled: hijacked', account_disabled_password_leak:'Account disabled: password leak',
+  account_disabled_spamming:'Account disabled: spamming', account_disabled_spamming_through_relay:'Account disabled: spamming through relay', account_disabled_generic:'Account disabled', '2sv_disable':'2-Step Verification turned off' };
 function loadDash(){
   S.dashLoading = true;
   run('getDashboard').then(r => { S.dash = r; }).catch(e => { S.dash = { error:String(e) }; }).then(() => { S.dashLoading = false; if (S.step === 'dash') render(); });
@@ -1973,6 +2160,7 @@ function dashView(){
     tile('Median time to contain', hrs(median(rows.map(r => r.hContain))), nOf(rows, 'hContain') + ' case(s) with a containment action') +
     tile('Median time to secure', hrs(median(comp.map(r => r.hSecure))), nOf(comp, 'hSecure') + ' compromise case(s) marked secured') +
     tile('Median time to remove message', hrs(median(ph.map(r => r.hRemove))), nOf(ph, 'hRemove') + ' phishing case(s) with the message removed') + '</div>';
+  h += dashAlertsSection();
   h += '<h3>Cases opened per month</h3><div class="card">' + monthChart(rows, f.year) + '</div>';
   h += '<div class="dgrid"><div><h3>Outcomes</h3><div class="card">' + hbars(countBy(rows, r => r.outcome || 'Not decided yet'), '#6b7385', rows.length) + '</div></div>' +
     '<div><h3>Compromised accounts by type</h3><div class="card">' + hbars(countBy(comp, r => r.acctType || 'Not recorded'), VZ.compromise, comp.length) + '</div></div></div>';
@@ -2074,6 +2262,17 @@ const ACTIONS = {
     body:'This reads every case Sheet ' + (S.team ? 'in the case folder' : 'you own') + ' and re-creates or updates its row in the Case index. Rows you added by hand for Sheets the tool cannot read are left alone. It can take a few minutes.',
     onOk: async () => { const r = await run('rebuildIndex'); S.dash = null; render(); setTimeout(() => infoModal('Case index rebuilt', '<p>Updated ' + r.updated + ' case(s). Skipped ' + r.skipped + ' other Sheet(s).' + (r.stopped ? ' Stopped early to stay within the time limit: run it again to finish.' : '') + '</p>'), 50); } }); },
   refreshCases(){ S.cases = null; render(); },
+  refreshAlerts(){ delete S.alertRes[S.alertDays]; render(); },
+  async alertLook(){ const R = alertsData(); const ips = [...new Set(alertRows(R).map(a => a.ip).filter(ip => ip && !districtLabel(ip) && !privIp(ip) && !S.alertIp[ip]))].slice(0, 100);
+    if (!ips.length) return toast('Those IPs are already looked up.');
+    const res = await run('lookupAlertIps', ips); Object.assign(S.alertIp, res); toast('Looked up ' + Object.keys(res).length + ' IP(s). Only the IP addresses were sent.'); render(); },
+  alertCase(b){ const R = alertsData(), a = R && R.alerts[Number(b.dataset.i)]; if (!a) return;
+    const pub = !!a.ip && !districtLabel(a.ip) && !privIp(a.ip), other = caseFor('compromise'), t = new Date(a.time).getTime();
+    const prefill = { email:a.email, ips: pub ? [a.ip] : [], start: new Date(t - 864e5).toISOString(), firstReported: a.time,
+      fromAlert:{ event:a.event, label:a.label, time:a.time, ip:a.ip || '' }, prevCase: other ? other.caseId : '',
+      ipNote: a.ip && !pub ? 'The alert IP ' + a.ip + ' was left out of Malicious IPs because it is ' + (districtLabel(a.ip) ? 'a known district IP' : 'a private address') + '.' : '' };
+    if (S.kind === 'compromise'){ const f = freshKind('compromise'); PER_KIND.forEach(x => S[x] = f[x]); } else { S.other = freshKind('compromise'); switchKind('compromise'); }
+    S.prefill = prefill; S.step = 'case'; render(); window.scrollTo(0,0); },
   newCase(b){ const k = b.dataset.k, f = freshKind(k);
     if (k === S.kind){ PER_KIND.forEach(x => S[x] = f[x]); render(); window.scrollTo(0,0); } else { S.other = f; switchKind(k); } },
   async pickCase(b){ const id = b.dataset.id, k = b.dataset.k, have = caseFor(k);
@@ -2247,6 +2446,11 @@ const Mock = (() => {
   const demoSettings = { caseFolder:null, subfolders:true, homeState:'', guideUrl:'', casePrefix:'', headerColor:'', districtName:'Example Public Schools', knownIps:[{ ip:'198.51.100.20', label:'Main office (demo)' }] };
   const demoFile = (c, label) => { const f = demoSettings.caseFolder; if (f) c.folderUrl = '#'; return c; };
   const K = k => k || 'compromise';
+  const DEMO_IPS = {
+        '203.0.113.45': { flags:['Outside Home State','VPN'], city:'Example City', region:'Example Region', country:'Example Country', provider:'Example VPN Hosting / AS64500' },
+        '198.51.100.20': { flags:[], city:'Home City', region:'Home State', country:'United States', provider:'Example Cable / AS64501' },
+        '198.51.100.21': { flags:[], city:'Second City', region:'Home State', country:'United States', provider:'Example Cable / AS64501' },
+        '192.0.2.77': { flags:['Outside Home State','Hosting/datacenter'], city:'Other City', region:'Other State', country:'United States', provider:'Example Cloud / AS64502' } };
   const now = Date.now(), t = h => new Date(now - h*3600e3).toISOString();
   const bad = '203.0.113.45', good = '198.51.100.20';
   const ev = (time, ip, name, params, actor) => ({ time, actor: actor || 'demo.user@example.org', ip, events:[{ type:'', name, params }] });
@@ -2311,19 +2515,25 @@ const Mock = (() => {
       Object.assign(demoSettings, { casePrefix:pre, headerColor:String(i.headerColor||'').toLowerCase(), caseFolder:f, subfolders:!!i.subfolders, homeState:i.homeState||'', guideUrl:i.guideUrl||'', districtName:String(i.districtName||'').trim(), knownIps:kips });
       return Mock.getSettings(); },
     getIpIntel: () => ({ configured:true, intel:{} }),
+    getSignInAlerts: days => { const H = 36e5, now = Date.now(), mk = (h, email, event, ip, lt) => ({ time:new Date(now - h * H).toISOString(), email, event, label:ALERT_LABEL_UI[event], ip, loginType:lt || 'google_password', challenge: event === 'suspicious_login' ? 'password' : '' });
+      const all = [mk(3,'staff.member2@example.org','suspicious_login','203.0.113.45'), mk(20,'student.d@example.org','suspicious_login','192.0.2.77'), mk(52,'student.d@example.org','account_disabled_hijacked','192.0.2.77'),
+        mk(70,'staff.member5@example.org','suspicious_login','198.51.100.20'), mk(130,'student.f@example.org','suspicious_programmatic_login','203.0.113.88','reauth'), mk(200,'staff.member7@example.org','2sv_disable',''),
+        mk(300,'student.g@example.org','suspicious_login','10.20.30.40'), mk(420,'staff.member2@example.org','suspicious_login','203.0.113.45'), mk(600,'student.h@example.org','account_disabled_password_leak','198.51.100.99'),
+        mk(1500,'student.j@example.org','suspicious_login','192.0.2.150'), mk(2900,'staff.member9@example.org','gov_attack_warning','')].filter(a => now - new Date(a.time).getTime() <= days * 864e5);
+      const cases = {}; if (cs.compromise && cs.compromise.status !== 'closed') cases[cs.compromise.email] = cs.compromise.caseId;
+      return { alerts: all, skipped: [], capped: [], days, checkedAt: new Date().toISOString(), cases }; },
+    lookupAlertIps: ips => { const out = {}; ips.forEach(ip => out[ip] = Object.assign({ ip, proxy:'', type:'', source:'demo' }, DEMO_IPS[ip] || { flags:['Location unknown'] })); return out; },
     setTheme: t => ({ theme: t }),
+    setTourDone: () => ({ ok:true }),
     getIpIntelAll: () => ({ configured:true, compromise: cs.compromise ? { sheetId: cs.compromise.sheetId, intel:{} } : null, phish: cs.phish ? { sheetId: cs.phish.sheetId, intel:{} } : null }),
-    lookupIps: (ips, k) => { const fake = {
-        '203.0.113.45': { flags:['Outside Home State','VPN'], city:'Example City', region:'Example Region', country:'Example Country', provider:'Example VPN Hosting / AS64500' },
-        '198.51.100.20': { flags:[], city:'Home City', region:'Home State', country:'United States', provider:'Example Cable / AS64501' },
-        '198.51.100.21': { flags:[], city:'Second City', region:'Home State', country:'United States', provider:'Example Cable / AS64501' },
-        '192.0.2.77': { flags:['Outside Home State','Hosting/datacenter'], city:'Other City', region:'Other State', country:'United States', provider:'Example Cloud / AS64502' } };
+    lookupIps: (ips, k) => { const fake = DEMO_IPS;
       const out = {}; ips.forEach(ip => out[ip] = Object.assign({ ip, proxy:'', type:'', source:'demo' }, fake[ip] || { flags:['Location unknown'] })); L(k, 'IP lookup', 'Looked up ' + ips.length + ' IP(s)');
       const c = cs[K(k)]; if (c){ c.geo = c.geo || {}; (c.ips || []).forEach(ip => { const f = out[ip]; if (f && f.country && !c.geo[ip]) c.geo[ip] = { country:f.country, region:f.region || '' }; }); } return out; },
     openCase: i => { if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(i.email||'')) throw new Error('Enter a valid account email.');
       const ph = i.fromPhish && cs.phish && cs.phish.caseId === i.fromPhish ? cs.phish : null;
       cs.compromise = { kind:'compromise', caseId:demoId('CASE'), firstReported:i.firstReported || '', acctType:i.acctType || '', email:i.email.toLowerCase(), ips:i.ips, start:i.start, end:i.end, sheetUrl:'#', decisions:{}, checks:{}, opened:new Date().toISOString(), openedBy:ME, lead:ME, support:[], status:'open', linked: ph ? [ph.caseId] : [] };
       demoFile(cs.compromise); L('compromise', 'Case','Opened case');
+      if (i.fromAlert) L('compromise', 'Case', 'Opened from sign-in alert', i.fromAlert.label + ' at ' + i.fromAlert.time);
       if (ph){ ph.linked = (ph.linked || []).concat([cs.compromise.caseId]); L('compromise', 'Case', 'Opened from phishing case', ph.caseId); L('phish', 'Users who interacted', 'Escalated to compromise case', cs.compromise.caseId, cs.compromise.email); }
       return cs.compromise; },
     openPhishCase: i => { if (!i.messageId && !i.sender && !i.subject) throw new Error('Enter the Message-ID, or at least the sender or subject, so the logs can be searched.');
@@ -2405,6 +2615,8 @@ const Mock = (() => {
     loadAllIntel();
     if (!S.c && S.other.c) switchKind('phish');
     else render();
+    S.tourDone = !!b.tourDone;
+    if (LIVE && !S.tourDone && !tourSeen()) setTimeout(() => { if (!T.on) tourStart(); }, 700);
   } catch(e){
     clearTimeout(slow);
     document.getElementById('main').innerHTML = `<div class="err">${esc(e)}</div>`;
