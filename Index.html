@@ -171,6 +171,18 @@
   #tourTip.a-left::before{left:-7px;top:22px;transform:rotate(-45deg)} #tourTip.a-top::before{top:-7px;left:28px;transform:rotate(45deg)}
   #tourTip.a-bottom::before{bottom:-7px;left:28px;transform:rotate(225deg)} #tourTip.a-none::before{display:none}
   @media print{ #tourRing,#tourTip{display:none !important} }
+  .sguide{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+  .sguide .sgh{width:100%;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted);margin-bottom:2px}
+  .sguide button.sgi{display:flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:5px 10px 5px 6px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+  .sguide .sgi i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);font-size:11px;font-weight:600}
+  .sguide .sgi.done{color:var(--ok);border-color:var(--ok-line);background:var(--ok-bg)} .sguide .sgi.done i{background:var(--ok);color:var(--on-solid);border-color:var(--ok)}
+  .sguide .sgi.next{border:2px solid var(--accent);font-weight:600} .sguide .sgi.next i{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .sguide .sgi.skip{color:var(--muted);text-decoration:line-through}
+  .nextup{outline:3px solid var(--accent);outline-offset:2px;animation:nextpulse 1.6s ease-in-out 3}
+  .nextchip{display:inline-block;font-size:11px;font-weight:600;color:var(--accent-ink);background:var(--accent);border-radius:9px;padding:1px 7px;margin-right:6px;vertical-align:middle}
+  @keyframes nextpulse{50%{outline-offset:5px}}
+  @media (prefers-reduced-motion:reduce){.nextup{animation:none}}
+  @media print{.sguide,.nextchip{display:none !important}}
   .toast{background:var(--code);color:#fff;padding:10px 14px;border-radius:6px;font-size:14px;max-width:420px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
   .dash-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
   .tile{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
@@ -208,7 +220,7 @@
 <div id="demo" class="demo" hidden>Demo mode: sample data only. This page is not connected to Google Workspace and makes no changes. <a href="#" id="demoTour">Take the tour</a></div>
 <div class="wrap">
   <nav id="nav"></nav>
-  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-17a)</span></p></main>
+  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-17d)</span></p></main>
 </div>
 <div id="modal"></div>
 
@@ -454,6 +466,7 @@ const GUIDE_HTML = `<h3 id="g-overview">Overview</h3>
 <li><b>Branding:</b> the <b>district name</b> appears under the app name in the header and in the notice to a phishing sender’s IT staff. The optional <b>case ID prefix</b> (2–8 letters or digits) is added to new case IDs, Sheet names and subfolder names, for example XYZ-PHISH-20261212-0930. The optional <b>header colour</b> (a preset or a custom district colour) draws a band across the top of the page.</li>
 <li><b>Wrong-district warning:</b> when <code>ALLOWED_DOMAINS</code> is set and you open the console with an account from another domain, a red banner says so. Staff who work for several districts should open each district’s own console, signed in with that district’s account.</li>
 <li><b>Known district IP addresses:</b> list the district’s own public IPs or ranges with a label (for example “Main office”, “Secondary site”). Log rows from them get a purple <b>District: label</b> tag that is also saved to the Evidence tab. They are never sent to the IP lookup service and never counted as flagged; tick <b>Hide district IPs</b> above a log to hide them. A warning appears if a district IP is entered as a case IP, and <b>Add IP to case</b> is not offered for them.</li>
+<li><b>Look up IPs automatically on the Sign-in alerts page</b> (off by default): when on, opening Sign-in alerts looks up the alert IPs (up to 100 per load) without a click. Only IP addresses are sent, never district or private ones. Case IP lookups still need the button. The change is recorded in Last settings change.</li>
 <li><b>Home state</b> sets the IP lookup “Outside [state]” flag. <b>User guide link</b> adds an “Open the full guide” button to this page.</li>
 <li>Access lists and the IP lookup key are changed only in the Apps Script editor (Project Settings → Script Properties), never from the app.</li></ul>
 
@@ -479,7 +492,7 @@ const GUIDE_HTML = `<h3 id="g-overview">Overview</h3>
 <h3 id="g-alerts">Sign-in alerts</h3>
 <p><b>Sign-in alerts</b> (left menu, under Dashboard) lists Google’s own sign-in alerts for every account, read from the Login audit log: suspicious sign-ins, government-backed attack warnings, accounts Google disabled (hijacked, password leak, spamming) and 2-Step Verification turned off. It needs no open case.</p>
 <ul><li>Pick a <b>Period</b> (24 hours to 180 days) and an <b>Alert type</b>, or type in <b>Filter</b> to find an account, IP or place. <b>Without a case</b> hides accounts that already have an open compromise case. <b>Hide names</b> shortens account names when you share your screen.</li>
-<li><b>Look up IPs</b> sends only the IP addresses to the IP lookup service, as on a case. District and private IPs are never sent. Results are kept for 6 hours and are not written to any case.</li>
+<li><b>Look up IPs</b> sends only the IP addresses to the IP lookup service, as on a case. District and private IPs are never sent. Results are kept for 6 hours and are not written to any case. If a settings admin turned on <b>Look up IPs automatically</b> in Settings, this happens when the page opens (up to 100 IPs per load).</li>
 <li><b>Open compromise case</b> fills in Case setup: the account, the alert IP as a malicious IP (unless it is a district or private IP), a window starting a day before the alert and ending now, and First reported set to the alert time. Check the values, then click <b>Open case</b>. The case’s Action log records “Opened from sign-in alert”.</li>
 <li>If the account already has an open compromise case, the row is highlighted and shows <b>Go to case</b> instead.</li>
 <li>An alert is not proof of a compromise. Travel, a new device or a VPN can trigger one. Decide on the Detection step, and close the case with a note if the sign-in was legitimate.</li>
@@ -507,6 +520,10 @@ const GUIDE_HTML = `<h3 id="g-overview">Overview</h3>
 <tr><td>Findings / notes</td><td>Type what you found and click Save note. It goes to the Notes tab.</td></tr></table>
 
 <h4 id="g-logs">Working with log events</h4>
+<p><b>On this step</b> (below the Deciding box) is the step’s to-do list: load the log, look up IP locations, save evidence, answer the question and tick the checklist. Items turn green as you finish them. The next one is outlined, and its button on the page is outlined and marked <b>Next</b>. Click an item to jump to it; <b>How this works</b> replays a short tour of the step, which also opens by itself the first time you work a step.</p>
+<ul><li><b>Select case IP and flagged rows</b> ticks the rows from case IPs and rows whose IP lookup is flagged. Check them, then click <b>Save selected to evidence</b>.</li>
+<li>If the log has nothing worth keeping, click <b>Nothing to save</b>. The Action log records that the log was reviewed, and the to-do item turns green.</li>
+<li>The button at the bottom that goes to the next step reminds you of anything not done. <b>Stay on this step</b> takes you back to it; <b>Continue anyway</b> moves on and stops the reminder for that step.</li></ul>
 <ul>
 <li>Click <b>Load</b> to pull events for the case window. Rows from case IPs are red and tagged <b>case IP</b>.</li>
 <li><b>Only case IPs</b> hides everything else. <b>Filter text</b> searches every field. <b>all parameters</b> shows every detail Google returned.</li>
@@ -733,7 +750,7 @@ const ID_KEYS = [
 
 const LOG_NAMES = { login:'Login', user_accounts:'User accounts', token:'OAuth token', drive:'Drive', gmail:'Gmail', calendar:'Calendar', chat:'Chat', takeout:'Takeout' };
 
-const S = { alertRes:{}, alertLoad:{}, alertDays:30, alertType:'all', alertQ:'', alertHide:false, alertNoCase:false, alertIp:{}, me:'', kind:'compromise', c:null, step:'case', logs:{}, onlyBad:{}, onlyFlag:{}, hideDist:{}, ip:{}, ipConfigured:false, filter:{}, sel:{}, fields:{}, user:null, tokens:null, asps:null, record:null, busy:{} };
+const S = { reminded:{}, alertRes:{}, alertLoad:{}, alertDays:30, alertType:'all', alertQ:'', alertHide:false, alertNoCase:false, alertIp:{}, me:'', kind:'compromise', c:null, step:'case', logs:{}, onlyBad:{}, onlyFlag:{}, hideDist:{}, ip:{}, ipConfigured:false, filter:{}, sel:{}, fields:{}, user:null, tokens:null, asps:null, record:null, busy:{} };
 const LIVE = !!(window.google && google.script && google.script.run);
 
 const PER_KIND = ['c','step','logs','onlyBad','onlyFlag','hideDist','filter','sel','fields','user','tokens','asps','record','ip','ipLoaded','prevStep','pUser'];
@@ -766,15 +783,16 @@ function tourSteps(){
 }
 const T = { on:false, i:0, steps:[] };
 function tourVisible(el){ if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
-function tourStart(){
-  T.steps = tourSteps().filter(st => !st.sel || tourVisible(document.querySelector(st.sel)));
+function tourStart(list, kind){
+  T.kind = kind || 'app';
+  T.steps = (list || tourSteps()).filter(st => !st.sel || tourVisible(document.querySelector(st.sel)));
   T.on = true; T.prev = document.activeElement; tourShow(0);
 }
 function tourEnd(){
   T.on = false;
   ['tourRing','tourTip'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); });
-  try { localStorage.setItem('wir-tour', 'done'); } catch(e){}
-  if (LIVE && !S.tourDone){ S.tourDone = true; run('setTourDone').catch(() => {}); }
+  if (T.kind === 'case'){ try { localStorage.setItem('wir-ctour', 'done'); } catch(e){} if (LIVE && !S.caseTourDone){ S.caseTourDone = true; run('setTourDone', 'case').catch(() => {}); } }
+  else { try { localStorage.setItem('wir-tour', 'done'); } catch(e){} if (LIVE && !S.tourDone){ S.tourDone = true; run('setTourDone').catch(() => {}); } }
   if (T.prev && T.prev.focus) T.prev.focus();
 }
 function tourShow(i){
@@ -822,7 +840,7 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('[data-tour],#demoTour');
-  if (a){ e.preventDefault(); tourStart(); }
+  if (a){ e.preventDefault(); tourStart(null, 'app'); }
 });
 function tourSeen(){ try { return localStorage.getItem('wir-tour') === 'done'; } catch(e){ return false; } }
 function stateFor(kind){ return kind === S.kind ? S : S.other; }
@@ -842,7 +860,7 @@ function loadIntel(){
   run('getIpIntel').then(r => { Object.assign(ipObj, r.intel || {}); S.ipConfigured = !!r.configured; render(); }).catch(() => {});
 }
 
-const KIND_ARGS = { closeCase:0, setCaseTeam:1, joinCase:0, getIpIntel:0, getCaseRecord:0, lookupIps:1, addNote:2, recordGamCommand:2, saveEvidence:2,
+const KIND_ARGS = { closeCase:0, setCaseTeam:1, joinCase:0, getIpIntel:0, getCaseRecord:0, lookupIps:1, addNote:2, recordGamCommand:2, saveEvidence:2, noEvidenceNeeded:1,
   getActivities:2, updateCaseWindow:1, recordCheck:3, recordDecision:4, signOutUser:2, resetPassword:2 };
 
 function prepArgs(fn, args){
@@ -986,7 +1004,7 @@ function render(){
   const st = STEPS.find(s => s.id === S.step);
   const main = document.getElementById('main');
   if (st.id === 'dash'){ main.innerHTML = dashView(); bindGo(); bindActs(main); bindDash(main); if (!S.dash && !S.dashLoading) loadDash(); if (!dashAlerts() && !S.alertLoad[30] && dashShowAlerts()) loadAlerts(30); return; }
-  if (st.id === 'alerts'){ main.innerHTML = alertsView(); bindGo(); bindActs(main); bindAlerts(main); if (!alertsData() && !S.alertLoad[S.alertDays]) loadAlerts(S.alertDays); return; }
+  if (st.id === 'alerts'){ main.innerHTML = alertsView(); bindGo(); bindActs(main); bindAlerts(main); if (!alertsData() && !S.alertLoad[S.alertDays]) loadAlerts(S.alertDays); else autoLookAlerts(); return; }
   if (st.id === 'cases'){ main.innerHTML = casesView(); bindGo(); bindActs(main); if (!S.cases && !S.casesLoading) loadCases(); return; }
   if (st.id === 'case'){ main.innerHTML = folderNotice() + caseView(); bindCase(); bindActs(main); return; }
   if (st.id === 'pcase'){ main.innerHTML = folderNotice() + phishCaseView(); bindPhishCase(); bindActs(main); return; }
@@ -1000,6 +1018,7 @@ function render(){
   if (st.help) h += `<p class="sub">${esc(st.help)}</p>`;
   if (st.id === 'disclose' && anySensitive()) h += `<div class="warn">A “Sensitive data? Yes” answer was recorded. Complete this review and follow district policy before closing the case.</div>`;
   if (st.q || st.qs || st.checks) h += decidingView(st);
+  h += stepGuide(st);
   if (st.panel === 'psearch') h += phishSearchView();
   if (st.panel === 'pcalsearch') h += phishCalView();
   if (st.panel === 'pdrive') h += phishDriveView();
@@ -1021,12 +1040,64 @@ function render(){
   bindStep(st);
 }
 
+function evMark(key){ const e = (S.c && S.c.evid) || {}; return e[logLabel(key)]; }
+function ipTodo(key){ const L = S.logs[key]; if (!L || !L.rows) return []; return [...new Set(L.rows.map(r => r.ip).filter(ip => ip && !districtLabel(ip) && !privIp(ip) && !S.ip[ip]))]; }
+function stepTodos(st){
+  if (!S.c || !st) return [];
+  const out = [];
+  if (st.logs){
+    const key = st.logs, L = S.logs[key], name = LOG_NAMES[logKey(key).app] || key, loaded = !!(L && L.rows), ev = evMark(key);
+    out.push({ t:'Load ' + name + ' events', done: loaded, sel:'[data-load="' + key + '"]' });
+    out.push({ t:'Look up IP locations', done: loaded && !ipTodo(key).length, skip: !S.ipConfigured, sel:'[data-iplook="' + key + '"]' });
+    out.push({ t: ev === 'none' ? 'Evidence: nothing to save' : 'Save evidence', done: loaded && (!L.rows.length || !!ev), sel:'[data-evid="' + key + '"]' });
+  }
+  const qs = (st.q || st.qs) ? shownQs(st) : [];
+  if (qs.length) out.push({ t: qs.length > 1 ? 'Answer the questions' : 'Answer the question', done: qs.every(q => S.c.decisions[q.key]), sel:'#answerBox' });
+  if (st.checks){ const n = st.checks.filter(c => S.c.checks[c[0]]).length; out.push({ t:'Checklist (' + n + ' of ' + st.checks.length + ')', done: n === st.checks.length, sel:'#answerBox' }); }
+  const nx = out.find(x => !x.done && !x.skip); if (nx) nx.next = true;
+  return out;
+}
+function stepGuide(st){
+  const todo = stepTodos(st); if (!todo.length) return '';
+  return '<div class="sguide noprint" id="stepGuide"><div class="sgh"><b>On this step</b><a href="#" data-ctour="1">How this works</a></div>' +
+    todo.map((x, i) => '<button class="sgi ' + (x.done ? 'done' : x.skip ? 'skip' : x.next ? 'next' : '') + '" data-sg="' + i + '"' + (x.skip ? ' title="IP lookup is not set up (PROXYCHECK_KEY)"' : '') + '><i>' + (x.done ? '✓' : i + 1) + '</i>' + esc(x.t) + (x.skip && !x.done ? ' (not set up)' : '') + '</button>').join('') + '</div>';
+}
+function bindStepGuide(st, main){
+  const todo = stepTodos(st), nx = todo.find(x => x.next);
+  if (nx){ const el = main.querySelector(nx.sel); if (el){ el.classList.add('nextup'); if (el.tagName === 'BUTTON') el.insertAdjacentHTML('beforebegin', '<span class="nextchip">Next</span>'); } }
+  main.querySelectorAll('[data-sg]').forEach(b => b.onclick = () => { const x = todo[Number(b.dataset.sg)], el = x && main.querySelector(x.sel) || main.querySelector('[data-load]');
+    if (el){ el.scrollIntoView({ behavior:'smooth', block:'center' }); if (el.focus && el.tagName === 'BUTTON') el.focus({ preventScroll:true }); } });
+  const ct = main.querySelector('[data-ctour]'); if (ct) ct.onclick = e => { e.preventDefault(); e.stopPropagation(); tourStart(caseTourSteps(st), 'case'); };
+  const nb = main.querySelector('[data-next]');
+  if (nb) nb.onclick = e => {
+    e.preventDefault();
+    const left = stepTodos(st).filter(x => !x.done && !x.skip), k = S.c ? S.c.caseId + '|' + st.id : '';
+    if (!left.length || !k || S.reminded[k]) return go(nb.dataset.go);
+    confirmModal({ title:'Before you move on', btn:'Continue anyway', onOk: () => { S.reminded[k] = 1; go(nb.dataset.go); },
+      body:'<p>These are not done on <b>' + esc(st.title) + '</b>:</p><ul>' + left.map(x => '<li>' + esc(x.t) + '</li>').join('') + '</ul><p class="note">If the log has nothing worth keeping, click <b>Nothing to save</b> so the case records that it was reviewed. If you continue anyway, you will not be reminded again for this step.</p>' });
+    const c = document.getElementById('mCancel'); if (c){ c.textContent = 'Stay on this step'; const o = c.onclick; c.onclick = () => { o(); const el = main.querySelector(left[0].sel); if (el) el.scrollIntoView({ behavior:'smooth', block:'center' }); }; }
+  };
+  if (LIVE && st.logs && !T.on && !S.caseTourDone && !ctourSeen() && (S.tourDone || tourSeen()) && document.getElementById('stepGuide'))
+    setTimeout(() => { if (!T.on && S.step === st.id && document.getElementById('stepGuide')) tourStart(caseTourSteps(st), 'case'); }, 700);
+}
+function ctourSeen(){ try { return localStorage.getItem('wir-ctour') === 'done'; } catch(e){ return false; } }
+function caseTourSteps(st){
+  const nx = stepTodos(st).find(x => x.next);
+  return [
+    { sel:'#stepGuide', t:'Your to-do list for this step', b:'Each step lists what to do, in order. Items turn green as you finish them, and the outlined one is next. Click an item to jump to it.' },
+    { sel:'.nextup', t:'Do this next', b:'The button to press next is outlined and marked <b>Next</b>' + (nx ? ': here, <b>' + esc(nx.t) + '</b>' : '') + '.' },
+    { sel:'[data-load]', t:'Load the log', b:'Loads this account’s events for the case window. Rows from the case IPs are highlighted.' },
+    { t:'Look up IPs, then save evidence', b:'After the log loads, <b>Look up IP locations</b> adds location and VPN flags. Then tick the rows that matter (<b>Select case IP and flagged rows</b> does it for you) and click <b>Save selected to evidence</b>. If the log is clean, click <b>Nothing to save</b>. Either way, the case records it.' },
+    { sel:'#answerBox', t:'Answer', b:'Answer <b>Yes</b>, <b>No</b> or <b>Not sure yet</b>. The answer shows where to go next.' },
+    { sel:'[data-next]', t:'Move on', b:'The button at the bottom goes to the next step. If something on the list is not done, you get a reminder first.' }
+  ];
+}
 function navButtons(st){
   const idx = STEPS.indexOf(st);
   const prev = STEPS[idx-1], next = STEPS[idx+1];
   return `<div class="row" style="margin-top:28px;justify-content:space-between">
     ${prev ? `<button class="btn" data-go="${prev.id}">← ${esc(prev.title)}</button>` : '<span></span>'}
-    ${next ? `<button class="btn primary" data-go="${next.id}">${esc(next.title)} →</button>` : ''}</div>`;
+    ${next ? `<button class="btn primary" data-go="${next.id}" data-next="1">${esc(next.title)} →</button>` : ''}</div>`;
 }
 
 function caseView(){
@@ -1333,7 +1404,9 @@ function logsView(key){
     <label class="row" style="gap:6px"><input type="checkbox" data-onlyflag="${esc(key)}" ${onlyF?'checked':''}> Only flagged IPs</label>
     ${distN ? `<label class="row" style="gap:6px"><input type="checkbox" data-hidedist="${esc(key)}" ${hideD?'checked':''}> Hide district IPs (${distN})</label>` : ''}
     <input type="text" data-filter="${esc(key)}" value="${esc(S.filter[key]||'')}" placeholder="Filter text…" style="width:200px">
+    <button class="btn sm" data-selbad="${esc(key)}" title="Ticks rows from case IPs and rows whose IP lookup is flagged">Select case IP and flagged rows</button>
     <button class="btn sm" data-evid="${esc(key)}">Save selected to evidence</button>
+    ${evMark(key) ? `<span class="pill no">${evMark(key) === 'none' ? 'reviewed: nothing to save' : esc(evMark(key)) + ' saved to evidence'}</span>` : (L.rows.length ? `<button class="btn sm" data-noevid="${esc(key)}" title="Records in the case that this log was reviewed and nothing needed saving">Nothing to save</button>` : '')}
     <span class="note">${counts}</span></div>`;
   if (K.domain && L.note) h += `<div class="warn">${esc(L.note)}</div>`;
   if (K.domain && L.truncated) h += `<div class="warn">The search stopped ${L.stoppedForTime ? 'at the time limit' : 'after ' + Number(L.cap || 20000).toLocaleString() + ' events'} before reaching the end of the window${L.coverage != null ? ' (about ' + esc(L.coverage) + '% of the window was searched)' : ''}, so some matches may be missing. Shorten the search window on <a href="#" data-go="pcase">Case setup</a> and search again, or use the Admin console’s Security investigation tool.</div>`;
@@ -1899,6 +1972,8 @@ function settingsView(){
     '<p class="note">Every analyst needs Editor access to this folder (Contributor or higher on a shared drive). A shared drive is recommended: the files belong to the district instead of to the analyst who opened the case. Folder and file names hold only the case ID and type, never a student or staff name. Case Sheets are confidential, so limit who can open this folder. Cases opened before this setting keep their current location.</p></div>';
   h += '<h3>IP lookup</h3><div class="card"><label class="f">Home state (IPs outside it are flagged)</label><select id="setHome"' + dis + '><option value="">Default (Michigan)</option>' +
     t.states.map(s => '<option value="' + s[0] + '"' + (t.homeState === s[0] ? ' selected' : '') + '>' + esc(s[1]) + '</option>').join('') + '</select>' +
+    '<label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="setAutoLook"' + (t.alertAutoLookup ? ' checked' : '') + dis + ' style="width:auto"> Look up IPs automatically on the Sign-in alerts page</label>' +
+    '<p class="note">Off by default. When on, opening Sign-in alerts sends the alert IP addresses (up to 100 per load) to the IP lookup service without a click. Only IP addresses are sent; district and private IPs never are. Lookups are reused for 6 hours. Cases are not affected: their IPs are still looked up only with the button. Turn this on only if the district’s approval of the service covers it.' + (t.status.ipLookup ? '' : ' It has no effect until the lookup key is set.') + '</p>' +
     '<p class="note">IP lookup service key: <b>' + (t.status.ipLookup ? 'set' : 'not set') + '</b>. The key is kept only in the Script Property <code>PROXYCHECK_KEY</code> and is never shown here.</p></div>';
   h += '<h3>User guide</h3><div class="card"><label class="f">Link to the Google Doc copy of the user guide (optional)</label>' +
     '<input type="text" id="setGuide" spellcheck="false" autocomplete="off" placeholder="Google Docs, Sites or Drive link" value="' + esc(t.guideUrl) + '"' + dis + '></div>';
@@ -2019,9 +2094,12 @@ function alertsView(){
     tile('Open compromise case', withCase, (accts.size - withCase) + ' account(s) without one') + tile('Disabled by Google', R.alerts.filter(a => /^account_disabled/.test(a.event)).length, 'hijacked, password leak, spamming') + '</div>';
   if (R.skipped && R.skipped.length) h += '<div class="warn">Some alert types could not be read: ' + esc(R.skipped.join('; ')) + '</div>';
   if (R.capped && R.capped.length) h += '<div class="note" style="margin:0 0 8px">Showing the newest 500 of each of: ' + esc(R.capped.join(', ')) + '. Pick a shorter period to see the rest.</div>';
-  const pub = [...new Set(rows.map(a => a.ip).filter(ip => ip && !districtLabel(ip) && !privIp(ip) && !S.alertIp[ip]))];
+  const pub = alertPublicIps(rows);
+  if (S.alertAuto) h += '<div class="note" style="margin:0 0 8px"><span class="spin"></span> Looking up ' + S.alertAuto + ' IP(s) automatically (turned on in Settings). Only the IP addresses are sent.</div>';
+  else if (R.autoError) h += '<div class="warn">Automatic IP lookup did not finish: ' + esc(R.autoError) + '</div>';
+  else if (R.autoLookup && R.autoDone) h += '<div class="note" style="margin:0 0 8px">IPs on this page are looked up automatically, up to 100 per load (turned on in Settings). District and private IPs are never sent.</div>';
   h += '<div class="row noprint" style="margin:0 0 8px;justify-content:space-between"><span class="note">' + rows.length + ' of ' + R.alerts.length + ' alert(s) shown. Checked ' + esc(fmt(R.checkedAt)) + '.</span>' +
-    (pub.length ? '<button class="btn sm" data-act="alertLook" title="Sends only the IP addresses to proxycheck.io over HTTPS. District and private IPs are never sent.">Look up ' + Math.min(100, pub.length) + ' IP(s)</button>' : '') + '</div>';
+    (pub.length && !S.alertAuto ? '<button class="btn sm" data-act="alertLook" title="Sends only the IP addresses to proxycheck.io over HTTPS. District and private IPs are never sent.">Look up ' + Math.min(100, pub.length) + ' IP(s)</button>' : '') + '</div>';
   if (!rows.length) return h + '<div class="card note">' + (R.alerts.length ? 'No alerts match the filter.' : 'No sign-in alerts in this period.') + '</div>' + alertFoot();
   h += '<div class="tablewrap"><table><tr><th>Time</th><th>Account</th><th>Alert</th><th>IP address</th><th>Sign-in</th><th></th></tr>' +
     rows.slice(0, 500).map(a => {
@@ -2035,6 +2113,18 @@ function alertsView(){
           : '<button class="btn sm primary" data-act="alertCase" data-i="' + a.i + '">Open compromise case</button>') + '</td></tr>';
     }).join('') + '</table></div>' + (rows.length > 500 ? '<p class="note">Showing the first 500 rows. Narrow the filter to see the rest.</p>' : '');
   return h + alertFoot();
+}
+function alertPublicIps(list){ return [...new Set(list.map(a => a.ip).filter(ip => ip && !districtLabel(ip) && !privIp(ip) && !S.alertIp[ip]))]; }
+function autoLookAlerts(){
+  const R = alertsData();
+  if (!R || R.error || !R.autoLookup || R.autoDone || S.alertAuto) return;
+  R.autoDone = true;
+  const ips = alertPublicIps(R.alerts).slice(0, 100);
+  if (!ips.length) return;
+  S.alertAuto = ips.length; render();
+  run('lookupAlertIps', ips).then(res => { Object.assign(S.alertIp, res); })
+    .catch(e => { R.autoError = String(e); })
+    .then(() => { S.alertAuto = 0; if (S.step === 'alerts') render(); });
 }
 function periodText(d){ return d === 1 ? 'last 24 hours' : 'last ' + d + ' days'; }
 function alertFoot(){ return '<p class="note" style="margin-top:14px">Alerts come from Google, not from this tool. A district IP or a known travel sign-in can still be legitimate: check before acting. Accounts with an open compromise case are highlighted. Names and IPs on this page are confidential; use Hide names when sharing your screen.</p>'; }
@@ -2263,7 +2353,7 @@ const ACTIONS = {
     onOk: async () => { const r = await run('rebuildIndex'); S.dash = null; render(); setTimeout(() => infoModal('Case index rebuilt', '<p>Updated ' + r.updated + ' case(s). Skipped ' + r.skipped + ' other Sheet(s).' + (r.stopped ? ' Stopped early to stay within the time limit: run it again to finish.' : '') + '</p>'), 50); } }); },
   refreshCases(){ S.cases = null; render(); },
   refreshAlerts(){ delete S.alertRes[S.alertDays]; render(); },
-  async alertLook(){ const R = alertsData(); const ips = [...new Set(alertRows(R).map(a => a.ip).filter(ip => ip && !districtLabel(ip) && !privIp(ip) && !S.alertIp[ip]))].slice(0, 100);
+  async alertLook(){ const R = alertsData(); const ips = alertPublicIps(alertRows(R)).slice(0, 100);
     if (!ips.length) return toast('Those IPs are already looked up.');
     const res = await run('lookupAlertIps', ips); Object.assign(S.alertIp, res); toast('Looked up ' + Object.keys(res).length + ' IP(s). Only the IP addresses were sent.'); render(); },
   alertCase(b){ const R = alertsData(), a = R && R.alerts[Number(b.dataset.i)]; if (!a) return;
@@ -2295,12 +2385,13 @@ const ACTIONS = {
   copyNotice(){ copyText(noticeText('sender'), 'Notice for the sender’s IT staff'); },
   async saveSettings(){
     const knownIps = [...document.querySelectorAll('#kipList .kip')].map(r => ({ ip: r.querySelector('.kipIp').value, label: r.querySelector('.kipLabel').value }));
-    S.settings = await run('saveSettings', { caseFolder: document.getElementById('setFolder').value, subfolders: document.getElementById('setSub').checked,
+    S.settings = await run('saveSettings', { caseFolder: document.getElementById('setFolder').value, subfolders: document.getElementById('setSub').checked, alertAutoLookup: document.getElementById('setAutoLook').checked,
       districtName: document.getElementById('setName').value, knownIps, casePrefix: document.getElementById('setPrefix').value, headerColor: pickedColor(),
       homeState: document.getElementById('setHome').value, guideUrl: document.getElementById('setGuide').value });
     const f = S.settings.caseFolder;
     S.caseFolder = f ? Object.assign({ subfolders: S.settings.subfolders }, f) : null;
     S.guideUrl = S.settings.guideUrl || ''; S.knownIps = S.settings.knownIps || []; setDistrict(S.settings.districtName || ''); setHeaderColor(S.settings.headerColor || ''); setDomainWarn(S.settings.domainCheck);
+    Object.values(S.alertRes).forEach(R => { if (R && !R.error){ R.autoLookup = !!(S.settings.alertAutoLookup && S.settings.status.ipLookup); R.autoDone = false; R.autoError = ''; } });
     toast('Settings saved'); render();
   },
   addKnownIp(){ const list = document.getElementById('kipList'); list.insertAdjacentHTML('beforeend', kipRow({ ip:'', label:'' }, '')); bindKip(list); list.lastElementChild.querySelector('input').focus(); },
@@ -2341,6 +2432,7 @@ function bindActs(main){
 function bindStep(st){
   bindGo();
   const main = document.getElementById('main');
+  bindStepGuide(st, main);
   main.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { const t = document.getElementById(b.dataset.jump); if (t) t.scrollIntoView({ behavior:'smooth', block:'start' }); });
   main.querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => {
     const key = b.dataset.dec, ans = S.c.decisions[key] === b.dataset.ans ? '' : b.dataset.ans;
@@ -2383,7 +2475,16 @@ function bindStep(st){
     const app = b.dataset.evid, L = S.logs[app], sel = S.sel[app] || {};
     const rows = L.rows.filter((r, i) => sel[i]).map(r => ({ ...r, ipFlags: ipFlagText(r.ip) }));
     if (!rows.length) return toast('Select at least one event first.');
-    try { const n = await run('saveEvidence', logLabel(app), rows); toast(`Saved ${n} event(s) to the Evidence tab`); } catch(e){ fail(e); }
+    try { const n = await run('saveEvidence', logLabel(app), rows); const lb = logLabel(app); S.c.evid = S.c.evid || {}; S.c.evid[lb] = (Number(S.c.evid[lb]) || 0) + n; toast(`Saved ${n} event(s) to the Evidence tab`); render(); } catch(e){ fail(e); }
+  });
+  main.querySelectorAll('[data-noevid]').forEach(b => b.onclick = async () => {
+    const key = b.dataset.noevid; b.disabled = true;
+    try { await run('noEvidenceNeeded', logLabel(key)); S.c.evid = S.c.evid || {}; if (!S.c.evid[logLabel(key)]) S.c.evid[logLabel(key)] = 'none'; toast('Recorded: reviewed, nothing to save'); render(); } catch(e){ b.disabled = false; fail(e); }
+  });
+  main.querySelectorAll('[data-selbad]').forEach(b => b.onclick = () => {
+    const key = b.dataset.selbad, L = S.logs[key], sel = S.sel[key] = {}; let n = 0;
+    L.rows.forEach((r, i) => { if (r.malicious || ipFlagged(r.ip)) { sel[i] = true; n++; } });
+    toast(n ? 'Selected ' + n + ' row(s). Check them, then click Save selected to evidence.' : 'No rows from case IPs or flagged IPs. Tick rows yourself, or click Nothing to save.'); render();
   });
   main.querySelectorAll('[data-ids]').forEach(b => b.onclick = () => {
     const ids = idsFor(S.logs[b.dataset.ids].rows[b.dataset.i]);
@@ -2443,7 +2544,7 @@ const Mock = (() => {
   let seq = 0;
   const demoId = type => (demoSettings.casePrefix ? demoSettings.casePrefix + '-' : '') + type + '-DEMO-' + String(++seq).padStart(2, '0');
   const touch = c => { if (!c) return; c.updated = new Date().toISOString(); c.updatedBy = ME; c.worked = c.worked || []; if (!c.worked.includes(ME)) c.worked.push(ME); };
-  const demoSettings = { caseFolder:null, subfolders:true, homeState:'', guideUrl:'', casePrefix:'', headerColor:'', districtName:'Example Public Schools', knownIps:[{ ip:'198.51.100.20', label:'Main office (demo)' }] };
+  const demoSettings = { caseFolder:null, subfolders:true, alertAutoLookup:false, homeState:'', guideUrl:'', casePrefix:'', headerColor:'', districtName:'Example Public Schools', knownIps:[{ ip:'198.51.100.20', label:'Main office (demo)' }] };
   const demoFile = (c, label) => { const f = demoSettings.caseFolder; if (f) c.folderUrl = '#'; return c; };
   const K = k => k || 'compromise';
   const DEMO_IPS = {
@@ -2505,14 +2606,14 @@ const Mock = (() => {
   }
   const row = c => ({ caseId:c.caseId, kind:c.kind, status:c.status, opened:c.opened, openedBy:c.openedBy, lead:c.lead, support:(c.support || []).join(', '), updated:c.updated, updatedBy:c.updatedBy, closed:c.closed || '', linked:(c.linked || []).join(', '), sheetUrl:c.sheetUrl });
   return {
-    getBootstrap: () => ({ me:ME, team:true, analysts:TEAM, caseData:cs.compromise, phishCase:cs.phish, homeState:{ code:'XX', name:'Home State' }, caseFolder: demoSettings.caseFolder ? Object.assign({ subfolders: demoSettings.subfolders }, demoSettings.caseFolder) : null, districtName: demoSettings.districtName, knownIps: demoSettings.knownIps, headerColor: demoSettings.headerColor, domainCheck: { domain:'example.org', allowed:['example.org'], mismatch:false } }),
+    getBootstrap: () => ({ me:ME, team:true, analysts:TEAM, caseData:cs.compromise, phishCase:cs.phish, homeState:{ code:'XX', name:'Home State' }, caseFolder: demoSettings.caseFolder ? Object.assign({ subfolders: demoSettings.subfolders }, demoSettings.caseFolder) : null, districtName: demoSettings.districtName, knownIps: demoSettings.knownIps, headerColor: demoSettings.headerColor, domainCheck: { domain:'example.org', allowed:['example.org'], mismatch:false }, ipConfigured:true }),
     getSettings: () => Object.assign({ canEdit:true, colors:['blue','green','purple','orange','red','teal','pink','gray'], domainCheck:{ domain:'example.org', allowed:['example.org'], mismatch:false }, states:[['MI','Michigan'],['OH','Ohio'],['IN','Indiana']], lastChange:'', status:{ analysts:3, admins:1, domains:['example.org'], ipLookup:false } }, demoSettings),
     saveSettings: i => { const raw = String(i.caseFolder||'').trim(); let f = null;
       if (raw){ const m = raw.match(/folders\/([A-Za-z0-9_-]{10,})/) || raw.match(/^([A-Za-z0-9_-]{10,})$/); if (!m) throw new Error('Paste the link to a Google Drive folder (it contains /folders/) or the folder ID.');
         f = { id:m[1], name:'Incident cases (demo)', url:'https:' + '/' + '/drive.google.com/drive/folders/' + m[1], ok:true }; }
       const kips = (i.knownIps || []).filter(k => k.ip || k.label).map(k => { if (!k.ip) throw new Error('Enter the IP address for "' + k.label + '", or clear its label.'); const a = String(k.ip).trim().split('/')[0]; if (!ipBits(a)) throw new Error('Not a valid IP address or range: ' + k.ip); return { ip:String(k.ip).trim(), label:(k.label||'').trim() || 'District IP' }; });
       const pre = String(i.casePrefix||'').replace(/[\s-]+/g, '').toUpperCase(); if (pre && !/^[A-Z0-9]{2,8}$/.test(pre)) throw new Error('The case ID prefix must be 2 to 8 letters or digits, such as XYZ.');
-      Object.assign(demoSettings, { casePrefix:pre, headerColor:String(i.headerColor||'').toLowerCase(), caseFolder:f, subfolders:!!i.subfolders, homeState:i.homeState||'', guideUrl:i.guideUrl||'', districtName:String(i.districtName||'').trim(), knownIps:kips });
+      Object.assign(demoSettings, { casePrefix:pre, headerColor:String(i.headerColor||'').toLowerCase(), caseFolder:f, subfolders:!!i.subfolders, alertAutoLookup:!!i.alertAutoLookup, homeState:i.homeState||'', guideUrl:i.guideUrl||'', districtName:String(i.districtName||'').trim(), knownIps:kips });
       return Mock.getSettings(); },
     getIpIntel: () => ({ configured:true, intel:{} }),
     getSignInAlerts: days => { const H = 36e5, now = Date.now(), mk = (h, email, event, ip, lt) => ({ time:new Date(now - h * H).toISOString(), email, event, label:ALERT_LABEL_UI[event], ip, loginType:lt || 'google_password', challenge: event === 'suspicious_login' ? 'password' : '' });
@@ -2521,7 +2622,7 @@ const Mock = (() => {
         mk(300,'student.g@example.org','suspicious_login','10.20.30.40'), mk(420,'staff.member2@example.org','suspicious_login','203.0.113.45'), mk(600,'student.h@example.org','account_disabled_password_leak','198.51.100.99'),
         mk(1500,'student.j@example.org','suspicious_login','192.0.2.150'), mk(2900,'staff.member9@example.org','gov_attack_warning','')].filter(a => now - new Date(a.time).getTime() <= days * 864e5);
       const cases = {}; if (cs.compromise && cs.compromise.status !== 'closed') cases[cs.compromise.email] = cs.compromise.caseId;
-      return { alerts: all, skipped: [], capped: [], days, checkedAt: new Date().toISOString(), cases }; },
+      return { alerts: all, skipped: [], capped: [], days, checkedAt: new Date().toISOString(), cases, autoLookup: !!demoSettings.alertAutoLookup }; },
     lookupAlertIps: ips => { const out = {}; ips.forEach(ip => out[ip] = Object.assign({ ip, proxy:'', type:'', source:'demo' }, DEMO_IPS[ip] || { flags:['Location unknown'] })); return out; },
     setTheme: t => ({ theme: t }),
     setTourDone: () => ({ ok:true }),
@@ -2582,6 +2683,7 @@ const Mock = (() => {
         ? [ev(t(9.3), bad, 'login_success', { login_type:'google_password', is_suspicious:true }, user), ev(t(8), good, 'login_success', { login_type:'google_password' }, user)]
         : data[app];
       return { app, user, rows: src.map(r => ({ ...r, malicious: (c.ips || []).includes(r.ip) })), truncated:false, pulled:new Date().toISOString() }; },
+    noEvidenceNeeded: (a, k) => { L(k, 'Evidence', 'Nothing to save from the ' + a + ' log'); return { ok:true }; },
     saveEvidence: (a, rows, k) => { L(k, 'Evidence', `Saved ${rows.length} ${a} event(s)`); return rows.length; },
     signOutUser: (e, cf, k) => { cs[K(k)].containedAt = cs[K(k)].containedAt || new Date().toISOString(); L(k, 'Disable the threat','Revoked active sessions', '', e); return 'All sessions signed out (demo).'; },
     suspendUser: () => { cs.compromise.containedAt = cs.compromise.containedAt || new Date().toISOString(); L('compromise', 'Disable the threat','Suspended account'); return 'Account suspended (demo).'; },
@@ -2615,7 +2717,7 @@ const Mock = (() => {
     loadAllIntel();
     if (!S.c && S.other.c) switchKind('phish');
     else render();
-    S.tourDone = !!b.tourDone;
+    S.tourDone = !!b.tourDone; S.caseTourDone = !!b.caseTourDone; if (b.ipConfigured) S.ipConfigured = true;
     if (LIVE && !S.tourDone && !tourSeen()) setTimeout(() => { if (!T.on) tourStart(); }, 700);
   } catch(e){
     clearTimeout(slow);
