@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased (build 2026-12-17d)
+## Unreleased (build 2026-12-17e)
+- **Dashboard colour:** tiles that can need attention are tinted with a coloured number. Red: cases open more than 7 days,
+  alerted accounts without an open compromise case, accounts disabled by Google. Amber: cases open (none over 7 days), or
+  sign-in alerts that all have cases. Green: none. Other tiles are neutral grey. Each tile's text still states the
+  reason, so colour is not the only cue. Works in Light, Dark and High contrast; prints in light colours.
+
+## Build 2026-12-17d
 - **Step guide:** each compromise step with a log shows an "On this step" to-do list: load the log, look up IP locations,
   save evidence, answer the question, checklist. Items turn green when done; the next one, and its button on the page,
   is outlined and marked **Next**. Click an item to jump to it.
