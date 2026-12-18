@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased (build 2026-12-17e)
+## Unreleased (build 2026-12-18a)
+- Removed the guide authors' name and website from the tool, README and User Guide. Links shown in the page are now
+  allowed only to Google addresses.
+
+## Build 2026-12-17e
 - **Dashboard colour:** tiles that can need attention are tinted with a coloured number. Red: cases open more than 7 days,
   alerted accounts without an open compromise case, accounts disabled by Google. Amber: cases open (none over 7 days), or
   sign-in alerts that all have cases. Green: none. Other tiles are neutral grey. Each tile's text still states the
