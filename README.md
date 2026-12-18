@@ -375,7 +375,8 @@ fingerprints in `Code.gs` (`INDEX_SHA256`, `INDEX_LENGTH`, `INDEX_LINE_HASHES`) 
    available in the tool; use the district's copy.
 
 ## Source guides
-The workflows follow two guides and their decision flowcharts: *Google Workspace User Compromise Remediation* (updated 09/03/2026) and *Google Workspace Phishing Remediation* (updated 09/04/2026). This is an independent
+The workflows follow two guides and their decision flowcharts: *Google Workspace User Compromise Remediation*
+(updated 09/03/2026) and *Google Workspace Phishing Remediation* (updated 09/04/2026). This is an independent
 project; any errors in the tool are its own. Always check the current guides for changes.
 
 ## Contributing
