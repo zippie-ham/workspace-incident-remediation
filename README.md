@@ -374,12 +374,10 @@ fingerprints in `Code.gs` (`INDEX_SHA256`, `INDEX_LENGTH`, `INDEX_LINE_HASHES`) 
 8. **Phishing, site takedown resources:** the guide mentions a "Site Takedown Resources" document. No link is
    available in the tool; use the district's copy.
 
-## Credits
-The workflows follow two guides and their decision flowcharts written by the **Ottawa Area Intermediate School
-District (OAISD) Cyber Security Operations Center (CSOC)**: *Google Workspace User Compromise Remediation*
-(updated 09/03/2026) and *Google Workspace Phishing Remediation* (updated 09/04/2026). The original guides are
-on the [OAISD CSOC technical documentation page](https://www.oaisd.org/programs-services/innovation-technology-information-security/technology-services/cyber-security-operations-center-csoc/technical-documentation). This project is not an official OAISD product; any
-errors in the tool are its own. Always check the current guides for changes.
+## Source guides
+The workflows follow two guides and their decision flowcharts: *Google Workspace User Compromise Remediation*
+(updated 09/03/2026) and *Google Workspace Phishing Remediation* (updated 09/04/2026). This is an independent
+project; any errors in the tool are its own. Always check the current guides for changes.
 
 ## Contributing
 Issues and pull requests are welcome. Please never include real student or staff data, real case Sheets,

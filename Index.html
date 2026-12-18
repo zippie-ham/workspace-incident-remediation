@@ -225,7 +225,7 @@
 <div id="demo" class="demo" hidden>Demo mode: sample data only. This page is not connected to Google Workspace and makes no changes. <a href="#" id="demoTour">Take the tour</a></div>
 <div class="wrap">
   <nav id="nav"></nav>
-  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-17e)</span></p></main>
+  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-18a)</span></p></main>
 </div>
 <div id="modal"></div>
 
@@ -444,7 +444,7 @@ const GUIDE_HTML = `<h3 id="g-overview">Overview</h3>
 <p>This console walks you through a Google Workspace incident one decision at a time and records every step. It has two workflows; switch between them with the buttons in the header:</p>
 <ul><li><b>Compromised account</b>: follows the guide <i>Google Workspace User Compromise Remediation</i> (updated 09/03/2026) and its decision flowchart.</li>
 <li><b>Phishing email</b>: follows the guide <i>Google Workspace Phishing Remediation</i> (updated 09/04/2026) and its decision flowchart. See <a href="#" data-guide="g-phish">Phishing email workflow</a>.</li></ul>
-<p><b>Credit:</b> Both guides and their flowcharts were written by the Ottawa Area Intermediate School District (OAISD) Cyber Security Operations Center (CSOC). This console puts their workflow into a tool; see their <a href="https:&#47;&#47;www.oaisd.org/programs-services/innovation-technology-information-security/technology-services/cyber-security-operations-center-csoc/technical-documentation" target="_blank" rel="noopener">technical documentation</a> for the original guides.</p>
+<p>Always check the current guides for changes. This console is an independent tool; any errors in it are its own.</p>
 <p>Several cases can be open at once. Each workflow shows the case you are working on, so you can work a phishing case and a compromise case side by side; a red dot on a workflow button means you have a case in that workflow. Use <b>Cases</b> (top of the left menu, or <b>Switch case</b> in the header) to see every open case and move between them. See <a href="#" data-guide="g-cases">Cases and the case team</a>.</p>
 <p><b>Who may use it:</b> only staff listed in the script’s <code>ALLOWED_ANALYSTS</code> setting. Every action runs with your own Google admin privileges.</p>
 <table><tr><th>Work</th><th>Where it happens</th></tr>
@@ -916,7 +916,7 @@ function fieldsHelp(f){
     <p>Event names: ${list(f.events)}</p><p>Field names: ${list(f.keys)}</p>
     <p>These are field names only, with no addresses or message content. Copy them to the tool’s maintainer if the matching needs to change.</p></details>`;
 }
-const safeUrl = u => { const t = String(u || ''); return /^https:[/][/](docs|drive|sites|script|mail|support|admin|safebrowsing|vault)[.]google[.]com[/]/.test(t) || /^https:[/][/]workspaceupdates[.]googleblog[.]com[/]/.test(t) || /^https:[/][/](www[.])?oaisd[.]org[/]/.test(t) ? t : ''; };
+const safeUrl = u => { const t = String(u || ''); return /^https:[/][/](docs|drive|sites|script|mail|support|admin|safebrowsing|vault)[.]google[.]com[/]/.test(t) || /^https:[/][/]workspaceupdates[.]googleblog[.]com[/]/.test(t) ? t : ''; };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const fmt = iso => { if(!iso) return ''; const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString(); };
 const toLocalInput = iso => { const d = new Date(iso); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,16); };

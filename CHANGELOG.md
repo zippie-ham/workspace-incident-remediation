@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased (build 2026-12-17e)
+## Unreleased (build 2026-12-18a)
+- Removed the guide authors' name and website from the tool, README and User Guide. Links shown in the page are now
+  allowed only to Google addresses.
+
+## Build 2026-12-17e
 - **Dashboard colour:** tiles that can need attention are tinted with a coloured number. Red: cases open more than 7 days,
   alerted accounts without an open compromise case, accounts disabled by Google. Amber: cases open (none over 7 days), or
   sign-in alerts that all have cases. Green: none. Other tiles are neutral grey. Each tile's text still states the
@@ -142,7 +146,7 @@ Security review of the day's changes:
   interacted, Evidence, IP lookups) that starts with = + - @ is now stored as text. Before, an attacker-written email
   subject or file name saved to a case could run as a Sheets formula (for example IMPORTXML) when the Sheet was opened.
 - Case state from the shared `_case_state` tab is validated on every read (must match its Sheet, Google-only links,
-  district accounts only, valid IPs). Links shown in the page are allowed only to Google and OAISD addresses, so an
+  district accounts only, valid IPs). Links shown in the page are allowed only to Google addresses, so an
   edited index or state cannot plant a javascript: link.
 - Opening a case from the index now checks that its Sheet is in the case folder and matches the row.
 - The shared script cache re-checks each analyst's Drive access, so it cannot be used to read a case Sheet the
