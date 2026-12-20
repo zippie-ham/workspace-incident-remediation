@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased (build 2026-12-18a)
+## Unreleased (build 2026-12-20a)
+- 2-Step Verification methods: new "Open user’s Security page" button opens the account's Security page in the
+  Admin console, so an analyst can remove only the attacker's method. If the account details are not loaded yet,
+  the button reads "Find user’s Security page" and loads them first.
+
+## Build 2026-12-18a
 - Removed the guide authors' name and website from the tool, README and User Guide. Links shown in the page are now
   allowed only to Google addresses.
 
