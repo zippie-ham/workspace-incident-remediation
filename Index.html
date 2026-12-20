@@ -225,7 +225,7 @@
 <div id="demo" class="demo" hidden>Demo mode: sample data only. This page is not connected to Google Workspace and makes no changes. <a href="#" id="demoTour">Take the tour</a></div>
 <div class="wrap">
   <nav id="nav"></nav>
-  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-18a)</span></p></main>
+  <main id="main"><p><span class="spin"></span> Loading… <span class="note">(build 2026-12-20a)</span></p></main>
 </div>
 <div id="modal"></div>
 
@@ -1292,8 +1292,14 @@ function mfaView(){
       `<tr><td>${esc(a.name)}</td><td>${esc(fmt(a.creationTime))}</td><td>${esc(fmt(a.lastTimeUsed))}</td><td><button class="btn sm danger" data-asp="${esc(a.codeId)}">Delete</button></td></tr>`).join('') + '</table>';
   h += `</div><h3>2-Step Verification methods</h3><div class="card">
     <p style="margin-top:0">The Admin SDK can only turn 2-Step Verification off as a whole, which removes <b>all</b> of the user’s 2SV methods and passkey sign-in factors, including legitimate ones. The user must re-enroll afterward. To remove only the attacker’s method, use the user’s Security page in the Admin console if it offers that option.</p>
-    <button class="btn danger" data-act="off2sv">Turn off 2SV (remove all methods)</button></div>`;
+    <div class="row">${secLink()}<button class="btn danger" data-act="off2sv">Turn off 2SV (remove all methods)</button></div></div>`;
   return h;
+}
+
+function secLink(){
+  const id = S.user && String(S.user.id || '');
+  if (id && /^[0-9]+$/.test(id)) return '<a class="btn" target="_blank" rel="noopener" href="' + esc(ADMIN_URL + 'ac/users/' + id + '/security') + '">Open user’s Security page</a>';
+  return '<button class="btn" data-act="loadUser">Find user’s Security page</button>';
 }
 
 function tokensView(){
@@ -2681,7 +2687,7 @@ const Mock = (() => {
     addNote: () => true,
     recordGamCommand: (st, cmd, k) => { L(k, st, 'GAM command copied', cmd); return true; },
     getCaseRecord: k => { const c = cs[K(k)]; return { caseData:c, log:logOf(c.caseId), decisions:decOf(c.caseId), notes:[] }; },
-    getUserStatus: e => ({ primaryEmail:e, suspended:false, isEnrolledIn2Sv:true, isEnforcedIn2Sv:false, lastLoginTime:t(14), orgUnitPath:'/Staff', isAdmin:false }),
+    getUserStatus: e => ({ id:'100000000000000000001', primaryEmail:e, suspended:false, isEnrolledIn2Sv:true, isEnforcedIn2Sv:false, lastLoginTime:t(14), orgUnitPath:'/Staff', isAdmin:false }),
     listTokens: () => [{ clientId:'123456789-demo.apps.googleusercontent.com', displayText:'Mail Helper Pro', scopes:['https:/' + '/mail.google.com/','https:/' + '/www.googleapis.com/auth/drive'], nativeApp:false }],
     listAsps: () => [],
     getActivities: (app, user, k) => { const c = cs[K(k)];
